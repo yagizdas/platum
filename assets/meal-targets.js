@@ -2,6 +2,23 @@
   'use strict';
   const GOALS=['bulk','cut','budget'],PROFILES=['all','vegan','vegetarian','no_pork','no_beef','no_pork_beef'];
   const FIELDS=['maxPrice','minProtein','minKcal','maxKcal'];
+  const CONTROL_RANGES={
+    maxPrice:{min:1,max:12,step:.5,default:7},
+    minProtein:{min:10,max:100,step:5,default:40},
+    minKcal:{min:300,max:1500,step:100,default:500},
+    maxKcal:{min:300,max:1500,step:100,default:1000}
+  };
+  function controlBounds(key,limits={}){
+    const r=CONTROL_RANGES[key];if(!r)throw Error('Invalid target control.');
+    return {min:key==='maxKcal'&&limits.minKcal!=null?Math.max(r.min,Math.min(r.max,limits.minKcal)):r.min,
+      max:key==='minKcal'&&limits.maxKcal!=null?Math.min(r.max,Math.max(r.min,limits.maxKcal)):r.max,step:r.step};
+  }
+  function controlValue(key,value,limits={}){
+    if(value==null||value==='')return null;
+    const n=Number(value);if(!Number.isFinite(n))throw Error('Enter a valid target.');
+    const r=controlBounds(key,limits),base=CONTROL_RANGES[key].min;
+    return Number(Math.max(r.min,Math.min(r.max,base+Math.round((Math.max(r.min,Math.min(r.max,n))-base)/r.step)*r.step)).toFixed(2));
+  }
   function normalize(input={}){
     const out={};for(const k of FIELDS){const v=input[k];out[k]=v==null||v===''?null:Number(v);if(out[k]!==null&&(!Number.isFinite(out[k])||out[k]<0))throw Error('Targets must be zero or a positive number.');}
     if(out.maxPrice!==null&&Math.abs(out.maxPrice*100-Math.round(out.maxPrice*100))>1e-6)throw Error('Enter the price to the nearest cent.');
@@ -39,21 +56,28 @@
     }
     return {state:'ready',plates:chosen.map(i=>materialize(c,pool[i],goal)),match_count:distinct.length,portion_count:matches.length,message:''};
   }
-  function controls({getContext,onUpdate,onView=()=>{},fetcher=globalThis.fetch,storage}){
-    const $=id=>document.getElementById(id),defaults={maxPrice:7,minProtein:40,minKcal:500,maxKcal:1000};
+  function controls({getContext,onUpdate,fetcher=globalThis.fetch,storage}){
+    const $=id=>document.getElementById(id);
     let saved={};try{storage=storage||globalThis.localStorage;saved=JSON.parse(storage.getItem('plato-targets-v1')||'{}');}catch(_){}
-    const values={};for(const goal of GOALS){try{values[goal]=normalize(saved[goal]);}catch(_){values[goal]=normalize();}}
+    const values={};for(const goal of GOALS){try{const l=normalize(saved[goal]);for(const k of FIELDS)l[k]=controlValue(k,l[k]);values[goal]=normalize(l);}catch(_){values[goal]=normalize();}}
     const requests=new Map();let revision=0,result=null,error='',invalidLimits=false,busy=false,timer,contextKey='';
     const context=()=>getContext(),goal=()=>context()?.goal||'bulk',raw=()=>values[goal()],hasLimits=()=>active(raw());
     function persist(){try{const good={};for(const g of GOALS)good[g]=normalize(values[g]);storage.setItem('plato-targets-v1',JSON.stringify(good));}catch(_){} }
     function summary(){const l=raw(),parts=[];if(l.maxPrice!=null)parts.push('≤ €'+Number(l.maxPrice).toFixed(2));if(l.minProtein!=null)parts.push('≥ '+l.minProtein+' g protein');if(l.minKcal!=null&&l.maxKcal!=null)parts.push(l.minKcal+'–'+l.maxKcal+' kcal');else if(l.minKcal!=null)parts.push('≥ '+l.minKcal+' kcal');else if(l.maxKcal!=null)parts.push('≤ '+l.maxKcal+' kcal');return parts.join(' · ');}
     function reflect(){
       $('targets-summary').textContent=summary();$('targets-reset').hidden=!hasLimits();
-      $('targets-goal').textContent=goal()[0].toUpperCase()+goal().slice(1);
-      for(const k of FIELDS){const checked=raw()[k]!=null,n=$('target-'+k),r=$('target-'+k+'-range');$('target-'+k+'-enabled').checked=checked;n.disabled=r.disabled=!checked;const v=checked?raw()[k]:defaults[k];n.value=v;r.max=String(Math.max(Number(r.dataset.max),Math.ceil(Number(v)||0)));r.value=v;n.setAttribute('aria-invalid',String(invalidLimits));}
+      for(const k of FIELDS){
+        const checked=raw()[k]!=null,n=$('target-'+k),r=$('target-'+k+'-range'),bounds=controlBounds(k,raw());
+        $('target-'+k+'-enabled').checked=checked;n.disabled=r.disabled=!checked;
+        for(const input of [n,r]){input.min=bounds.min;input.max=bounds.max;input.step=bounds.step;}
+        const v=checked?raw()[k]:controlValue(k,CONTROL_RANGES[k].default,raw());n.value=v;r.value=v;n.setAttribute('aria-invalid',String(invalidLimits&&checked));
+        const unit=k==='maxPrice'?'€':k==='minProtein'?'g':'kcal';
+        $('target-'+k+'-low').textContent=(unit==='€'?'€':'')+bounds.min+(unit==='€'?'':' '+unit);
+        $('target-'+k+'-high').textContent=(unit==='€'?'€':'')+bounds.max+(unit==='€'?'':' '+unit);
+      }
       $('targets-panel').setAttribute('aria-busy',String(busy));
-      $('targets-status').textContent=error|| (busy?'Finding lunches for your targets…':result?.state==='ready'?`${result.match_count} matching combinations · showing ${result.plates.length} lunch options.`:result?.message||'Set only the limits you need.');
-      $('targets-retry').hidden=!error||invalidLimits||!context()?.dataset_id;$('targets-view').disabled=busy||!!error||result?.state!=='ready';
+      $('targets-status').textContent=error||(busy?'Updating lunches…':result?.state==='unavailable'?result.message:'');$('targets-status').hidden=!$('targets-status').textContent;
+      $('targets-retry').hidden=!error||invalidLimits||!context()?.dataset_id;
     }
     function notify(){if(hasLimits())onUpdate();}
     async function run(initialNotify=true){
@@ -71,18 +95,17 @@
       if(token!==revision)return;busy=false;reflect();notify();
     }
     for(const k of FIELDS){
-      $('target-'+k+'-enabled').addEventListener('change',e=>{raw()[k]=e.target.checked?defaults[k]:null;persist();run();});
-      $('target-'+k).addEventListener('change',e=>{raw()[k]=e.target.value===''?null:Number(e.target.value);persist();run();});
+      $('target-'+k+'-enabled').addEventListener('change',e=>{raw()[k]=e.target.checked?controlValue(k,CONTROL_RANGES[k].default,raw()):null;persist();run();});
+      $('target-'+k).addEventListener('change',e=>{raw()[k]=controlValue(k,e.target.value,raw());persist();run();});
       $('target-'+k).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur();}});
-      const range=$('target-'+k+'-range');range.addEventListener('input',()=>{raw()[k]=Number(range.value);$('target-'+k).value=range.value;timer&&clearTimeout(timer);timer=setTimeout(()=>{persist();run();},180);});range.addEventListener('change',()=>{persist();run();});
+      const range=$('target-'+k+'-range');range.addEventListener('input',()=>{raw()[k]=controlValue(k,range.value,raw());$('target-'+k).value=range.value;timer&&clearTimeout(timer);timer=setTimeout(()=>{persist();run();},180);});range.addEventListener('change',()=>{persist();run();});
     }
     $('targets-toggle').addEventListener('click',()=>{const open=$('targets-panel').hidden;$('targets-panel').hidden=!open;$('targets-toggle').setAttribute('aria-expanded',String(open));if(open)run(false);});
-    $('targets-view').addEventListener('click',()=>{$('targets-panel').hidden=true;$('targets-toggle').setAttribute('aria-expanded','false');onView();});
     $('targets-reset').addEventListener('click',()=>{values[goal()]=normalize();persist();run();});
     $('targets-retry').addEventListener('click',()=>run());
     function contextChanged(){const c=context(),key=c?`${c.campus}:${c.date}:${c.dataset_id}:${c.goal}:${c.profile}`:'';if(key===contextKey)return;contextKey=key;run(false);}
     reflect();return {contextChanged,refresh:()=>run(),hasLimits,limits:()=>normalize(raw()),variant:()=>hasLimits()?(result||{state:'unavailable',plates:[],message:busy?'Finding lunches for your targets…':'Adjust your targets or reset them.'}):null,
       canAdd:t=>{try{const l=normalize(raw());return (l.maxPrice==null||t.price_cents<=Math.round(l.maxPrice*100))&&(l.maxKcal==null||t.kcal<=l.maxKcal+1e-8);}catch(_){return false;}}};
   }
-  return {GOALS,PROFILES,FIELDS,normalize,active,fits,validate,query,similarity,controls};
+  return {GOALS,PROFILES,FIELDS,CONTROL_RANGES,controlBounds,controlValue,normalize,active,fits,validate,query,similarity,controls};
 });

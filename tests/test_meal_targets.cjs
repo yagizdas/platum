@@ -21,3 +21,19 @@ test('candidate identity and dietary/goal eligibility are enforced',()=>{
 test('MMR still uses dish identity and does not manufacture novelty through larger portions',()=>{
  const a={core:new Map([['a',1]]),side:new Map()},b={core:new Map([['b',1]]),side:new Map()};assert.equal(t.similarity(a,a),1);assert.equal(t.similarity(a,b),0);
 });
+test('target controls use bounded half-euro, five-gram and hundred-calorie steps',()=>{
+ assert.deepEqual(t.CONTROL_RANGES.maxPrice,{min:1,max:12,step:.5,default:7});
+ assert.equal(t.controlValue('maxPrice',6.55),6.5);assert.equal(t.controlValue('maxPrice',6.79),7);
+ assert.equal(t.controlValue('maxPrice',0),1);assert.equal(t.controlValue('maxPrice',1000),12);
+ assert.equal(t.controlValue('minProtein',43),45);assert.equal(t.controlValue('minProtein',10000),100);
+ assert.equal(t.controlValue('maxKcal',0),300);assert.equal(t.controlValue('minKcal',10000),1500);
+ assert.equal(t.controlValue('minKcal',760),800);
+ assert.equal(t.controlValue('minKcal',1400,{maxKcal:900}),900);
+ assert.equal(t.controlValue('maxKcal',300,{minKcal:1000}),1000);
+});
+test('target panel omits instruction and result-count clutter and the view button',()=>{
+ const fs=require('fs'),path=require('path'),html=fs.readFileSync(path.resolve(__dirname,'../menu.html'),'utf8'),js=fs.readFileSync(path.resolve(__dirname,'../assets/meal-targets.js'),'utf8');
+ assert.doesNotMatch(html,/targets-view|targets-intro|targets-goal|Set only the limits/);
+ assert.doesNotMatch(js,/matching combinations · showing|View lunches/);
+ for(const key of t.FIELDS){assert.match(html,new RegExp('id="target-'+key+'"'));assert.match(html,new RegExp('id="target-'+key+'-low"'));}
+});

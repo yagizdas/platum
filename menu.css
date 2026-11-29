@@ -504,7 +504,6 @@ button:active:not(:disabled), .toggle:active .vegan-face { transform:scale(.97);
 .targets-toolbar .text-button { min-height:44px; gap:10px; }
 .targets-summary { flex:1; font-size:14px; line-height:1.45; color:var(--muted); }
 .targets-panel { margin-top:8px; padding:24px; background:var(--surface); border-radius:20px; }
-.targets-intro { font-size:16px; line-height:1.5; margin-bottom:20px; }
 .targets-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 40px; }
 .target-field { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; }
 .target-label { display:flex; align-items:center; gap:10px; font-size:15px; cursor:pointer; }
@@ -527,6 +526,5 @@ button:active:not(:disabled), .toggle:active .vegan-face { transform:scale(.97);
   .targets-summary:empty { display:none; }
   #targets-reset { margin-left:auto; }
 }
-.targets-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:16px; }
-.targets-footer .targets-status { margin:0; }
-.targets-footer button { white-space:nowrap; }
+
+.target-bounds { grid-column:1/-1; display:flex; justify-content:space-between; margin-top:-10px; color:var(--muted); font-size:12px; line-height:1.4; }
