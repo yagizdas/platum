@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="./icons/ui/app-180.png">
   <link rel="preload" href="./assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./icons/artwork.css">
-  <link rel="stylesheet" href="./menu.css?v=target-sliders-1">
+  <link rel="stylesheet" href="./menu.css?v=target-placement-1">
   <link rel="stylesheet" href="./pwa-install.css">
   <script src="./pwa-install.js" defer></script>
 </head>
@@ -57,7 +57,7 @@
         </div>
       </div>
       <section class="targets" aria-label="Lunch targets">
-        <div class="targets-toolbar"><button id="targets-toggle" class="text-button" type="button" aria-haspopup="dialog" aria-controls="targets-panel">Adjust targets</button><p id="targets-summary" class="targets-summary"></p><button id="targets-reset" class="text-button" type="button" hidden>Reset</button></div>
+        <div class="targets-toolbar"><button id="targets-toggle" class="text-button" type="button" aria-haspopup="dialog" aria-controls="targets-panel">Adjust targets</button><div class="targets-active"><p id="targets-summary" class="targets-summary"></p><button id="targets-reset" class="text-button" type="button" hidden>Reset</button></div></div>
         <dialog id="targets-panel" class="targets-panel" aria-labelledby="targets-title">
           <form id="targets-form">
           <div class="targets-heading"><h2 id="targets-title">Adjust targets</h2><button id="targets-close" class="targets-close" type="button" aria-label="Close targets"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button></div>
