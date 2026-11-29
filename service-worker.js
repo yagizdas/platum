@@ -4,7 +4,9 @@ const CACHE_NAME = 'plato-shell-v1';
 const SHELL = [
   './',
   './index.html',
+  './menu',
   './menu.html',
+  './assets/site-url.js',
   './landing.css',
   './landing.js',
   './menu.css',
