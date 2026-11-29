@@ -37,7 +37,9 @@ test('target panel omits instruction and result-count clutter and the view butto
  assert.match(html,/>Adjust targets<\/button>/);
  assert.match(html,/<dialog id="targets-panel"[^>]*aria-labelledby="targets-title">/);
  assert.doesNotMatch(js,/matching combinations · showing|View lunches/);
- for(const key of t.FIELDS){assert.match(html,new RegExp('id="target-'+key+'"'));assert.match(html,new RegExp('id="target-'+key+'-low"'));}
+ assert.doesNotMatch(html,/<input[^>]*type="range"/);
+ assert.equal((html.match(/role="switch"/g)||[]).length,4);
+ for(const key of t.FIELDS){assert.match(html,new RegExp('id="target-'+key+'"'));assert.match(html,new RegExp('id="target-'+key+'-increase"'));assert.match(html,new RegExp('id="target-'+key+'-decrease"'));}
 });
 test('dialog drafts leave applied lunches and storage untouched until Apply',async()=>{
  class Element extends EventTarget {
@@ -52,10 +54,15 @@ test('dialog drafts leave applied lunches and storage untouched until Apply',asy
  const $=id=>global.document.getElementById(id);let writes=0,fetches=0,updates=0,currentGoal='bulk';
  const storage={getItem:()=>null,setItem:()=>writes++};
  const flush=()=>new Promise(resolve=>setImmediate(resolve));
- const edit=(key,value)=>{const enabled=$('target-'+key+'-enabled');enabled.checked=true;enabled.dispatchEvent(new Event('change'));const range=$('target-'+key+'-range');range.value=value;range.dispatchEvent(new Event('input'));range.dispatchEvent(new Event('change'));};
+ const edit=(key,value)=>{const enabled=$('target-'+key+'-enabled');enabled.checked=true;enabled.dispatchEvent(new Event('change'));const number=$('target-'+key);number.value=value;number.dispatchEvent(new Event('change'));};
  try{
   const controls=t.controls({getContext:()=>({campus:c.campus,date:c.date,dataset_id:c.dataset_id,goal:currentGoal,profile:'all',url:'catalog'}),storage,fetcher:async()=>{fetches++;return {ok:true,json:async()=>c};},onUpdate:()=>updates++});
-  controls.contextChanged();$('targets-toggle').click();edit('maxPrice','5');edit('maxPrice','7');
+  controls.contextChanged();$('targets-toggle').click();edit('maxPrice','5');
+  $('target-maxPrice-increase').click();assert.equal($('target-maxPrice').value,'5.50');
+  $('target-maxPrice-decrease').click();assert.equal($('target-maxPrice').value,'5.00');
+  edit('maxPrice','12');assert.equal($('target-maxPrice-increase').disabled,true);
+  edit('maxPrice','1');assert.equal($('target-maxPrice-decrease').disabled,true);
+  edit('maxPrice','7');
   await new Promise(resolve=>setTimeout(resolve,220));
   assert.equal(fetches,0);assert.equal(writes,0);assert.equal(updates,0);assert.equal(controls.hasLimits(),false);assert.equal(controls.variant(),null);assert.equal($('targets-summary').textContent,'');
   $('targets-form').dispatchEvent(new Event('submit',{cancelable:true}));await flush();
@@ -66,7 +73,7 @@ test('dialog drafts leave applied lunches and storage untouched until Apply',asy
    if(dismiss==='escape')$('targets-panel').dispatchEvent(new Event('cancel',{cancelable:true}));else $(dismiss).click();
    assert.equal(controls.variant(),applied);assert.equal(controls.limits().maxPrice,7);assert.equal($('targets-summary').textContent,summary);assert.equal(writes,1);assert.equal(updates,2);
   }
-  $('targets-toggle').click();assert.equal($('target-maxPrice').value,7);$('targets-form').dispatchEvent(new Event('submit',{cancelable:true}));await flush();assert.equal(updates,2);assert.equal(writes,1);
+  $('targets-toggle').click();assert.equal($('target-maxPrice').value,'7.00');$('targets-form').dispatchEvent(new Event('submit',{cancelable:true}));await flush();assert.equal(updates,2);assert.equal(writes,1);
   $('targets-toggle').click();edit('maxPrice','5');currentGoal='cut';controls.contextChanged();assert.equal($('targets-panel').open,false);assert.equal(controls.hasLimits(),false);
   currentGoal='bulk';controls.contextChanged();await flush();assert.equal(controls.limits().maxPrice,7);
   $('targets-reset').click();await flush();assert.equal(controls.hasLimits(),false);assert.equal(controls.variant(),null);

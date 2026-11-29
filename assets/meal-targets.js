@@ -68,13 +68,15 @@
       const editing=draft||raw();
       $('targets-summary').textContent=summary();$('targets-reset').hidden=!hasLimits();
       for(const k of FIELDS){
-        const checked=editing[k]!=null,n=$('target-'+k),r=$('target-'+k+'-range'),bounds=controlBounds(k,editing);
-        $('target-'+k+'-enabled').checked=checked;n.disabled=r.disabled=!checked;
-        for(const input of [n,r]){input.min=bounds.min;input.max=bounds.max;input.step=bounds.step;}
-        const v=checked?editing[k]:controlValue(k,CONTROL_RANGES[k].default,editing);n.value=v;r.value=v;n.setAttribute('aria-invalid',String(invalidLimits&&checked));
-        const unit=k==='maxPrice'?'€':k==='minProtein'?'g':'kcal';
-        $('target-'+k+'-low').textContent=(unit==='€'?'€':'')+bounds.min+(unit==='€'?'':' '+unit);
-        $('target-'+k+'-high').textContent=(unit==='€'?'€':'')+bounds.max+(unit==='€'?'':' '+unit);
+        const checked=editing[k]!=null,n=$('target-'+k),bounds=controlBounds(k,editing);
+        $('target-'+k+'-enabled').checked=checked;n.disabled=!checked;
+        $('target-'+k+'-editor').hidden=!checked;
+        $('target-'+k+'-mode').textContent=checked?'On':'No limit';
+        n.min=bounds.min;n.max=bounds.max;n.step=bounds.step;
+        const v=checked?editing[k]:controlValue(k,CONTROL_RANGES[k].default,editing);
+        n.value=k==='maxPrice'?Number(v).toFixed(2):v;n.setAttribute('aria-invalid',String(invalidLimits&&checked));
+        $('target-'+k+'-decrease').disabled=!checked||v<=bounds.min;
+        $('target-'+k+'-increase').disabled=!checked||v>=bounds.max;
       }
       $('targets-panel').setAttribute('aria-busy',String(busy));
       $('targets-status').textContent=error||(busy?'Updating lunches…':result?.state==='unavailable'?result.message:'');$('targets-status').hidden=!$('targets-status').textContent;
@@ -101,12 +103,15 @@
       const edit=e=>{if(!draft)return;draft[k]=controlValue(k,e.target.value,draft);reflect();};
       $('target-'+k).addEventListener('change',edit);
       $('target-'+k).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur();}});
-      const range=$('target-'+k+'-range');range.addEventListener('input',edit);range.addEventListener('change',edit);
+      for(const [direction,delta]of [['decrease',-1],['increase',1]]){
+        $('target-'+k+'-'+direction).addEventListener('click',()=>{if(!draft||draft[k]==null)return;draft[k]=controlValue(k,draft[k]+delta*CONTROL_RANGES[k].step,draft);reflect();});
+      }
     }
     const panel=$('targets-panel');
     function dismiss(){draft=null;panel.close();reflect();}
     $('targets-toggle').addEventListener('click',()=>{draft={...raw()};reflect();panel.showModal();});
     $('targets-cancel').addEventListener('click',dismiss);
+    $('targets-close').addEventListener('click',dismiss);
     panel.addEventListener('cancel',e=>{e.preventDefault();dismiss();});
     panel.addEventListener('close',()=>{draft=null;reflect();});
     let backdropDown=false;
