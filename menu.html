@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="./icons/ui/app-180.png">
   <link rel="preload" href="./assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./icons/artwork.css">
-  <link rel="stylesheet" href="./menu.css?v=target-steps-1">
+  <link rel="stylesheet" href="./menu.css?v=target-dialog-1">
   <link rel="stylesheet" href="./pwa-install.css">
   <script src="./pwa-install.js" defer></script>
 </head>
@@ -57,16 +57,20 @@
         </div>
       </div>
       <section class="targets" aria-label="Lunch targets">
-        <div class="targets-toolbar"><button id="targets-toggle" class="text-button" type="button" aria-expanded="false" aria-controls="targets-panel">Adjust targets <span aria-hidden="true">↓</span></button><p id="targets-summary" class="targets-summary"></p><button id="targets-reset" class="text-button" type="button" hidden>Reset</button></div>
-        <div id="targets-panel" class="targets-panel" hidden>
+        <div class="targets-toolbar"><button id="targets-toggle" class="text-button" type="button" aria-haspopup="dialog" aria-controls="targets-panel">Adjust targets</button><p id="targets-summary" class="targets-summary"></p><button id="targets-reset" class="text-button" type="button" hidden>Reset</button></div>
+        <dialog id="targets-panel" class="targets-panel" aria-labelledby="targets-title">
+          <form id="targets-form">
+          <h2 id="targets-title">Adjust targets</h2>
           <div class="targets-grid">
             <div class="target-field"><label class="target-label"><input id="target-maxPrice-enabled" type="checkbox">Maximum price</label><div class="target-number"><input id="target-maxPrice" type="number" min="1" max="12" step="0.5" inputmode="decimal" aria-label="Maximum price" disabled><span>€</span></div><input id="target-maxPrice-range" type="range" min="1" max="12" step="0.5" aria-label="Maximum price slider" disabled><div class="target-bounds" aria-hidden="true"><span id="target-maxPrice-low"></span><span id="target-maxPrice-high"></span></div></div>
             <div class="target-field"><label class="target-label"><input id="target-minProtein-enabled" type="checkbox">Minimum protein</label><div class="target-number"><input id="target-minProtein" type="number" min="10" max="100" step="5" inputmode="decimal" aria-label="Minimum protein" disabled><span>g</span></div><input id="target-minProtein-range" type="range" min="10" max="100" step="5" aria-label="Minimum protein slider" disabled><div class="target-bounds" aria-hidden="true"><span id="target-minProtein-low"></span><span id="target-minProtein-high"></span></div></div>
             <div class="target-field"><label class="target-label"><input id="target-minKcal-enabled" type="checkbox">Minimum calories</label><div class="target-number"><input id="target-minKcal" type="number" min="300" max="1500" step="100" inputmode="decimal" aria-label="Minimum calories" disabled><span>kcal</span></div><input id="target-minKcal-range" type="range" min="300" max="1500" step="100" aria-label="Minimum calories slider" disabled><div class="target-bounds" aria-hidden="true"><span id="target-minKcal-low"></span><span id="target-minKcal-high"></span></div></div>
             <div class="target-field"><label class="target-label"><input id="target-maxKcal-enabled" type="checkbox">Maximum calories</label><div class="target-number"><input id="target-maxKcal" type="number" min="300" max="1500" step="100" inputmode="decimal" aria-label="Maximum calories" disabled><span>kcal</span></div><input id="target-maxKcal-range" type="range" min="300" max="1500" step="100" aria-label="Maximum calories slider" disabled><div class="target-bounds" aria-hidden="true"><span id="target-maxKcal-low"></span><span id="target-maxKcal-high"></span></div></div>
           </div>
-          <p id="targets-status" class="targets-status" role="status" aria-live="polite" hidden></p><button id="targets-retry" class="text-button" type="button" hidden>Retry loading alternatives</button>
-        </div>
+          <div class="targets-actions"><button id="targets-cancel" class="text-button" type="button">Cancel</button><button id="targets-apply" class="targets-apply" type="submit">Apply</button></div>
+          </form>
+        </dialog>
+        <p id="targets-status" class="targets-status" role="status" aria-live="polite" hidden></p><button id="targets-retry" class="text-button" type="button" hidden>Retry loading alternatives</button>
       </section>
       <div class="deck-stage">
       <div class="meal-deck" id="meal-deck" role="region" aria-roledescription="carousel" aria-label="Lunch options">
@@ -133,7 +137,7 @@
   <script src="./campus-config.js"></script>
   <script src="./report-config.js"></script>
   <script src="./report-client.js"></script>
-  <script src="./assets/meal-targets.js?v=target-steps-1"></script>
+  <script src="./assets/meal-targets.js?v=target-dialog-1"></script>
   <script>
     'use strict';
     const $ = id => document.getElementById(id);
@@ -625,7 +629,7 @@
     });
     $('previous').addEventListener('click',()=>cycle(-1));$('next').addEventListener('click',()=>cycle(1));
     document.addEventListener('keydown',event=>{
-      if(event.target.matches?.('input,textarea,select,[contenteditable]') || event.target.closest?.('.location-picker') || !$('campus-panel').hidden || $('report-sheet').open || !$('filter-panel').hidden) return;
+      if(event.target.matches?.('input,textarea,select,[contenteditable]') || event.target.closest?.('.location-picker') || !$('campus-panel').hidden || $('report-sheet').open || $('targets-panel').open || !$('filter-panel').hidden) return;
       if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();cycle(event.key==='ArrowRight'?1:-1);}
     });
     $('report-close').addEventListener('click',()=>$('report-sheet').close());

@@ -60,17 +60,18 @@
     const $=id=>document.getElementById(id);
     let saved={};try{storage=storage||globalThis.localStorage;saved=JSON.parse(storage.getItem('plato-targets-v1')||'{}');}catch(_){}
     const values={};for(const goal of GOALS){try{const l=normalize(saved[goal]);for(const k of FIELDS)l[k]=controlValue(k,l[k]);values[goal]=normalize(l);}catch(_){values[goal]=normalize();}}
-    const requests=new Map();let revision=0,result=null,error='',invalidLimits=false,busy=false,timer,contextKey='';
+    const requests=new Map();let revision=0,result=null,error='',invalidLimits=false,busy=false,draft=null,contextKey='';
     const context=()=>getContext(),goal=()=>context()?.goal||'bulk',raw=()=>values[goal()],hasLimits=()=>active(raw());
     function persist(){try{const good={};for(const g of GOALS)good[g]=normalize(values[g]);storage.setItem('plato-targets-v1',JSON.stringify(good));}catch(_){} }
     function summary(){const l=raw(),parts=[];if(l.maxPrice!=null)parts.push('≤ €'+Number(l.maxPrice).toFixed(2));if(l.minProtein!=null)parts.push('≥ '+l.minProtein+' g protein');if(l.minKcal!=null&&l.maxKcal!=null)parts.push(l.minKcal+'–'+l.maxKcal+' kcal');else if(l.minKcal!=null)parts.push('≥ '+l.minKcal+' kcal');else if(l.maxKcal!=null)parts.push('≤ '+l.maxKcal+' kcal');return parts.join(' · ');}
     function reflect(){
+      const editing=draft||raw();
       $('targets-summary').textContent=summary();$('targets-reset').hidden=!hasLimits();
       for(const k of FIELDS){
-        const checked=raw()[k]!=null,n=$('target-'+k),r=$('target-'+k+'-range'),bounds=controlBounds(k,raw());
+        const checked=editing[k]!=null,n=$('target-'+k),r=$('target-'+k+'-range'),bounds=controlBounds(k,editing);
         $('target-'+k+'-enabled').checked=checked;n.disabled=r.disabled=!checked;
         for(const input of [n,r]){input.min=bounds.min;input.max=bounds.max;input.step=bounds.step;}
-        const v=checked?raw()[k]:controlValue(k,CONTROL_RANGES[k].default,raw());n.value=v;r.value=v;n.setAttribute('aria-invalid',String(invalidLimits&&checked));
+        const v=checked?editing[k]:controlValue(k,CONTROL_RANGES[k].default,editing);n.value=v;r.value=v;n.setAttribute('aria-invalid',String(invalidLimits&&checked));
         const unit=k==='maxPrice'?'€':k==='minProtein'?'g':'kcal';
         $('target-'+k+'-low').textContent=(unit==='€'?'€':'')+bounds.min+(unit==='€'?'':' '+unit);
         $('target-'+k+'-high').textContent=(unit==='€'?'€':'')+bounds.max+(unit==='€'?'':' '+unit);
@@ -81,9 +82,9 @@
     }
     function notify(){if(hasLimits())onUpdate();}
     async function run(initialNotify=true){
-      clearTimeout(timer);const token=++revision,c=context(),had=hasLimits();result=null;error='';invalidLimits=false;busy=false;
+      const token=++revision,c=context(),had=hasLimits();result=null;error='';invalidLimits=false;busy=false;
       try{normalize(raw());}catch(e){invalidLimits=true;error=e.message;result={state:'unavailable',plates:[],message:error};reflect();if(initialNotify)onUpdate();return;}
-      if(!c?.date||(!had&&$('targets-panel').hidden)){reflect();if(initialNotify)onUpdate();return;}
+      if(!c?.date||!had){reflect();if(initialNotify)onUpdate();return;}
       if(!c.dataset_id){error='Target search is not available for this menu yet.';result={state:'unavailable',plates:[],message:error};reflect();if(initialNotify)onUpdate();return;}
       busy=true;reflect();if(initialNotify)onUpdate();
       const key=c.campus+':'+c.date+':'+c.dataset_id;
@@ -94,16 +95,33 @@
       }catch(e){if(token!==revision)return;error=e instanceof TypeError?'Could not load lunch alternatives. Please retry.':e.message;result={state:'unavailable',plates:[],message:error};}
       if(token!==revision)return;busy=false;reflect();notify();
     }
+    // Controls edit only a draft. Fetching, ranking and persistence happen on Apply.
     for(const k of FIELDS){
-      $('target-'+k+'-enabled').addEventListener('change',e=>{raw()[k]=e.target.checked?controlValue(k,CONTROL_RANGES[k].default,raw()):null;persist();run();});
-      $('target-'+k).addEventListener('change',e=>{raw()[k]=controlValue(k,e.target.value,raw());persist();run();});
+      $('target-'+k+'-enabled').addEventListener('change',e=>{if(!draft)return;draft[k]=e.target.checked?controlValue(k,CONTROL_RANGES[k].default,draft):null;reflect();});
+      const edit=e=>{if(!draft)return;draft[k]=controlValue(k,e.target.value,draft);reflect();};
+      $('target-'+k).addEventListener('change',edit);
       $('target-'+k).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur();}});
-      const range=$('target-'+k+'-range');range.addEventListener('input',()=>{raw()[k]=controlValue(k,range.value,raw());$('target-'+k).value=range.value;timer&&clearTimeout(timer);timer=setTimeout(()=>{persist();run();},180);});range.addEventListener('change',()=>{persist();run();});
+      const range=$('target-'+k+'-range');range.addEventListener('input',edit);range.addEventListener('change',edit);
     }
-    $('targets-toggle').addEventListener('click',()=>{const open=$('targets-panel').hidden;$('targets-panel').hidden=!open;$('targets-toggle').setAttribute('aria-expanded',String(open));if(open)run(false);});
+    const panel=$('targets-panel');
+    function dismiss(){draft=null;panel.close();reflect();}
+    $('targets-toggle').addEventListener('click',()=>{draft={...raw()};reflect();panel.showModal();});
+    $('targets-cancel').addEventListener('click',dismiss);
+    panel.addEventListener('cancel',e=>{e.preventDefault();dismiss();});
+    panel.addEventListener('close',()=>{draft=null;reflect();});
+    let backdropDown=false;
+    const outside=e=>{const r=panel.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;};
+    panel.addEventListener('pointerdown',e=>{backdropDown=e.target===panel&&outside(e);});
+    panel.addEventListener('click',e=>{if(backdropDown&&e.target===panel&&outside(e))dismiss();backdropDown=false;});
+    $('targets-form').addEventListener('submit',e=>{
+      e.preventDefault();if(!draft)return;
+      const next=normalize(draft),changed=FIELDS.some(k=>next[k]!==raw()[k]);
+      values[goal()]=next;dismiss();
+      if(changed){persist();run();}
+    });
     $('targets-reset').addEventListener('click',()=>{values[goal()]=normalize();persist();run();});
     $('targets-retry').addEventListener('click',()=>run());
-    function contextChanged(){const c=context(),key=c?`${c.campus}:${c.date}:${c.dataset_id}:${c.goal}:${c.profile}`:'';if(key===contextKey)return;contextKey=key;run(false);}
+    function contextChanged(){const c=context(),key=c?`${c.campus}:${c.date}:${c.dataset_id}:${c.goal}:${c.profile}`:'';if(key===contextKey)return;contextKey=key;if(panel.open)dismiss();run(false);}
     reflect();return {contextChanged,refresh:()=>run(),hasLimits,limits:()=>normalize(raw()),variant:()=>hasLimits()?(result||{state:'unavailable',plates:[],message:busy?'Finding lunches for your targets…':'Adjust your targets or reset them.'}):null,
       canAdd:t=>{try{const l=normalize(raw());return (l.maxPrice==null||t.price_cents<=Math.round(l.maxPrice*100))&&(l.maxKcal==null||t.kcal<=l.maxKcal+1e-8);}catch(_){return false;}}};
   }

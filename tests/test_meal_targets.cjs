@@ -34,6 +34,41 @@ test('target controls use bounded half-euro, five-gram and hundred-calorie steps
 test('target panel omits instruction and result-count clutter and the view button',()=>{
  const fs=require('fs'),path=require('path'),html=fs.readFileSync(path.resolve(__dirname,'../menu.html'),'utf8'),js=fs.readFileSync(path.resolve(__dirname,'../assets/meal-targets.js'),'utf8');
  assert.doesNotMatch(html,/targets-view|targets-intro|targets-goal|Set only the limits/);
+ assert.match(html,/>Adjust targets<\/button>/);
+ assert.match(html,/<dialog id="targets-panel"[^>]*aria-labelledby="targets-title">/);
  assert.doesNotMatch(js,/matching combinations · showing|View lunches/);
  for(const key of t.FIELDS){assert.match(html,new RegExp('id="target-'+key+'"'));assert.match(html,new RegExp('id="target-'+key+'-low"'));}
+});
+test('dialog drafts leave applied lunches and storage untouched until Apply',async()=>{
+ class Element extends EventTarget {
+  constructor(){super();this.hidden=true;this.value='';this.checked=false;this.open=false;this.attributes={};}
+  setAttribute(k,v){this.attributes[k]=v;}
+  showModal(){this.open=true;}
+  close(){this.open=false;this.dispatchEvent(new Event('close'));}
+  click(){this.dispatchEvent(new Event('click'));}
+ }
+ const elements=new Map(),previous=global.document;
+ global.document={getElementById:id=>{if(!elements.has(id))elements.set(id,new Element());return elements.get(id);}};
+ const $=id=>global.document.getElementById(id);let writes=0,fetches=0,updates=0,currentGoal='bulk';
+ const storage={getItem:()=>null,setItem:()=>writes++};
+ const flush=()=>new Promise(resolve=>setImmediate(resolve));
+ const edit=(key,value)=>{const enabled=$('target-'+key+'-enabled');enabled.checked=true;enabled.dispatchEvent(new Event('change'));const range=$('target-'+key+'-range');range.value=value;range.dispatchEvent(new Event('input'));range.dispatchEvent(new Event('change'));};
+ try{
+  const controls=t.controls({getContext:()=>({campus:c.campus,date:c.date,dataset_id:c.dataset_id,goal:currentGoal,profile:'all',url:'catalog'}),storage,fetcher:async()=>{fetches++;return {ok:true,json:async()=>c};},onUpdate:()=>updates++});
+  controls.contextChanged();$('targets-toggle').click();edit('maxPrice','5');edit('maxPrice','7');
+  await new Promise(resolve=>setTimeout(resolve,220));
+  assert.equal(fetches,0);assert.equal(writes,0);assert.equal(updates,0);assert.equal(controls.hasLimits(),false);assert.equal(controls.variant(),null);assert.equal($('targets-summary').textContent,'');
+  $('targets-form').dispatchEvent(new Event('submit',{cancelable:true}));await flush();
+  assert.equal($('targets-panel').open,false);assert.equal(writes,1);assert.equal(fetches,1);assert.equal(updates,2);assert.equal(controls.limits().maxPrice,7);assert.equal(controls.variant().plates[0].total.price_cents,650);
+  const applied=controls.variant(),summary=$('targets-summary').textContent;
+  for(const dismiss of ['targets-cancel','escape']){
+   $('targets-toggle').click();edit('maxPrice','5');
+   if(dismiss==='escape')$('targets-panel').dispatchEvent(new Event('cancel',{cancelable:true}));else $(dismiss).click();
+   assert.equal(controls.variant(),applied);assert.equal(controls.limits().maxPrice,7);assert.equal($('targets-summary').textContent,summary);assert.equal(writes,1);assert.equal(updates,2);
+  }
+  $('targets-toggle').click();assert.equal($('target-maxPrice').value,7);$('targets-form').dispatchEvent(new Event('submit',{cancelable:true}));await flush();assert.equal(updates,2);assert.equal(writes,1);
+  $('targets-toggle').click();edit('maxPrice','5');currentGoal='cut';controls.contextChanged();assert.equal($('targets-panel').open,false);assert.equal(controls.hasLimits(),false);
+  currentGoal='bulk';controls.contextChanged();await flush();assert.equal(controls.limits().maxPrice,7);
+  $('targets-reset').click();await flush();assert.equal(controls.hasLimits(),false);assert.equal(controls.variant(),null);
+ }finally{global.document=previous;}
 });
