@@ -19,5 +19,5 @@ test('public pages gate analytics, expose legal notices and remove visit countin
  }
  assert.doesNotMatch(read('pwa-install.js'),/localStorage\.setItem|showPrompt|plato-visit-count'\)\s*\|\|/);
  const legal=read('assets/legal/index.html');assert.doesNotMatch(legal,/data-operator-draft|data-retention-draft|operator named above|email in the Impressum/);
- assert.match(legal,/not a complete legal notice/);
+ assert.doesNotMatch(legal,/\bstaging\b|\bpreview\b|\bdraft\b/i);
 });
