@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f5f5f1">
+  <title>Privacy & site information — Plato</title>
+  <link rel="icon" type="image/webp" href="../../icons/ui/tray.webp">
+  <link rel="stylesheet" href="./legal.css">
+  <script src="../privacy.js?v=privacy-1" defer></script>
+</head>
+<body>
+<main>
+  <a class="back" href="../../">Back to Plato</a>
+  <h1>Privacy & site information</h1>
+  <p class="updated">Privacy preview · Last updated 29 November 2026</p>
+
+  <p class="hint">Staging preview: provider and contact details have not been supplied. This page is not a complete legal notice.</p>
+  <p>Plato is an independent lunch-planning project for students. It is not an official service of TUM or Studierendenwerk München Oberbayern and is not affiliated with, endorsed by or operated by either organisation.</p>
+
+  <section aria-labelledby="food-title">
+    <h2 id="food-title">Menus, prices & nutrition</h2>
+    <p>Plato combines menu items into suggested lunches. Nutrition, serving weights and scoop sizes are estimates, including estimates generated with AI. Some prices are calculated using assumed portion weights or fallback price rules. Actual dishes, portions, prices and availability can differ.</p>
+    <p>The suggestions are for everyday meal planning, not personalised medical advice. Illustrations are representative artwork, not photographs of the actual food. Dietary filters are not an allergy-safety guarantee. For allergies, intolerances or medically necessary diets, check the current official information and ask the cafeteria staff before eating.</p>
+    <p>Menu names and source menu information come from <strong>Studierendenwerk München Oberbayern</strong>. Any rights in that source information remain with the respective rights holders. Plato adds translations, combinations, portion calculations, estimated nutrition and rankings. These adaptations are maintained by Plato, not by Studierendenwerk.</p>
+    <p>Original menus: <a href="https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_421_-de.html" rel="noopener noreferrer">Arcisstraße</a> · <a href="https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_422_-de.html" rel="noopener noreferrer">Garching</a>. Price information is also matched from <a href="https://github.com/TUM-Dev/eat-api" rel="noopener noreferrer">TUM-Dev/eat-api</a>. See Studierendenwerk’s <a href="https://www.studierendenwerk-muenchen-oberbayern.de/impressum/" rel="noopener noreferrer">published reuse conditions</a>.</p>
+  </section>
+
+  <section aria-labelledby="privacy-title">
+    <h2 id="privacy-title">Privacy notice</h2>
+    <p>You do not need an account to use the meal picker. We do not ask for your name, weight, medical history or payment details to generate recommendations.</p>
+    <p>Your saved nutrition targets and dietary selections are processed in your browser. They are not sent to an AI model. Server-side AI requests used to prepare menu estimates contain menu information rather than visitors’ saved settings.</p>
+  </section>
+
+  <section aria-labelledby="hosting-title">
+    <h2 id="hosting-title">Hosting & technical requests</h2>
+    <p>The website is hosted through GitHub Pages. Opening a page sends technical connection information, including your IP address, requested URL and browser-supplied headers, to the hosting infrastructure. The meal-report service uses Cloudflare Workers and Cloudflare D1.</p>
+    <p>These services are used to deliver the site, maintain security and handle requested functionality. Where personal data is processed for these purposes, the intended legal basis is Article 6(1)(f) GDPR: our legitimate interest in operating a reliable and secure student tool. Provider-side processing, logging and retention are described in the providers’ notices.</p>
+    <p>GitHub and Cloudflare are international providers; processing is not guaranteed to take place only in Germany or the EU. Their notices describe applicable locations and transfer safeguards. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">GitHub privacy statement</a> · <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer">Cloudflare privacy policy</a>.</p>
+  </section>
+
+  <section aria-labelledby="storage-title">
+    <h2 id="storage-title">Saved settings on your device</h2>
+    <p>Plato uses browser storage to remember your chosen campus, goal, dietary filters, nutrition targets and locally hidden plates. The app also uses a service worker and browser cache to keep site files available and reduce repeated downloads. Stored preferences remain until you reset them, clear site data or your browser removes them; cached files can be refreshed or evicted by the browser.</p>
+    <p>Plato does not use a visit counter to trigger installation hints. Older local install-hint counters are removed when the updated site runs. You can still install Plato using your browser’s own installation command.</p>
+    <div class="actions"><button id="clear-saved-settings" type="button">Clear saved settings</button></div>
+    <p id="settings-status" class="hint" role="status" aria-live="polite"></p>
+    <p class="hint">Report identifier stored on this device: <span id="report-device-id">Not read yet.</span></p>
+  </section>
+
+  <section aria-labelledby="reports-title">
+    <h2 id="reports-title">Meal availability reports</h2>
+    <p>If you use “Can’t get this plate?”, your browser submits a random device identifier, the menu date, campus, selected goal, dish identifiers and the dish you reported. The server records the report time. The identifier is stored in your browser and helps limit repeated submissions and count distinct reports. It does not contain your name, but it is a persistent identifier and is not treated as a guarantee of anonymity.</p>
+    <p>The intended legal basis is Article 6(1)(f) GDPR: maintaining usable availability information and preventing abuse. The identifier is generated when you submit a report, rather than simply opening the site.</p>
+    <p>The live report service currently has no automatic deletion rule. This staging preview does not change server-side report retention or delete existing reports. Provider-side technical logs follow the providers’ own retention rules. A defined report-retention policy remains to be completed before this notice can be treated as final.</p>
+  </section>
+
+  <section aria-labelledby="analytics-title">
+    <h2 id="analytics-title">Optional analytics</h2>
+    <p>Plato uses Cloudflare Web Analytics to understand visits, page views, referring sites, approximate countries, browser/device categories and page performance. Cloudflare describes this service as cookie-free and states that it does not collect or use visitors’ personal data for Web Analytics. Loading the analytics script nevertheless connects your browser to Cloudflare.</p>
+    <p>Optional analytics are <strong>off by default</strong>. We load the Cloudflare analytics script only after you select “Allow analytics”. The legal basis for this optional measurement is your consent under Article 6(1)(a) GDPR and, where applicable, §25(1) TDDDG. Refusing does not restrict the meal picker.</p>
+    <p>Your choice is stored locally for up to 180 days, or until you clear it. This choice record is needed to remember your privacy preference. You can change it below. Withdrawal applies to future measurement; other open Plato tabs reload to apply withdrawal.</p>
+    <div class="actions" role="group" aria-label="Analytics preferences"><button type="button" data-analytics-choice="denied" aria-pressed="false">Decline analytics</button><button type="button" data-analytics-choice="granted" aria-pressed="false">Allow analytics</button></div>
+    <p id="analytics-status" class="hint" role="status" aria-live="polite"></p>
+    <p><a href="https://developers.cloudflare.com/web-analytics/about/" rel="noopener noreferrer">Cloudflare Web Analytics documentation</a> · <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer">Cloudflare privacy policy</a>.</p>
+  </section>
+
+  <section aria-labelledby="rights-title">
+    <h2 id="rights-title">Your rights & contact</h2>
+    <p>Where the GDPR applies, you may have rights to access, correct, erase or restrict processing of your personal data, receive portable data where applicable, and object to processing based on legitimate interests. Consent, where used, can be withdrawn for the future without affecting processing carried out lawfully before withdrawal.</p>
+    <p>A public contact address has not been supplied for this preview. Data-controller contact details remain to be completed. For a report-related request, the menu date, campus and device identifier can help locate the relevant record; please do not send unnecessary health information. You can also complain to a competent data-protection supervisory authority, including one in your place of residence, work or the alleged infringement. For a privately operated site based in Bavaria, this will generally be the <a href="https://www.lda.bayern.de/" rel="noopener noreferrer">Bavarian State Office for Data Protection Supervision (BayLDA)</a>.</p>
+  </section>
+</main>
+</body>
+</html>

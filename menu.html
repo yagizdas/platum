@@ -13,9 +13,10 @@
   <link rel="apple-touch-icon" href="./icons/ui/app-180.png">
   <link rel="preload" href="./assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./icons/artwork.css">
-  <link rel="stylesheet" href="./menu.css?v=compact-cards-3">
+  <link rel="stylesheet" href="./menu.css?v=privacy-footer-1">
   <link rel="stylesheet" href="./pwa-install.css">
-  <script src="./pwa-install.js" defer></script>
+  <link rel="stylesheet" href="./assets/privacy.css?v=privacy-1">
+  <script src="./pwa-install.js?v=privacy-1" defer></script>
 </head>
 <body>
   <div class="shell">
@@ -173,6 +174,7 @@
     </main>
     <footer>
       <a id="official-menu" href="https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_421_-de.html" target="_blank" rel="noopener noreferrer">Official menu ↗</a>
+      <a class="legal-link" href="./assets/legal/">Privacy</a>
     </footer>
   </div>
   <script src="./dish-icons.js"></script>
@@ -987,7 +989,6 @@
     let savedCampus;try {savedCampus=localStorage.getItem('mensa-campus');} catch(_) {}
     selectCampus(requested.get('campus') || (requested.has('date')?'arcisstr':savedCampus) || 'arcisstr',true);
   </script>
-  <!-- Cloudflare Web Analytics: public site token, not an API credential. -->
-  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"482f582aea284a558d117db67e0bda5f"}'></script>
+  <script src="./assets/privacy.js?v=privacy-1" data-plato-analytics defer></script>
 </body>
 </html>
