@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="./icons/ui/app-180.png">
   <link rel="preload" href="./assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./icons/artwork.css">
-  <link rel="stylesheet" href="./menu.css?v=target-polish-1">
+  <link rel="stylesheet" href="./menu.css?v=target-sliders-1">
   <link rel="stylesheet" href="./pwa-install.css">
   <script src="./pwa-install.js" defer></script>
 </head>
@@ -63,39 +63,48 @@
           <div class="targets-heading"><h2 id="targets-title">Adjust targets</h2><button id="targets-close" class="targets-close" type="button" aria-label="Close targets"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button></div>
           <div class="targets-grid">
             <div class="target-field">
-              <label class="target-label" for="target-maxPrice-enabled">Maximum price</label>
-              <label class="target-switch"><span id="target-maxPrice-mode">No limit</span><input id="target-maxPrice-enabled" type="checkbox" role="switch" aria-label="Maximum price"><span class="target-switch-track" aria-hidden="true"></span></label>
+              <label class="target-label" for="target-maxPrice-enabled">Price</label>
+              <label class="target-switch"><span id="target-maxPrice-mode">No limit</span><input id="target-maxPrice-enabled" type="checkbox" role="switch" aria-label="Filter by price"><span class="target-switch-track" aria-hidden="true"></span></label>
               <div id="target-maxPrice-editor" class="target-editor" hidden>
-                <button id="target-maxPrice-decrease" class="target-step" type="button" aria-label="Decrease maximum price">−</button>
-                <div class="target-number"><span>€</span><input id="target-maxPrice" type="number" min="1" max="12" step="0.5" inputmode="decimal" aria-label="Maximum price" disabled></div>
-                <button id="target-maxPrice-increase" class="target-step" type="button" aria-label="Increase maximum price">+</button>
+                <div class="target-value-line"><span class="target-hint">Maximum</span><div class="target-values">
+                  <div class="target-number"><span>€</span><input id="target-maxPrice" type="number" min="1" max="12" step=".5" inputmode="decimal" aria-label="Maximum price" disabled></div>
+                </div></div>
+                <div id="target-maxPrice-slider" class="target-range">
+                  <div class="target-range-track" aria-hidden="true"><span class="target-range-fill"></span></div>
+                  <input id="target-maxPrice-range" type="range" min="1" max="12" step=".5" aria-label="Maximum price" disabled>
+                </div>
+                <div class="target-bounds" aria-hidden="true"><span>€1</span><span>€12</span></div>
               </div>
             </div>
             <div class="target-field">
-              <label class="target-label" for="target-minProtein-enabled">Minimum protein</label>
-              <label class="target-switch"><span id="target-minProtein-mode">No limit</span><input id="target-minProtein-enabled" type="checkbox" role="switch" aria-label="Minimum protein"><span class="target-switch-track" aria-hidden="true"></span></label>
+              <label class="target-label" for="target-minProtein-enabled">Protein</label>
+              <label class="target-switch"><span id="target-minProtein-mode">No limit</span><input id="target-minProtein-enabled" type="checkbox" role="switch" aria-label="Filter by protein"><span class="target-switch-track" aria-hidden="true"></span></label>
               <div id="target-minProtein-editor" class="target-editor" hidden>
-                <button id="target-minProtein-decrease" class="target-step" type="button" aria-label="Decrease minimum protein">−</button>
-                <div class="target-number"><input id="target-minProtein" type="number" min="10" max="100" step="5" inputmode="decimal" aria-label="Minimum protein" disabled><span>g</span></div>
-                <button id="target-minProtein-increase" class="target-step" type="button" aria-label="Increase minimum protein">+</button>
+                <div class="target-value-line"><span class="target-hint">Minimum</span><div class="target-values">
+                  <div class="target-number"><input id="target-minProtein" type="number" min="10" max="100" step="5" inputmode="decimal" aria-label="Minimum protein" disabled><span>g</span></div>
+                </div></div>
+                <div id="target-minProtein-slider" class="target-range">
+                  <div class="target-range-track" aria-hidden="true"><span class="target-range-fill"></span></div>
+                  <input id="target-minProtein-range" type="range" min="10" max="100" step="5" aria-label="Minimum protein" disabled>
+                </div>
+                <div class="target-bounds" aria-hidden="true"><span>10 g</span><span>100 g</span></div>
               </div>
             </div>
             <div class="target-field">
-              <label class="target-label" for="target-minKcal-enabled">Minimum calories</label>
-              <label class="target-switch"><span id="target-minKcal-mode">No limit</span><input id="target-minKcal-enabled" type="checkbox" role="switch" aria-label="Minimum calories"><span class="target-switch-track" aria-hidden="true"></span></label>
-              <div id="target-minKcal-editor" class="target-editor" hidden>
-                <button id="target-minKcal-decrease" class="target-step" type="button" aria-label="Decrease minimum calories">−</button>
-                <div class="target-number"><input id="target-minKcal" type="number" min="300" max="1500" step="100" inputmode="decimal" aria-label="Minimum calories" disabled><span>kcal</span></div>
-                <button id="target-minKcal-increase" class="target-step" type="button" aria-label="Increase minimum calories">+</button>
-              </div>
-            </div>
-            <div class="target-field">
-              <label class="target-label" for="target-maxKcal-enabled">Maximum calories</label>
-              <label class="target-switch"><span id="target-maxKcal-mode">No limit</span><input id="target-maxKcal-enabled" type="checkbox" role="switch" aria-label="Maximum calories"><span class="target-switch-track" aria-hidden="true"></span></label>
-              <div id="target-maxKcal-editor" class="target-editor" hidden>
-                <button id="target-maxKcal-decrease" class="target-step" type="button" aria-label="Decrease maximum calories">−</button>
-                <div class="target-number"><input id="target-maxKcal" type="number" min="300" max="1500" step="100" inputmode="decimal" aria-label="Maximum calories" disabled><span>kcal</span></div>
-                <button id="target-maxKcal-increase" class="target-step" type="button" aria-label="Increase maximum calories">+</button>
+              <label class="target-label" for="target-calories-enabled">Calories</label>
+              <label class="target-switch"><span id="target-calories-mode">No limit</span><input id="target-calories-enabled" type="checkbox" role="switch" aria-label="Filter by calories"><span class="target-switch-track" aria-hidden="true"></span></label>
+              <div id="target-calories-editor" class="target-editor" hidden>
+                <div class="target-value-line"><span class="target-hint">Between</span><div class="target-values">
+                  <div class="target-number"><input id="target-minKcal" type="number" min="300" max="1500" step="100" inputmode="decimal" aria-label="Minimum calories" disabled></div>
+                  <span class="target-to" aria-hidden="true">–</span>
+                  <div class="target-number"><input id="target-maxKcal" type="number" min="300" max="1500" step="100" inputmode="decimal" aria-label="Maximum calories" disabled><span>kcal</span></div>
+                </div></div>
+                <div id="target-calories-slider" class="target-range">
+                  <div class="target-range-track" aria-hidden="true"><span class="target-range-fill"></span></div>
+                  <input id="target-minKcal-range" type="range" min="300" max="1500" step="100" aria-label="Minimum calories" disabled>
+                  <input id="target-maxKcal-range" type="range" min="300" max="1500" step="100" aria-label="Maximum calories" disabled>
+                </div>
+                <div class="target-bounds" aria-hidden="true"><span>300 kcal</span><span>1500 kcal</span></div>
               </div>
             </div>
           </div>
@@ -169,7 +178,7 @@
   <script src="./campus-config.js"></script>
   <script src="./report-config.js"></script>
   <script src="./report-client.js"></script>
-  <script src="./assets/meal-targets.js?v=target-polish-1"></script>
+  <script src="./assets/meal-targets.js?v=target-sliders-1"></script>
   <script>
     'use strict';
     const $ = id => document.getElementById(id);

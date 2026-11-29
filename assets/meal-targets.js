@@ -60,6 +60,9 @@
     const $=id=>document.getElementById(id);
     let saved={};try{storage=storage||globalThis.localStorage;saved=JSON.parse(storage.getItem('plato-targets-v1')||'{}');}catch(_){}
     const values={};for(const goal of GOALS){try{const l=normalize(saved[goal]);for(const k of FIELDS)l[k]=controlValue(k,l[k]);values[goal]=normalize(l);}catch(_){values[goal]=normalize();}}
+    const groups={maxPrice:['maxPrice'],minProtein:['minProtein'],calories:['minKcal','maxKcal']};
+    const groupFor=k=>k==='minKcal'||k==='maxKcal'?'calories':k;
+    const completeCalories=l=>{if(l.minKcal!=null||l.maxKcal!=null){l.minKcal??=CONTROL_RANGES.minKcal.min;l.maxKcal??=CONTROL_RANGES.maxKcal.max;}return l;};
     const requests=new Map();let revision=0,result=null,error='',invalidLimits=false,busy=false,draft=null,contextKey='';
     const context=()=>getContext(),goal=()=>context()?.goal||'bulk',raw=()=>values[goal()],hasLimits=()=>active(raw());
     function persist(){try{const good={};for(const g of GOALS)good[g]=normalize(values[g]);storage.setItem('plato-targets-v1',JSON.stringify(good));}catch(_){} }
@@ -67,17 +70,30 @@
     function reflect(){
       const editing=draft||raw();
       $('targets-summary').textContent=summary();$('targets-reset').hidden=!hasLimits();
-      for(const k of FIELDS){
-        const checked=editing[k]!=null,n=$('target-'+k),bounds=controlBounds(k,editing);
-        $('target-'+k+'-enabled').checked=checked;n.disabled=!checked;
-        $('target-'+k+'-editor').hidden=!checked;
-        $('target-'+k+'-mode').textContent=checked?'On':'No limit';
-        n.min=bounds.min;n.max=bounds.max;n.step=bounds.step;
-        const v=checked?editing[k]:controlValue(k,CONTROL_RANGES[k].default,editing);
-        n.value=k==='maxPrice'?Number(v).toFixed(2):v;n.setAttribute('aria-invalid',String(invalidLimits&&checked));
-        $('target-'+k+'-decrease').disabled=!checked||v<=bounds.min;
-        $('target-'+k+'-increase').disabled=!checked||v>=bounds.max;
+      for(const [group,keys]of Object.entries(groups)){
+        const checked=keys.some(k=>editing[k]!=null);
+        $('target-'+group+'-enabled').checked=checked;
+        $('target-'+group+'-editor').hidden=!checked;
+        $('target-'+group+'-mode').textContent=checked?'On':'No limit';
       }
+      for(const k of FIELDS){
+        const checked=groups[groupFor(k)].some(key=>editing[key]!=null),n=$('target-'+k),r=$('target-'+k+'-range'),bounds=controlBounds(k,editing),full=CONTROL_RANGES[k];
+        n.disabled=r.disabled=!checked;n.min=bounds.min;n.max=bounds.max;n.step=bounds.step;
+        // Both calorie handles share a fixed scale; effective bounds prevent crossing.
+        r.min=full.min;r.max=full.max;r.step=full.step;
+        const v=editing[k]??controlValue(k,full.default,editing);
+        n.value=k==='maxPrice'?Number(v).toFixed(2):v;r.value=v;
+        n.setAttribute('aria-invalid',String(invalidLimits&&checked));
+        r.setAttribute('aria-valuemin',bounds.min);r.setAttribute('aria-valuemax',bounds.max);
+        r.setAttribute('aria-valuetext',k==='maxPrice'?'€'+Number(v).toFixed(2)+' maximum':v+(k==='minProtein'?' grams minimum':' kilocalories '+(k==='minKcal'?'minimum':'maximum')));
+      }
+      const percent=k=>{const r=CONTROL_RANGES[k];return (Number($('target-'+k+'-range').value)-r.min)/(r.max-r.min)*100;};
+      for(const group of Object.keys(groups)){
+        const slider=$('target-'+group+'-slider');
+        slider.style.setProperty('--range-start',(group==='maxPrice'?0:percent(group==='calories'?'minKcal':'minProtein'))+'%');
+        slider.style.setProperty('--range-end',(group==='minProtein'?100:percent(group==='calories'?'maxKcal':'maxPrice'))+'%');
+      }
+      $('target-minKcal-range').style.zIndex=Number($('target-minKcal-range').value)===CONTROL_RANGES.minKcal.max?'3':'1';
       $('targets-panel').setAttribute('aria-busy',String(busy));
       $('targets-status').textContent=error||(busy?'Updating lunches…':result?.state==='unavailable'?result.message:'');$('targets-status').hidden=!$('targets-status').textContent;
       $('targets-retry').hidden=!error||invalidLimits||!context()?.dataset_id;
@@ -98,18 +114,29 @@
       if(token!==revision)return;busy=false;reflect();notify();
     }
     // Controls edit only a draft. Fetching, ranking and persistence happen on Apply.
+    for(const [group,keys]of Object.entries(groups)){
+      $('target-'+group+'-enabled').addEventListener('change',e=>{if(!draft)return;for(const k of keys)draft[k]=e.target.checked?controlValue(k,CONTROL_RANGES[k].default,draft):null;reflect();});
+      const slider=$('target-'+group+'-slider');let dragging=null;
+      const position=e=>{const rect=slider.getBoundingClientRect(),r=CONTROL_RANGES[keys[0]],fraction=Math.max(0,Math.min(1,(e.clientX-rect.left-12)/(rect.width-24)));return r.min+fraction*(r.max-r.min);};
+      const move=e=>{if(!draft||!dragging)return;draft[dragging.key]=controlValue(dragging.key,position(e),draft);reflect();};
+      slider.addEventListener('pointerdown',e=>{
+        if(!draft||!keys.some(k=>draft[k]!=null)||e.target.tagName==='INPUT'||e.button!==0)return;
+        e.preventDefault();const value=position(e),key=keys.length===1?keys[0]:Math.abs(value-draft.minKcal)<Math.abs(value-draft.maxKcal)?'minKcal':value<draft.minKcal?'minKcal':'maxKcal';
+        dragging={key,id:e.pointerId};slider.setPointerCapture(e.pointerId);$('target-'+key+'-range').focus({preventScroll:true});move(e);
+      });
+      slider.addEventListener('pointermove',e=>{if(dragging?.id===e.pointerId)move(e);});
+      const stop=e=>{if(dragging?.id===e.pointerId)dragging=null;};
+      slider.addEventListener('pointerup',stop);slider.addEventListener('pointercancel',stop);slider.addEventListener('lostpointercapture',stop);
+    }
     for(const k of FIELDS){
-      $('target-'+k+'-enabled').addEventListener('change',e=>{if(!draft)return;draft[k]=e.target.checked?controlValue(k,CONTROL_RANGES[k].default,draft):null;reflect();});
-      const edit=e=>{if(!draft)return;draft[k]=controlValue(k,e.target.value,draft);reflect();};
+      const edit=e=>{if(!draft)return;completeCalories(draft);draft[k]=controlValue(k,e.target.value,draft)??(k==='minKcal'?CONTROL_RANGES[k].min:k==='maxKcal'?CONTROL_RANGES[k].max:null);reflect();};
       $('target-'+k).addEventListener('change',edit);
       $('target-'+k).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur();}});
-      for(const [direction,delta]of [['decrease',-1],['increase',1]]){
-        $('target-'+k+'-'+direction).addEventListener('click',()=>{if(!draft||draft[k]==null)return;draft[k]=controlValue(k,draft[k]+delta*CONTROL_RANGES[k].step,draft);reflect();});
-      }
+      const range=$('target-'+k+'-range');range.addEventListener('input',edit);range.addEventListener('change',edit);
     }
     const panel=$('targets-panel');
     function dismiss(){draft=null;panel.close();reflect();}
-    $('targets-toggle').addEventListener('click',()=>{draft={...raw()};reflect();panel.showModal();});
+    $('targets-toggle').addEventListener('click',()=>{draft=completeCalories({...raw()});reflect();panel.showModal();});
     $('targets-cancel').addEventListener('click',dismiss);
     $('targets-close').addEventListener('click',dismiss);
     panel.addEventListener('cancel',e=>{e.preventDefault();dismiss();});

@@ -37,13 +37,14 @@ test('target panel omits instruction and result-count clutter and the view butto
  assert.match(html,/>Adjust targets<\/button>/);
  assert.match(html,/<dialog id="targets-panel"[^>]*aria-labelledby="targets-title">/);
  assert.doesNotMatch(js,/matching combinations · showing|View lunches/);
- assert.doesNotMatch(html,/<input[^>]*type="range"/);
- assert.equal((html.match(/role="switch"/g)||[]).length,4);
- for(const key of t.FIELDS){assert.match(html,new RegExp('id="target-'+key+'"'));assert.match(html,new RegExp('id="target-'+key+'-increase"'));assert.match(html,new RegExp('id="target-'+key+'-decrease"'));}
+ assert.equal((html.match(/type="range"/g)||[]).length,4);
+ assert.equal((html.match(/role="switch"/g)||[]).length,3);
+ for(const label of ['Price','Protein','Calories'])assert.match(html,new RegExp('>'+label+'<\\/label>'));
+ for(const key of t.FIELDS){assert.match(html,new RegExp('id="target-'+key+'"'));assert.match(html,new RegExp('id="target-'+key+'-range"'));}
 });
 test('dialog drafts leave applied lunches and storage untouched until Apply',async()=>{
  class Element extends EventTarget {
-  constructor(){super();this.hidden=true;this.value='';this.checked=false;this.open=false;this.attributes={};}
+  constructor(){super();this.hidden=true;this.value='';this.checked=false;this.open=false;this.attributes={};this.style={setProperty(){}};}
   setAttribute(k,v){this.attributes[k]=v;}
   showModal(){this.open=true;}
   close(){this.open=false;this.dispatchEvent(new Event('close'));}
@@ -54,14 +55,12 @@ test('dialog drafts leave applied lunches and storage untouched until Apply',asy
  const $=id=>global.document.getElementById(id);let writes=0,fetches=0,updates=0,currentGoal='bulk';
  const storage={getItem:()=>null,setItem:()=>writes++};
  const flush=()=>new Promise(resolve=>setImmediate(resolve));
- const edit=(key,value)=>{const enabled=$('target-'+key+'-enabled');enabled.checked=true;enabled.dispatchEvent(new Event('change'));const number=$('target-'+key);number.value=value;number.dispatchEvent(new Event('change'));};
+ const edit=(key,value)=>{const enabled=$('target-'+(key==='minKcal'||key==='maxKcal'?'calories':key)+'-enabled');if(!enabled.checked){enabled.checked=true;enabled.dispatchEvent(new Event('change'));}const number=$('target-'+key);number.value=value;number.dispatchEvent(new Event('change'));};
  try{
   const controls=t.controls({getContext:()=>({campus:c.campus,date:c.date,dataset_id:c.dataset_id,goal:currentGoal,profile:'all',url:'catalog'}),storage,fetcher:async()=>{fetches++;return {ok:true,json:async()=>c};},onUpdate:()=>updates++});
   controls.contextChanged();$('targets-toggle').click();edit('maxPrice','5');
-  $('target-maxPrice-increase').click();assert.equal($('target-maxPrice').value,'5.50');
-  $('target-maxPrice-decrease').click();assert.equal($('target-maxPrice').value,'5.00');
-  edit('maxPrice','12');assert.equal($('target-maxPrice-increase').disabled,true);
-  edit('maxPrice','1');assert.equal($('target-maxPrice-decrease').disabled,true);
+  for(let price=5;price<=10;price+=.5){const r=$('target-maxPrice-range');r.value=price;r.dispatchEvent(new Event('input'));}
+  assert.equal($('target-maxPrice').value,'10.00');
   edit('maxPrice','7');
   await new Promise(resolve=>setTimeout(resolve,220));
   assert.equal(fetches,0);assert.equal(writes,0);assert.equal(updates,0);assert.equal(controls.hasLimits(),false);assert.equal(controls.variant(),null);assert.equal($('targets-summary').textContent,'');
@@ -77,5 +76,14 @@ test('dialog drafts leave applied lunches and storage untouched until Apply',asy
   $('targets-toggle').click();edit('maxPrice','5');currentGoal='cut';controls.contextChanged();assert.equal($('targets-panel').open,false);assert.equal(controls.hasLimits(),false);
   currentGoal='bulk';controls.contextChanged();await flush();assert.equal(controls.limits().maxPrice,7);
   $('targets-reset').click();await flush();assert.equal(controls.hasLimits(),false);assert.equal(controls.variant(),null);
+  $('targets-toggle').click();edit('minKcal','1000');edit('maxKcal','800');
+  assert.equal($('target-minKcal').value,1000);assert.equal($('target-maxKcal').value,1000);
+  assert.equal($('target-minKcal-range').min,300);assert.equal($('target-minKcal-range').max,1500);
+  assert.equal($('target-maxKcal-range').attributes['aria-valuemin'],1000);
+  $('target-minKcal').value='';$('target-minKcal').dispatchEvent(new Event('change'));assert.equal($('target-minKcal').value,300);
+  $('target-maxKcal').value='';$('target-maxKcal').dispatchEvent(new Event('change'));assert.equal($('target-maxKcal').value,1500);
+  const calorieToggle=$('target-calories-enabled');calorieToggle.checked=false;calorieToggle.dispatchEvent(new Event('change'));
+  assert.equal($('target-calories-editor').hidden,true);assert.equal($('target-minKcal-range').disabled,true);assert.equal($('target-maxKcal-range').disabled,true);
+  $('targets-form').dispatchEvent(new Event('submit',{cancelable:true}));await flush();assert.equal(controls.hasLimits(),false);
  }finally{global.document=previous;}
 });
