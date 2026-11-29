@@ -84,7 +84,7 @@ h1 { font-size: clamp(40px, 4vw, 60px); font-weight: 700; line-height: 1; letter
 .receipt { padding: 32px 40px 24px; border-radius: var(--radius); background: var(--plate); touch-action: pan-y pinch-zoom; }
 .plate-overview { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 48px; min-height: 316px; }
 .plate-art { width: 100%; }
-.plate-summary { padding-block: 24px; }
+.plate-summary { padding-block: 16px; }
 h2 { max-width: 24ch; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.05; font-weight: 600; letter-spacing: -.045em; text-wrap: balance; }
 h2.is-long { font-size: clamp(28px, 2.6vw, 36px); }
 .plate-side { margin-top: 14px; font-size: 20px; color: var(--muted); line-height: 1.35; }
@@ -280,8 +280,8 @@ button:active:not(:disabled), .toggle:active .vegan-face { transform:scale(.97);
 @media (max-width:520px) { .heading-actions { width:100%; } .heading-actions .day-strip { flex:1; min-width:0; width:auto; margin:0; gap:2px; } .heading-actions .day-button { min-width:40px; padding-inline:4px; } .filter-panel { right:0; width:min(280px,calc(100vw - 48px)); } }
 @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none!important; transition:none!important; } }
 
-/* The tray stays fixed. View-transition snapshots belong only to its contents. */
-.receipt { position:relative; isolation:isolate; height:560px; display:flex; flex-direction:column; background:var(--plate); transition:none; }
+/* Cards fit their contents; view-transition snapshots belong only to the contents. */
+.receipt { position:relative; isolation:isolate; height:auto; display:flex; flex-direction:column; background:var(--plate); transition:none; }
 .receipt > :not(.tray-tints) { position:relative; z-index:1; }
 .plate-overview { flex:1; min-height:0; }
 .plate-actions { flex:none; }
@@ -324,8 +324,7 @@ button:active:not(:disabled), .toggle:active .vegan-face { transform:scale(.97);
 ::view-transition-group(root) { animation:none; }
 ::view-transition-image-pair(digit-price-0),::view-transition-image-pair(digit-price-1),::view-transition-image-pair(digit-price-2),::view-transition-image-pair(digit-price-3),::view-transition-image-pair(digit-price-4),::view-transition-image-pair(digit-price-5),::view-transition-image-pair(digit-kcal-0),::view-transition-image-pair(digit-kcal-1),::view-transition-image-pair(digit-kcal-2),::view-transition-image-pair(digit-kcal-3),::view-transition-image-pair(digit-protein-0),::view-transition-image-pair(digit-protein-1),::view-transition-image-pair(digit-protein-2) { overflow:clip; }
 @media(max-width:760px) {
-  .receipt { height:650px; }
-  .plate-overview { display:grid; grid-template-rows:240px 1fr; align-content:start; }
+  .plate-overview { display:grid; grid-template-rows:240px auto; align-content:start; }
   .plate-summary { align-self:start; }
   .day-indicator { border-radius:16px; }
   .mode-indicator { border-radius:20px; }
@@ -351,7 +350,6 @@ button:active:not(:disabled), .toggle:active .vegan-face { transform:scale(.97);
 .heading > h1 { flex:1; min-width:0; }
 .heading-actions { justify-content:flex-end; flex:none; }
 .heading .day-strip { margin:0; width:auto; }
-.receipt { height:500px; }
 .plate-overview { align-items:center; }
 .plate-summary { align-self:center; }
 .plate-actions { display:grid; grid-template-columns:1fr auto 1fr; }
@@ -368,8 +366,7 @@ button:active:not(:disabled), .toggle:active .vegan-face { transform:scale(.97);
   .heading > h1 { flex-basis:100%; }
   .heading-actions { width:100%; justify-content:space-between; }
   .heading .day-strip { flex:0 1 auto; justify-content:flex-start; gap:4px; }
-  .receipt { height:650px; }
-  .plate-overview { grid-template-rows:240px 1fr; }
+  .plate-overview { grid-template-rows:240px auto; }
   .plate-summary { align-self:center; }
   .plate-actions { grid-template-columns:1fr auto; }
   .alternatives { grid-column:1; justify-self:start; }
@@ -444,8 +441,7 @@ button:active:not(:disabled), .toggle:active .vegan-face { transform:scale(.97);
   .heading .day-button { width:100%; min-width:0; min-height:64px; padding:10px 4px; }
   .controls { margin-bottom:18px; }
   .goals button, .diet-tile { height:112px; min-height:112px; padding-block:10px; }
-  .receipt { height:570px; }
-  .plate-overview { grid-template-rows:210px 1fr; gap:8px; }
+  .plate-overview { grid-template-rows:210px auto; gap:8px; }
   .plate-art { --dish-height:190px; }
   .plate-summary { padding-top:0; }
 }
@@ -466,7 +462,7 @@ button:active:not(:disabled), .toggle:active .vegan-face { transform:scale(.97);
 @media(max-width:520px) { .location-picker .campus-panel { width:min(280px,calc(100vw - 40px)); } }
 @media(max-width:760px) {
   /* Long published station names and multi-item meals must not collide with actions. */
-  .receipt { height:auto; min-height:570px; }
+  .receipt { min-height:0; }
   .plate-overview { grid-template-rows:210px auto; }
 }
 
@@ -482,14 +478,13 @@ button:active:not(:disabled), .toggle:active .vegan-face { transform:scale(.97);
 .meal-deck > .deck-preview, .meal-deck > .deck-departing { position:absolute; inset:0; height:100%; min-height:0; margin:0; pointer-events:none; }
 .deck-preview[data-depth='1'] { z-index:2; transform:translateY(-14px) scale(.97) rotate(-.7deg); }
 .deck-preview[data-depth='2'] { z-index:1; transform:translateY(-28px) scale(.94) rotate(.7deg); }
-.meal-deck > .deck-revealed { height:500px; bottom:auto; }
+.meal-deck > .deck-revealed { height:auto; min-height:0; bottom:auto; }
 .deck-departing { z-index:4; }
 .ingredient-panel { padding-inline:0; border-radius:0; background:transparent; }
 .details-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 24px; }
 .details-actions { display:flex; align-items:center; gap:24px; }
 .details-actions .report-button { margin:0; }
 @media(max-width:760px) {
-  .meal-deck > .deck-revealed { height:auto; min-height:570px; }
   .details-heading { align-items:flex-start; }
   .details-heading .ingredients-title { flex-basis:100%; }
   .details-actions { width:100%; justify-content:space-between; gap:12px; }

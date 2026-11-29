@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="./icons/ui/app-180.png">
   <link rel="preload" href="./assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./icons/artwork.css">
-  <link rel="stylesheet" href="./menu.css?v=target-placement-2">
+  <link rel="stylesheet" href="./menu.css?v=compact-cards-1">
   <link rel="stylesheet" href="./pwa-install.css">
   <script src="./pwa-install.js" defer></script>
 </head>
@@ -210,7 +210,7 @@
           card.classList.remove('deck-revealed');card.replaceChildren($('plate').querySelector('.tray-tints').cloneNode(true));
         }
       }
-      deckDragDirection=0;
+      deckDragDirection=0;$('meal-deck').style.minHeight='';
     }
     function copyPlateCard(plate) {
       const card=$('plate').cloneNode(true);
@@ -247,7 +247,7 @@
       }
     }
     function renderDeck(plates=[],backwards=false) {
-      const host=$('meal-deck');host.querySelectorAll('.deck-preview').forEach(card=>card.remove());
+      const host=$('meal-deck');host.style.minHeight='';host.querySelectorAll('.deck-preview').forEach(card=>card.remove());
       const direction=backwards?-1:1;
       if(plates.length>1)warmDeckPlate(plates[loopIndex(plateIndex-direction,plates.length)]);
       for(let depth=Math.min(2,plates.length-1);depth>=1;depth--) {
@@ -729,6 +729,7 @@
           const card=copyPlateCard(plates[Number(edge.dataset.plateIndex)]);
           card.classList.add('deck-revealed');card.style.height='';
           card.dataset.depth='1';card.dataset.plateIndex=edge.dataset.plateIndex;edge.replaceWith(card);
+          $('meal-deck').style.minHeight=Math.max(dragArea.offsetHeight,card.offsetHeight)+'px';
         }
       }
       const offset=dragOffset(distance),progress=Math.min(Math.abs(offset)/dragArea.clientWidth,1);
