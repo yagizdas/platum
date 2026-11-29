@@ -1,0 +1,88 @@
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.PlateTargets=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
+  'use strict';
+  const GOALS=['bulk','cut','budget'],PROFILES=['all','vegan','vegetarian','no_pork','no_beef','no_pork_beef'];
+  const FIELDS=['maxPrice','minProtein','minKcal','maxKcal'];
+  function normalize(input={}){
+    const out={};for(const k of FIELDS){const v=input[k];out[k]=v==null||v===''?null:Number(v);if(out[k]!==null&&(!Number.isFinite(out[k])||out[k]<0))throw Error('Targets must be zero or a positive number.');}
+    if(out.maxPrice!==null&&Math.abs(out.maxPrice*100-Math.round(out.maxPrice*100))>1e-6)throw Error('Enter the price to the nearest cent.');
+    if(out.minKcal!==null&&out.maxKcal!==null&&out.minKcal>out.maxKcal)throw Error('Minimum calories must not exceed maximum calories.');return out;
+  }
+  const active=limits=>FIELDS.some(k=>limits[k]!=null);
+  function fits(t,l){return (l.maxPrice==null||t.price_cents<=Math.round(l.maxPrice*100))&&(l.minProtein==null||t.protein_g+1e-8>=l.minProtein)&&(l.minKcal==null||t.kcal+1e-8>=l.minKcal)&&(l.maxKcal==null||t.kcal<=l.maxKcal+1e-8);}
+  function validate(c,context){
+    if(!c||c.schema_version!==1||!/^\d{4}-\d{2}-\d{2}$/.test(c.date)||!['arcisstr','garching'].includes(c.campus)||!Array.isArray(c.portions)||!Array.isArray(c.candidates)||c.candidates.length>200000||JSON.stringify(c.profiles)!==JSON.stringify(PROFILES))throw Error('Invalid target-search data.');
+    if(context&&(c.date!==context.date||c.campus!==context.campus||c.dataset_id!==context.dataset_id))throw Error('The target-search data does not match this menu. Reload the menu and try again.');
+    if(!c.policy||c.policy.bulk!==.5||c.policy.cut!==.8||c.policy.budget!==.8)throw Error('Invalid target-search policy.');
+    for(const p of c.portions)if(!p||typeof p.id!=='string'||!Number.isFinite(p.price_cents)||!Number.isFinite(p.weight_g)||typeof p.name!=='string')throw Error('Invalid meal portion.');
+    for(const r of c.candidates){if(!Array.isArray(r)||r.length!==12||!Array.isArray(r[0])||r[0].length<1||r[0].length>4||r[0].some(i=>!Number.isInteger(i)||!c.portions[i])||r.slice(1,8).some(n=>!Number.isFinite(n)||n<0)||r[7]>900||r.slice(8,11).some(n=>n!==null&&!Number.isFinite(n))||!Number.isInteger(r[11])||r[11]<1||r[11]>63)throw Error('Invalid meal combination.');}
+    return c;
+  }
+  function lex(a,b){for(let i=0;i<Math.min(a.length,b.length);i++){if(Array.isArray(a[i])){const v=lex(a[i],b[i]);if(v)return v;}else if(a[i]!==b[i])return a[i]<b[i]?-1:1;}return a.length-b.length;}
+  function weights(items){const groups={core:new Map(),side:new Map()};for(const i of items){const g=groups[i.role==='main'&&!i.standing?'core':'side'];g.set(i.id,Math.min(1,(g.get(i.id)||0)+Math.max(0,i.weight_g)/150));}return groups;}
+  function similarity(a,b){let total=0,den=0;for(const [name,w]of [['core',.8],['side',.2]]){const x=a[name],y=b[name];if(!x.size&&!y.size)continue;let overlap=0,leftSize=0,rightSize=0;for(const [k,v]of x){leftSize+=v;overlap+=Math.min(v,y.get(k)||0);}for(const v of y.values())rightSize+=v;total+=w*(2*overlap/(leftSize+rightSize));den+=w;}return den?total/den:0;}
+  function materialize(c,p,goal){const r=p.row;return {title:p.items.map(i=>(i.name_en||i.name).replace(/\s*\([^)]*\)/g,'').split(/\s+(?:with|on|served|in|made from)\s+/i)[0].trim()).join(' + '),reason:null,picked_by:'target_search',counter:null,counters:[],stations:c.campus==='garching'?[...new Set(p.items.map(i=>i.station))]:[],items:p.items,
+      total:{price_cents:r[1],price_eur:r[1]/100,kcal:r[2]/100,protein_g:r[3]/100,fat_g:r[4]/100,carbs_g:r[5]/100,weight_g:r[6],non_soup_weight_g:r[7],soup_weight_g:r[6]-r[7]},score:{total:p.score},has_estimated_prices:p.items.some(i=>i.price_source==='config')};}
+  function query(c,{goal='bulk',profile='all',limits={},excluded=()=>false}={}){
+    if(!GOALS.includes(goal)||!PROFILES.includes(profile))throw Error('Invalid lunch context.');
+    const l=normalize(limits),column=8+GOALS.indexOf(goal),mask=1<<PROFILES.indexOf(profile);const matches=[];
+    for(const row of c.candidates){if(row[column]===null||!(row[11]&mask)||!fits({price_cents:row[1],kcal:row[2]/100,protein_g:row[3]/100},l))continue;
+      const items=row[0].map(i=>c.portions[i]),ids=items.map(i=>i.id).sort(),key=ids.join('|');if(excluded(key))continue;
+      matches.push({row,items,ids,key,tie:items.map(i=>[i.id,i.count]).sort(lex),score:row[column]});}
+    matches.sort((a,b)=>b.score-a.score||a.row[1]-b.row[1]||(goal==='bulk'?lex(a.ids,b.ids):0)||lex(a.tie,b.tie));
+    // Constraints precede portion selection and the top-100 MMR pool.
+    const seen=new Set(),distinct=[];for(const p of matches){if(seen.has(p.key))continue;seen.add(p.key);distinct.push(p);}
+    const pool=distinct.slice(0,100);if(!pool.length)return {state:'unavailable',plates:[],match_count:0,portion_count:matches.length,message:c.message||'No lunch combinations match your targets. Adjust a limit or reset your targets.'};
+    const best=pool[0].score,scale=Math.max(1,best-pool.at(-1).score),lambda=c.policy[goal],chosen=[],chosenSet=new Set();for(const p of pool)p.weights=weights(p.items);
+    for(let pick=0;pick<Math.min(5,pool.length);pick++){
+      const evaluated=[];for(let i=0;i<pool.length;i++){if(chosenSet.has(i))continue;const quality=Math.max(0,1-(best-pool[i].score)/scale),maxSim=chosen.length?Math.max(...chosen.map(j=>similarity(pool[i].weights,pool[j].weights))):0;evaluated.push({i,quality,value:lambda*quality-(1-lambda)*maxSim});}
+      evaluated.sort((a,b)=>b.value-a.value||b.quality-a.quality||a.i-b.i);const i=pick===0?0:evaluated[0].i;chosen.push(i);chosenSet.add(i);
+    }
+    return {state:'ready',plates:chosen.map(i=>materialize(c,pool[i],goal)),match_count:distinct.length,portion_count:matches.length,message:''};
+  }
+  function controls({getContext,onUpdate,onView=()=>{},fetcher=globalThis.fetch,storage}){
+    const $=id=>document.getElementById(id),defaults={maxPrice:7,minProtein:40,minKcal:500,maxKcal:1000};
+    let saved={};try{storage=storage||globalThis.localStorage;saved=JSON.parse(storage.getItem('plato-targets-v1')||'{}');}catch(_){}
+    const values={};for(const goal of GOALS){try{values[goal]=normalize(saved[goal]);}catch(_){values[goal]=normalize();}}
+    const requests=new Map();let revision=0,result=null,error='',invalidLimits=false,busy=false,timer,contextKey='';
+    const context=()=>getContext(),goal=()=>context()?.goal||'bulk',raw=()=>values[goal()],hasLimits=()=>active(raw());
+    function persist(){try{const good={};for(const g of GOALS)good[g]=normalize(values[g]);storage.setItem('plato-targets-v1',JSON.stringify(good));}catch(_){} }
+    function summary(){const l=raw(),parts=[];if(l.maxPrice!=null)parts.push('≤ €'+Number(l.maxPrice).toFixed(2));if(l.minProtein!=null)parts.push('≥ '+l.minProtein+' g protein');if(l.minKcal!=null&&l.maxKcal!=null)parts.push(l.minKcal+'–'+l.maxKcal+' kcal');else if(l.minKcal!=null)parts.push('≥ '+l.minKcal+' kcal');else if(l.maxKcal!=null)parts.push('≤ '+l.maxKcal+' kcal');return parts.join(' · ');}
+    function reflect(){
+      $('targets-summary').textContent=summary();$('targets-reset').hidden=!hasLimits();
+      $('targets-goal').textContent=goal()[0].toUpperCase()+goal().slice(1);
+      for(const k of FIELDS){const checked=raw()[k]!=null,n=$('target-'+k),r=$('target-'+k+'-range');$('target-'+k+'-enabled').checked=checked;n.disabled=r.disabled=!checked;const v=checked?raw()[k]:defaults[k];n.value=v;r.max=String(Math.max(Number(r.dataset.max),Math.ceil(Number(v)||0)));r.value=v;n.setAttribute('aria-invalid',String(invalidLimits));}
+      $('targets-panel').setAttribute('aria-busy',String(busy));
+      $('targets-status').textContent=error|| (busy?'Finding lunches for your targets…':result?.state==='ready'?`${result.match_count} matching combinations · showing ${result.plates.length} lunch options.`:result?.message||'Set only the limits you need.');
+      $('targets-retry').hidden=!error||invalidLimits||!context()?.dataset_id;$('targets-view').disabled=busy||!!error||result?.state!=='ready';
+    }
+    function notify(){if(hasLimits())onUpdate();}
+    async function run(initialNotify=true){
+      clearTimeout(timer);const token=++revision,c=context(),had=hasLimits();result=null;error='';invalidLimits=false;busy=false;
+      try{normalize(raw());}catch(e){invalidLimits=true;error=e.message;result={state:'unavailable',plates:[],message:error};reflect();if(initialNotify)onUpdate();return;}
+      if(!c?.date||(!had&&$('targets-panel').hidden)){reflect();if(initialNotify)onUpdate();return;}
+      if(!c.dataset_id){error='Target search is not available for this menu yet.';result={state:'unavailable',plates:[],message:error};reflect();if(initialNotify)onUpdate();return;}
+      busy=true;reflect();if(initialNotify)onUpdate();
+      const key=c.campus+':'+c.date+':'+c.dataset_id;
+      try{
+        if(!requests.has(key))requests.set(key,fetcher(c.url,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Could not load lunch alternatives. Please retry.');return r.json();}).then(v=>validate(v,c)).catch(e=>{requests.delete(key);throw e;}));
+        const catalog=await requests.get(key);if(token!==revision)return;
+        result=query(catalog,{goal:c.goal,profile:c.profile,limits:raw(),excluded:c.excluded});
+      }catch(e){if(token!==revision)return;error=e instanceof TypeError?'Could not load lunch alternatives. Please retry.':e.message;result={state:'unavailable',plates:[],message:error};}
+      if(token!==revision)return;busy=false;reflect();notify();
+    }
+    for(const k of FIELDS){
+      $('target-'+k+'-enabled').addEventListener('change',e=>{raw()[k]=e.target.checked?defaults[k]:null;persist();run();});
+      $('target-'+k).addEventListener('change',e=>{raw()[k]=e.target.value===''?null:Number(e.target.value);persist();run();});
+      $('target-'+k).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur();}});
+      const range=$('target-'+k+'-range');range.addEventListener('input',()=>{raw()[k]=Number(range.value);$('target-'+k).value=range.value;timer&&clearTimeout(timer);timer=setTimeout(()=>{persist();run();},180);});range.addEventListener('change',()=>{persist();run();});
+    }
+    $('targets-toggle').addEventListener('click',()=>{const open=$('targets-panel').hidden;$('targets-panel').hidden=!open;$('targets-toggle').setAttribute('aria-expanded',String(open));if(open)run(false);});
+    $('targets-view').addEventListener('click',()=>{$('targets-panel').hidden=true;$('targets-toggle').setAttribute('aria-expanded','false');onView();});
+    $('targets-reset').addEventListener('click',()=>{values[goal()]=normalize();persist();run();});
+    $('targets-retry').addEventListener('click',()=>run());
+    function contextChanged(){const c=context(),key=c?`${c.campus}:${c.date}:${c.dataset_id}:${c.goal}:${c.profile}`:'';if(key===contextKey)return;contextKey=key;run(false);}
+    reflect();return {contextChanged,refresh:()=>run(),hasLimits,limits:()=>normalize(raw()),variant:()=>hasLimits()?(result||{state:'unavailable',plates:[],message:busy?'Finding lunches for your targets…':'Adjust your targets or reset them.'}):null,
+      canAdd:t=>{try{const l=normalize(raw());return (l.maxPrice==null||t.price_cents<=Math.round(l.maxPrice*100))&&(l.maxKcal==null||t.kcal<=l.maxKcal+1e-8);}catch(_){return false;}}};
+  }
+  return {GOALS,PROFILES,FIELDS,normalize,active,fits,validate,query,similarity,controls};
+});

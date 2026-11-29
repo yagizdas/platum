@@ -56,6 +56,19 @@
           </section>
         </div>
       </div>
+      <section class="targets" aria-label="Lunch targets">
+        <div class="targets-toolbar"><button id="targets-toggle" class="text-button" type="button" aria-expanded="false" aria-controls="targets-panel">Adjust targets <span aria-hidden="true">↓</span></button><p id="targets-summary" class="targets-summary"></p><button id="targets-reset" class="text-button" type="button" hidden>Reset</button></div>
+        <div id="targets-panel" class="targets-panel" hidden>
+          <p class="targets-intro">Your <span id="targets-goal">Bulk</span> targets. Set only the limits you need.</p>
+          <div class="targets-grid">
+            <div class="target-field"><label class="target-label"><input id="target-maxPrice-enabled" type="checkbox">Maximum price</label><div class="target-number"><input id="target-maxPrice" type="number" min="0" step="any" inputmode="decimal" aria-label="Maximum price" disabled><span>€</span></div><input id="target-maxPrice-range" type="range" min="0" max="15" data-max="15" step="0.01" aria-label="Maximum price slider" disabled></div>
+            <div class="target-field"><label class="target-label"><input id="target-minProtein-enabled" type="checkbox">Minimum protein</label><div class="target-number"><input id="target-minProtein" type="number" min="0" step="any" inputmode="decimal" aria-label="Minimum protein" disabled><span>g</span></div><input id="target-minProtein-range" type="range" min="0" max="200" data-max="200" step="1" aria-label="Minimum protein slider" disabled></div>
+            <div class="target-field"><label class="target-label"><input id="target-minKcal-enabled" type="checkbox">Minimum calories</label><div class="target-number"><input id="target-minKcal" type="number" min="0" step="any" inputmode="decimal" aria-label="Minimum calories" disabled><span>kcal</span></div><input id="target-minKcal-range" type="range" min="0" max="2000" data-max="2000" step="25" aria-label="Minimum calories slider" disabled></div>
+            <div class="target-field"><label class="target-label"><input id="target-maxKcal-enabled" type="checkbox">Maximum calories</label><div class="target-number"><input id="target-maxKcal" type="number" min="0" step="any" inputmode="decimal" aria-label="Maximum calories" disabled><span>kcal</span></div><input id="target-maxKcal-range" type="range" min="0" max="2000" data-max="2000" step="25" aria-label="Maximum calories slider" disabled></div>
+          </div>
+          <div class="targets-footer"><p id="targets-status" class="targets-status" role="status" aria-live="polite">Set only the limits you need.</p><button id="targets-view" class="text-button" type="button">View lunches ↓</button></div><button id="targets-retry" class="text-button" type="button" hidden>Retry loading alternatives</button>
+        </div>
+      </section>
       <div class="deck-stage">
       <div class="meal-deck" id="meal-deck" role="region" aria-roledescription="carousel" aria-label="Lunch options">
       <section class="receipt" aria-labelledby="plate-title" aria-roledescription="slide" aria-busy="true" id="plate">
@@ -121,6 +134,7 @@
   <script src="./campus-config.js"></script>
   <script src="./report-config.js"></script>
   <script src="./report-client.js"></script>
+  <script src="./assets/meal-targets.js"></script>
   <script>
     'use strict';
     const $ = id => document.getElementById(id);
@@ -426,11 +440,18 @@
       return !types.includes('unknown') && !(selection.noPork && types.includes('pork')) && !(selection.noBeef && types.includes('beef'));
     }
     function variant() {
+      const custom=targetControls.variant();if(custom)return custom;
       const profile=filterProfile();
       const key=selection.goal+'_'+(selection.vegan?'vegan':profile || 'all');
       if(profile && !selection.vegan && data.filtered_variants?.[selection.goal+'_'+profile]) return data.filtered_variants[selection.goal+'_'+profile];
       return data.variants[selection.goal+(selection.vegan?'_vegan':'_all')];
     }
+    const targetControls=PlateTargets.controls({
+      getContext:()=>({campus,date:data?.date,goal:selection.goal,profile:selection.vegan?'vegan':filterProfile() || 'all',dataset_id:data?.targets?.dataset_id,
+        url:data?'./'+Campuses.get(campus).data+'/days/'+data.date+'.targets.json':null,excluded:key=>brokenKeys.has(key)||reports.isHidden(selectedDate,key)}),
+      onView:()=>$('plate').scrollIntoView({behavior:reducedMotion.matches?'instant':'smooth',block:'start'}),
+      onUpdate:()=>{if(data){plateIndex=0;selectedExtras.clear();$('extras-wrap').open=false;render();}}
+    });
     const visiblePlates=()=>variant().plates.filter(p=>{
       const key=PlateReports.plateKey(p.items.map(i=>i.id));
       return p.items.every(allowedItem) && !brokenKeys.has(key) && !reports.isHidden(selectedDate,key);
@@ -456,7 +477,7 @@
       try {localStorage.setItem('mensa-plate',JSON.stringify(selection));} catch(_) {}
       $('extras-wrap').open=false;
       plateIndex=0;selectedExtras.clear();
-      syncControls();if(data) render();
+      targetControls.contextChanged();syncControls();if(data) render();
     }
     function empty(title,text,icon='empty') {
       renderDeck();
@@ -491,6 +512,8 @@
         button.append(art,name,price,mark);
         button.setAttribute('aria-label',extra.name_en+' · '+extra.serving+' · '+money(extra.price_cents)+' · '+rounded(extra.protein_g)+'g protein, estimated');
         button.setAttribute('aria-pressed',String(selectedExtras.has(index)));
+        const sum=totals();button.disabled=!selectedExtras.has(index)&&!targetControls.canAdd({price_cents:sum.price_cents+extra.price_cents,kcal:sum.kcal+extra.kcal});
+        if(button.disabled)button.setAttribute('aria-label',button.getAttribute('aria-label')+' · exceeds your targets');
         button.addEventListener('click',()=>{
           if(selectedExtras.has(index)) selectedExtras.delete(index);else selectedExtras.add(index);
           mark.textContent=selectedExtras.has(index)?'−':'+';
@@ -544,7 +567,7 @@
       const plates=visiblePlates();
       if(v.state!=='ready' || !plates.length) return empty(filterProfile()?'No plates match your filters.':'No plate fits this goal today.',filterProfile()?'Try another goal or adjust your dietary filters.':v.message);
       plateIndex=Math.min(plateIndex,plates.length-1);
-      const p=currentPlate();$('empty').hidden=true;$('plate').classList.remove('is-empty');$('secondary-actions').hidden=false;
+      const p=currentPlate();if(targetControls.hasLimits()&&!targetControls.canAdd(totals(p)))selectedExtras.clear();$('empty').hidden=true;$('plate').classList.remove('is-empty');$('secondary-actions').hidden=false;
       const main=p.items.find(item=>item.role==='main') || p.items[0],title=briefDish(main);
       renderIllustration();
       $('plate-title').textContent=title;$('plate-title').lang=main.name_en?'en':'de';
@@ -635,7 +658,7 @@
             await reportClient.report({date,variant:key,plate_dish_ids:p.items.map(i=>i.id),tapped_dish_id:item.id});
             if(campus===location) $('report-sheet').close();
             if(data && campus===location && selectedDate===date && key===selection.goal+(selection.vegan?'_vegan':'_all')) {
-              selectedExtras.clear();plateIndex=plateIndex%Math.max(visiblePlates().length,1);render();
+              selectedExtras.clear();plateIndex=plateIndex%Math.max(visiblePlates().length,1);if(targetControls.hasLimits())targetControls.refresh();else render();
               $('notice').textContent="Thanks, we'll swap it.";
             }
           } catch(error) {$('report-error').textContent=error.message || 'Couldn’t send. Please try again.';}
@@ -803,7 +826,7 @@
           if(token!==loadToken) return;
           selectedDate=row.date;pendingDate=undefined;plateIndex=0;selectedExtras.clear();brokenKeys=new Set();
           $('extras-wrap').open=false;
-          data=payload;stale=data.date!==row.date;renderDays();dateLabel(row.date);syncControls();renderPlate();
+          data=payload;stale=data.date!==row.date;targetControls.contextChanged();renderDays();dateLabel(row.date);syncControls();renderPlate();
         },'day',direction);
         if(!committed || token!==loadToken) return;
         $('plate').setAttribute('aria-busy','false');$('notice').textContent=(data.warnings || []).join(' ');
@@ -811,6 +834,7 @@
         if(token===loadToken) {
           const previous=currentPlate();
           brokenKeys=new Set(broken);
+          if(broken.length&&targetControls.hasLimits()){targetControls.refresh();return;}
           const next=previous?visiblePlates().findIndex(p=>p===previous):-1;
           if(next<0 && previous) {plateIndex=0;render();}
         }
@@ -871,7 +895,7 @@
       document.querySelectorAll('[data-campus]').forEach(button=>button.setAttribute('aria-checked',String(button.dataset.campus===campus)));
       $('official-menu').href=Campuses.get(campus).official;
       document.title='Plato — '+Campuses.get(campus).label;
-      weekIndex=undefined;data=undefined;selectedDate=undefined;pendingDate=undefined;
+      weekIndex=undefined;data=undefined;selectedDate=undefined;pendingDate=undefined;targetControls.contextChanged();
       selectedExtras.clear();plateIndex=0;brokenKeys=new Set();$('days').hidden=true;$('notice').textContent='';
       setFilterOpen(false);$('extras-wrap').open=false;
       if($('report-sheet').open) $('report-sheet').close();

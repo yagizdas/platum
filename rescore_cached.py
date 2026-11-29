@@ -1,5 +1,6 @@
 """Rescore the saved batch's exact dates, with no source fetches or LLM calls."""
 from datetime import date
+import json
 
 from campuses import CAMPUS_IDS, campus_config, campus_data
 from common import ROOT, load_config, read_json, write_json
@@ -11,6 +12,7 @@ from combination_e import attach_e_experiment
 from combination_f import attach_f_experiment, build_f_experiment
 from combination_g import attach_g_experiment
 from recommendations import apply_recommendations, EMPTY_PROPOSALS
+from target_candidates import build_candidates
 
 
 def rescore(root=ROOT, campus="arcisstr", *, experiments=False):
@@ -30,6 +32,13 @@ def rescore(root=ROOT, campus="arcisstr", *, experiments=False):
     for day, payload in days.items():
         if config.get('recommendations') and payload.get('schema_version') == 2:
             payload = apply_recommendations(payload, menus[day], cache, config)
+            catalog = build_candidates(menus[day], cache, config)
+            target_file = data / 'days' / f'{day}.targets.json'
+            target_file.parent.mkdir(parents=True, exist_ok=True)
+            temporary = target_file.with_suffix('.json.tmp')
+            temporary.write_text(json.dumps(catalog,ensure_ascii=False,separators=(',',':'),allow_nan=False)+'\n')
+            temporary.replace(target_file)
+            payload['targets'] = {'schema_version':1,'dataset_id':catalog['dataset_id']}
         elif campus == 'arcisstr' and payload.get('schema_version') == 2:
             ranking = build_experiment(menus[day], cache, config, goals=GOALS, top_k=SCAN_K)
             shortlist = {**ranking, 'variants': {key: {**v, 'plates': v['plates'][:TOP_K]}

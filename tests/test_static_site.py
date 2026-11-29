@@ -25,7 +25,8 @@ def test_workflows_package_every_local_menu_script():
     assert scripts
     for workflow in ("daily.yml", "publish.yml"):
         definition = (ROOT / ".github" / "workflows" / workflow).read_text()
-        missing = {script for script in scripts if script not in definition}
+        missing = {script for script in scripts if script not in definition
+                   and not (script.startswith('assets/') and 'cp -R "$source/assets"' in definition)}
         assert not missing, f"{workflow} does not package: {sorted(missing)}"
 
 
@@ -80,6 +81,7 @@ def test_packaging_allows_a_static_file_to_exist_only_on_staging(tmp_path, workf
         (campus / "proposals/private-cache.json").write_text('{}')
     # Optional scripts may exist only on the staging branch.
     (main / "staging-source" / "font-trial.js").write_text("// staging-only fixture\n")
+    (main / 'staging-source/data/days/2026-11-30.targets.json').write_text('{"schema_version":1}')
 
     result = subprocess.run(
         ["bash", "-euo", "pipefail", "-c", _packaging_script(workflow)],
@@ -99,6 +101,7 @@ def test_packaging_allows_a_static_file_to_exist_only_on_staging(tmp_path, workf
         assert not (main / 'dist/staging/label' / obsolete).exists()
     assert (main / "dist" / "data" / "today.json").is_file()
     assert (main / "dist" / "staging" / "data" / "today.json").is_file()
+    assert (main / 'dist/staging/data/days/2026-11-30.targets.json').is_file()
     for site in (main / "dist", main / "dist" / "staging"):
         for private in (".env", "data/dish_cache.json", "data/proposals", "data/judgments"):
             assert not (site / private).exists()
