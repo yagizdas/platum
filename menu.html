@@ -181,7 +181,7 @@
   <script src="./menu-days.js"></script>
   <script src="./campus-config.js"></script>
   <script src="./report-config.js"></script>
-  <script src="./report-client.js"></script>
+  <script src="./report-client.js?v=daily-visitors-1"></script>
   <script src="./assets/meal-targets.js?v=target-sliders-1"></script>
   <script>
     'use strict';
@@ -989,6 +989,6 @@
     let savedCampus;try {savedCampus=localStorage.getItem('mensa-campus');} catch(_) {}
     selectCampus(requested.get('campus') || (requested.has('date')?'arcisstr':savedCampus) || 'arcisstr',true);
   </script>
-  <script src="./assets/privacy.js?v=privacy-1" data-plato-analytics defer></script>
+  <script src="./assets/privacy.js?v=daily-visitors-1" defer></script>
 </body>
 </html>

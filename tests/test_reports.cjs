@@ -54,3 +54,12 @@ test('campus-specific hidden plates and requests never affect the other campus',
   await garching.broken(payload.date);assert(sent[1].url.endsWith('&campus=garching'));
   await arcis.report(payload);assert.equal(sent[2].body.device_id,sent[0].body.device_id);
 });
+
+test('visitor opt-outs affect only the existing availability request, with no new tracking request',async()=>{
+  const store=storage(),sent=[];
+  const client=create('https://reports.example',{storage:store,fetcher:async(url)=>{sent.push(url);return {ok:true,json:async()=>({broken:[]})};}});
+  await client.broken(payload.date);assert(!sent[0].includes('metrics=off'));
+  store.setItem('plato-metrics-opt-out','1');await client.broken(payload.date);assert(sent[1].endsWith('&metrics=off'));
+  store.setItem('plato-metrics-opt-out','0');store.setItem('plato-privacy-v1',JSON.stringify({analytics:'denied'}));
+  await client.broken(payload.date);assert(sent[2].endsWith('&metrics=off'));assert.equal(sent.length,3);
+});

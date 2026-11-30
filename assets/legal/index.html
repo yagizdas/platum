@@ -8,7 +8,7 @@
   <title>Privacy & site information — Plato</title>
   <link rel="icon" type="image/webp" href="../../icons/ui/tray.webp">
   <link rel="stylesheet" href="./legal.css">
-  <script src="../privacy.js?v=privacy-1" defer></script>
+  <script src="../privacy.js?v=daily-visitors-1" defer></script>
 </head>
 <body>
 <main>
@@ -55,21 +55,16 @@
     <p>Availability reports are stored in the reporting database. The service currently has no automatic deletion schedule. Provider-side technical logs follow the providers’ own retention rules.</p>
   </section>
 
-  <section aria-labelledby="traffic-title">
-    <h2 id="traffic-title">Aggregate service counts</h2>
-    <p>Our meal-availability server counts successful availability checks by calendar day in Berlin and campus. This happens as part of answering the existing request, including when you decline optional analytics. It does not load an additional script, read browser storage or send an extra measurement request.</p>
-    <p>The counter stores only the day, the counter category, the campus and a total. It does not store IP addresses, browser details, cookies, report identifiers, referring pages or individual request records. Totals are kept for 90 calendar days and automatically deleted. Hosting providers still process connection information as explained above.</p>
-    <p>These totals help us understand demand for the service with minimal data. They count requests, including repeats and automated requests; they do not identify people, distinguish new from returning visitors or link activity between days. Our legitimate interest under Article 6(1)(f) GDPR is understanding demand for and operating this student service; the counter immediately reduces requests to totals without retaining a visitor identifier. You can object to processing based on legitimate interests as described under your privacy rights.</p>
-  </section>
-
   <section aria-labelledby="analytics-title">
-    <h2 id="analytics-title">Optional analytics</h2>
-    <p>Plato uses Cloudflare Web Analytics to understand visits, page views, referring sites, approximate countries, browser/device categories and page performance. Cloudflare describes this service as cookie-free and states that it does not collect or use visitors’ personal data for Web Analytics. Loading the analytics script nevertheless connects your browser to Cloudflare.</p>
-    <p>Optional analytics are <strong>off by default</strong>. We load the Cloudflare analytics script only after you select “Allow analytics”. The legal basis for this optional measurement is your consent under Article 6(1)(a) GDPR and, where applicable, §25(1) TDDDG. Refusing does not restrict the meal picker.</p>
-    <p>Your choice is stored locally for up to 180 days, or until you clear it. This choice record is needed to remember your privacy preference. You can change it below. Withdrawal applies to future measurement; other open Plato tabs reload to apply withdrawal.</p>
-    <div class="actions" role="group" aria-label="Analytics preferences"><button type="button" data-analytics-choice="denied" aria-pressed="false">Decline analytics</button><button type="button" data-analytics-choice="granted" aria-pressed="false">Allow analytics</button></div>
+    <h2 id="analytics-title">Daily visitor estimates</h2>
+    <p>Plato measures daily use of the meal picker on our server, using the availability request the picker already needs. There is no analytics consent banner, browser beacon, analytics cookie, persistent analytics ID or extra measurement request. Landing-only and offline visits are not measured.</p>
+    <p>For daily visitor estimates, the server temporarily processes the connection IP address and the browser-supplied User-Agent header. Before making a daily pseudonym, it reduces IPv4 addresses to a /24 network and IPv6 addresses to a /48 network, and reduces browser details to broad browser and operating-system families. The full IP address and full browser header are not stored in our analytics tables. These coarse values are combined with a random daily secret to produce a pseudonym used only for this website and UTC day.</p>
+    <p>During the current UTC day, we store that pseudonym, a request count, a visit count and the minute of the latest request. A new visit begins after 30 minutes of inactivity. Daily pseudonyms and keys cannot link visitors between days. We delete previous-day pseudonyms and keys on subsequent measured requests and an hourly cleanup; only daily totals are kept for 90 days. Hosting-provider logs and backups have their own retention rules.</p>
+    <p>These are estimates of network/browser groups, not identified people: shared networks may merge different visitors, while network or browser changes may count someone again. “Repeat visitors today” means a group with more than one visit during that same UTC day. We do not measure new versus returning people across different days, build advertising profiles, link these counts with meal-report device IDs or share them with an advertising provider.</p>
+    <p>Our intended legal basis for this limited server-side measurement is Article 6(1)(f) GDPR: understanding the reach of and demand for this student service while avoiding persistent tracking. We use only information already supplied for an ordinary service request, reduce its detail before deriving a daily identifier and do not access device storage for measurement. Access to the analytics dashboard is restricted. Cloudflare processes the server requests and database as described in the hosting section.</p>
+    <p>You can object to daily visitor estimation below. We also honour Global Privacy Control, Do Not Track and earlier saved analytics declines. The preference is stored in your browser solely to remember your choice; it is not an identifier. Aggregate counts of availability requests continue without visitor recognition.</p>
+    <div class="actions" role="group" aria-label="Daily visitor estimation preferences"><button type="button" data-metrics-opt-out="true" aria-pressed="false">Disable visitor estimation</button><button type="button" data-metrics-opt-out="false" aria-pressed="false">Enable visitor estimation</button></div>
     <p id="analytics-status" class="hint" role="status" aria-live="polite"></p>
-    <p><a href="https://developers.cloudflare.com/web-analytics/about/" rel="noopener noreferrer">Cloudflare Web Analytics documentation</a> · <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer">Cloudflare privacy policy</a>.</p>
   </section>
 
   <section aria-labelledby="rights-title">

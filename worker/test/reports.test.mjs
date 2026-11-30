@@ -19,7 +19,7 @@ const post=data=>fetch(endpoint+'/report',{method:'POST',headers:{'Content-Type'
 before(async()=>{
   const result=spawnSync(process.execPath,[wrangler,'d1','migrations','apply','DB','--local','--persist-to',state],{env,encoding:'utf8'});
   assert.equal(result.status,0,result.stderr+result.stdout);
-  server=spawn(process.execPath,[wrangler,'dev','--ip','127.0.0.1','--port','8799','--persist-to',state],{env,stdio:['ignore','pipe','pipe']});
+  server=spawn(process.execPath,[wrangler,'dev','--ip','127.0.0.1','--port','8799','--persist-to',state,'--var','ANALYTICS_ADMIN_TOKEN:local-test-key'],{env,stdio:['ignore','pipe','pipe']});
   server.stdout.on('data',chunk=>{logs+=chunk;});server.stderr.on('data',chunk=>{logs+=chunk;});
   for(let i=0;i<300;i++) {
     try {if((await fetch(endpoint+'/broken?date=2026-11-06')).ok) return;} catch(_) {}
@@ -113,4 +113,40 @@ test('ordinary availability requests produce only bounded daily totals, without 
     assert.equal(row.metric,'availability_requests');
     assert.match(row.day,/^\d{4}-\d{2}-\d{2}$/);
   }
+});
+
+function query(sql){
+  const result=spawnSync(process.execPath,[wrangler,'d1','execute','DB','--local','--persist-to',state,'--json','--command',sql],{env,encoding:'utf8'});
+  assert.equal(result.status,0,result.stderr+result.stdout);return JSON.parse(result.stdout)[0].results;
+}
+test('concurrent production requests deduplicate daily visitors and count same-day returns after inactivity',async()=>{
+  const headers={Origin:'https://eatplato.de','CF-Connecting-IP':'192.0.2.100','User-Agent':'Mozilla/5.0 (Windows NT 10.0) Chrome/132.0 Safari/537.36'};
+  const get=(extra={})=>fetch(endpoint+'/broken?date=2026-11-30',{headers:{...headers,...extra}});
+  await Promise.all(Array.from({length:12},()=>get()));
+  let rows=query('SELECT * FROM visitor_daily');
+  assert.equal(rows.length,1);assert.equal(rows[0].estimated_visitors,1);assert.equal(rows[0].requests,12);assert.equal(rows[0].visits,1);assert.equal(rows[0].repeat_visitors,0);
+  query('UPDATE visitor_groups SET last_seen=last_seen-31');
+  await get();rows=query('SELECT * FROM visitor_daily');assert.equal(rows[0].visits,2);assert.equal(rows[0].repeat_visitors,1);
+  await get({'CF-Connecting-IP':'192.0.2.101'});rows=query('SELECT * FROM visitor_daily');assert.equal(rows[0].estimated_visitors,1);
+  await get({'CF-Connecting-IP':'192.0.3.100'});rows=query('SELECT * FROM visitor_daily');assert.equal(rows[0].estimated_visitors,2);
+  assert.deepEqual(Object.keys(query('SELECT * FROM visitor_groups')[0]).sort(),['day','last_seen','requests','token','visits']);
+  const before=rows[0].requests;
+  await get({'Sec-GPC':'1'});await get({DNT:'1'});await get({'User-Agent':'Googlebot'});
+  await fetch(endpoint+'/broken?date=2026-11-30&metrics=off',{headers});
+  assert.equal(query('SELECT * FROM visitor_daily')[0].requests,before);
+});
+test('daily keys and pseudonyms expire; only aggregate history remains',async()=>{
+  query("INSERT INTO visitor_keys VALUES ('1999-01-01','old-key'); INSERT INTO visitor_groups(day,token,last_seen) VALUES ('1999-01-01','old-token',1)");
+  await fetch(endpoint+'/broken?date=2026-11-30',{headers:{Origin:'https://eatplato.de','CF-Connecting-IP':'192.0.2.100'}});
+  assert.equal(query("SELECT * FROM visitor_keys WHERE day='1999-01-01'").length,0);
+  assert.equal(query("SELECT * FROM visitor_groups WHERE day='1999-01-01'").length,0);
+  assert.equal(query("SELECT * FROM visitor_daily WHERE day='1999-01-01'").length,0);
+});
+test('private dashboard rejects unauthenticated requests and only returns aggregates',async()=>{
+  const page=await fetch(endpoint+'/admin');assert.equal(page.status,200);assert.match(page.headers.get('Content-Security-Policy'),/frame-ancestors 'none'/);assert.equal(page.headers.get('Cache-Control'),'no-store');
+  assert.equal((await fetch(endpoint+'/admin/stats')).status,401);
+  assert.equal((await fetch(endpoint+'/admin/stats',{headers:{Authorization:'Bearer wrong-key'}})).status,401);
+  const result=await fetch(endpoint+'/admin/stats?days=7',{headers:{Authorization:'Bearer local-test-key'}});
+  assert.equal(result.status,200);const body=await result.json();assert.equal(body.days,7);assert(body.visitors.length>0);assert.doesNotMatch(JSON.stringify(body),/token|secret|192\.0/);
+  assert.equal((await fetch(endpoint+'/admin/stats?days=1000',{headers:{Authorization:'Bearer local-test-key'}})).status,400);
 });

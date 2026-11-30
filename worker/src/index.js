@@ -1,4 +1,6 @@
 import {queueTraffic,purgeTraffic} from './traffic.js';
+import {recordVisitor,purgeVisitors} from './visitors.js';
+import {adminResponse} from './admin.js';
 const CAMPUSES=new Set(['arcisstr','garching']);
 const VARIANTS=new Set(['bulk_all','cut_all','budget_all','bulk_vegan','cut_vegan','budget_vegan']);
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -22,8 +24,10 @@ export function validateReport(body) {
 export default {
   async scheduled(event,env) {
     await purgeTraffic(env.DB);
+    await purgeVisitors(env.DB);
   },
   async fetch(request,env,ctx) {
+    const admin=await adminResponse(request,env);if(admin)return admin;
     const origin=request.headers.get('Origin');
     const origins=(env.ALLOWED_ORIGINS || '').split(',').map(s=>s.trim()).filter(Boolean);
     const headers={'Content-Type':'application/json','Cache-Control':'no-store','Vary':'Origin'};
@@ -42,6 +46,7 @@ export default {
         if(!validDate(date) || !CAMPUSES.has(campus)) return json({error:'Invalid date'},400);
         const {results}=await env.DB.prepare('SELECT plate_key FROM reports WHERE date = ? AND campus = ? GROUP BY plate_key HAVING COUNT(DISTINCT device_id) >= ? ORDER BY plate_key').bind(date,campus,threshold).all();
         queueTraffic(ctx,env.DB,'availability_requests',campus);
+        ctx.waitUntil(recordVisitor(env.DB,request).catch(()=>{}));
         return json({date,broken:results.map(row=>row.plate_key)});
       }
       if(url.pathname==='/report' && request.method==='POST') {

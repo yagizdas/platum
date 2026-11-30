@@ -26,10 +26,14 @@
       try {storage.setItem(hiddenKey,JSON.stringify(hidden));} catch(_) {}
     }
     function isHidden(date,key) {return Array.isArray(hidden[date]) && hidden[date].includes(key);}
+    function metricsOff(){
+      if(globalThis.navigator?.globalPrivacyControl||globalThis.navigator?.doNotTrack==='1'||globalThis.PlatoPrivacy?.metricsOptOut())return true;
+      try{return storage?.getItem('plato-metrics-opt-out')==='1'||JSON.parse(storage?.getItem('plato-privacy-v1')||'null')?.analytics==='denied';}catch(_){return false;}
+    }
     async function broken(date) {
       if(!endpoint) return [];
       try {
-        const response=await fetcher(endpoint+'/broken?date='+encodeURIComponent(date)+(campus==='arcisstr'?'':'&campus='+campus),{signal:AbortSignal.timeout(2500),cache:'no-store'});
+        const response=await fetcher(endpoint+'/broken?date='+encodeURIComponent(date)+(campus==='arcisstr'?'':'&campus='+campus)+(metricsOff()?'&metrics=off':''),{signal:AbortSignal.timeout(2500),cache:'no-store'});
         if(!response.ok) return [];
         const payload=await response.json();
         return Array.isArray(payload.broken)?payload.broken.filter(key=>typeof key==='string'):[];

@@ -1,23 +1,24 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),privacy=require('../assets/privacy.js');
 const storage=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};};
-test('analytics defaults off and choices expire after 180 days',()=>{
- const s=storage(),now=1_800_000_000_000;
- assert.equal(privacy.readChoice(s,now),null);assert.equal(privacy.saveChoice('granted',s,now),true);assert.equal(privacy.readChoice(s,now+1),'granted');
- assert.equal(privacy.readChoice(s,now+privacy.MAX_AGE),null);assert.equal(privacy.readChoice(s,now-1),null);
- assert.equal(privacy.saveChoice('denied',s,now),true);assert.equal(privacy.readChoice(s,now),'denied');
+test('visitor estimation needs no consent prompt; explicit opt-out persists',()=>{
+ const s=storage();assert.equal(privacy.metricsOptOut(s),false);
+ assert.equal(privacy.setMetricsOptOut(true,s),true);assert.equal(privacy.metricsOptOut(s),true);
+ assert.equal(privacy.setMetricsOptOut(false,s),true);assert.equal(privacy.metricsOptOut(s),false);
 });
-test('corrupt or unavailable storage never implies analytics consent',()=>{
- const s=storage();s.setItem(privacy.KEY,'bad JSON');assert.equal(privacy.readChoice(s),null);
- s.setItem(privacy.KEY,JSON.stringify({analytics:'granted',at:Date.now(),version:0}));assert.equal(privacy.readChoice(s),null);
+test('previous declines remain respected; blocked storage can opt out in memory',()=>{
+ const s=storage();s.setItem('plato-privacy-v1',JSON.stringify({analytics:'denied',version:1}));assert.equal(privacy.metricsOptOut(s),true);
+ privacy.setMetricsOptOut(false,s);assert.equal(s.getItem('plato-privacy-v1'),null);
  const blocked={getItem(){throw Error('blocked');},setItem(){throw Error('blocked');}};
- assert.equal(privacy.readChoice(blocked),null);assert.equal(privacy.saveChoice('granted',blocked),false);assert.equal(privacy.saveChoice('unexpected',s),false);
+ assert.equal(privacy.setMetricsOptOut(true,blocked),false);assert.equal(privacy.metricsOptOut(blocked),true);
+ privacy.setMetricsOptOut(false,s);
 });
-test('public pages gate analytics, expose legal notices and remove visit counting',()=>{
+test('public pages load no analytics beacon or consent banner and explain daily estimates',()=>{
  const fs=require('node:fs'),path=require('node:path'),read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
  for(const page of ['index.html','menu.html']){
-  const html=read(page);assert.match(html,/class="legal-link" href="\.\/assets\/legal\/"/);assert.match(html,/assets\/privacy.js[^>]*data-plato-analytics/);assert.doesNotMatch(html,/src="https:\/\/static.cloudflareinsights.com/);
+  const html=read(page);assert.match(html,/class="legal-link" href="\.\/assets\/legal\/"/);assert.match(html,/assets\/privacy.js/);assert.doesNotMatch(html,/data-plato-analytics|static.cloudflareinsights.com/);
  }
+ assert.doesNotMatch(read('assets/privacy.js'),/beacon|createElement\('script'\)|privacy-banner|fetch\(/);
  assert.doesNotMatch(read('pwa-install.js'),/localStorage\.setItem|showPrompt|plato-visit-count'\)\s*\|\|/);
- const legal=read('assets/legal/index.html');assert.doesNotMatch(legal,/data-operator-draft|data-retention-draft|operator named above|email in the Impressum/);
+ const legal=read('assets/legal/index.html');assert.match(legal,/daily visitor/i);assert.match(legal,/data-metrics-opt-out/);
  assert.doesNotMatch(legal,/\bstaging\b|\bpreview\b|\bdraft\b/i);
 });

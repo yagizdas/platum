@@ -110,42 +110,44 @@ The production account and database IDs are retained in `worker/wrangler.toml`; 
 
 ## Website analytics
 
-The landing page and picker load **Cloudflare Web Analytics only after consent** through `assets/privacy.js`. Declining or not choosing keeps its browser beacon off. Consent expires after 180 days. Open [Cloudflare Web Analytics](https://dash.cloudflare.com/26098fbb1b3bb06b1719a1e6fb10684f/web-analytics) for the consented sample. This service does not provide identified new/returning people.
+There is **no analytics consent banner or browser beacon**. `assets/privacy.js` only supports privacy preferences and the settings controls. Cloudflare Web Analytics has been removed. The existing `GET /broken` availability request supplies the server-side measurement; no extra analytics request or persistent analytics ID is introduced.
 
-### Aggregate counts without a browser beacon
+### Private dashboard
 
-The reporting Worker counts each successful `GET /broken` availability request into `traffic_daily`, whether optional browser analytics was accepted or declined. **These are availability requests, not visits, sessions or unique users.** Reloads, changing dates/campus and bots can add requests. Requests from staging and other clients of this service are also included. Landing-page visits that do not open the picker are not counted. Existing request handling is unchanged; no extra client requests or device access are introduced.
+Open `https://mensa-plate-reports.mensa-plate-reports.workers.dev/admin` and enter the dashboard access key. The deployed key is a Worker secret named `ANALYTICS_ADMIN_TOKEN`; it is never committed, embedded in public code or accepted in URL parameters. A checkout-local `.analytics-admin-key` file holds the owner's key and is git-ignored. Rotate with `npx wrangler secret put ANALYTICS_ADMIN_TOKEN`. The dashboard stores the key in page memory only; reloading locks it. The metrics endpoint returns aggregates only and has no cross-origin access.
 
-Stored columns are only Berlin calendar day, metric (`availability_requests`), campus bucket and integer request total. There are no individual event records, IPs, IP hashes, user agents, referrers, URLs, cookies, report identifiers or visitor IDs in this table. Do not join report device IDs into analytics. Counters retain the current Berlin day and 89 previous days; each increment removes older rows and a daily scheduled task also purges when traffic stops. Failed counters do not block meal availability. Provider infrastructure may separately process connection information; aggregate application storage does not remove those obligations.
+The dashboard shows today's **estimated menu visitors**, visits, same-day repeat visitors, daily history and campus availability requests. New sites start with honest zero/empty states, not inferred users. Counts begin after deployment. Visitor days are UTC (24 hours) and availability-request totals retain their existing Berlin calendar days. Do not add daily visitor counts together and call the result unique people over a month.
 
-View counts privately in [Cloudflare D1](https://dash.cloudflare.com/26098fbb1b3bb06b1719a1e6fb10684f/workers/d1) → `mensa-plate-reports` → Console using `worker/traffic-summary.sql`, or:
+### Daily visitor estimation
+
+Only successful production picker availability requests from `https://eatplato.de` and `https://www.eatplato.de` are eligible. The Worker excludes explicit opt-outs (`metrics=off`), GPC, DNT, known bots and other origins. GitHub staging requests are not counted as visitors. Aggregate availability request counts still include other service clients and opted-out requests.
+
+Before deriving a daily pseudonym, the Worker coarsens the trusted Cloudflare connecting address to an IPv4 /24 or IPv6 /48 network and the automatically supplied User-Agent to a broad browser/OS family. No exact IPs, full user agents, URLs, referrers, nutrition settings or report IDs are persisted in analytics. A random key is stored only for the UTC day and used for a site-scoped HMAC. There is **no permanent master key** from which previous daily keys can be regenerated.
+
+`visitor_groups` holds only the current UTC day's pseudonyms, counts and latest request minute. `visitor_keys` holds current-day random keys. A 30-minute inactivity gap starts another visit. SQLite triggers update `visitor_daily` atomically, including under concurrent requests. Repeat visitors means groups with at least two visits on the same day, not multiple page requests. Daily keys and pseudonyms reset at midnight UTC; application rows are purged on the next measured request or the hourly scheduled cleanup. Only `visitor_daily` totals remain for 90 calendar days. Provider backups and logs are separate and are not claimed to be instantly erased.
+
+These are deliberately coarse **network/browser group estimates**. NAT, campus Wi-Fi and matching browser families can merge different people; changed networks or browsers can split one person. Bots can evade classification. Landing-only visits, offline visits, blocked service requests, opted-out clients and clients without a trusted connecting IP are missed. The design cannot recognize new/returning people across days and cannot produce exact unique people over a multi-day period. Never join reporting UUIDs into analytics.
+
+### Purpose and legal assessment
+
+Purpose: understand daily reach and repeat use of this free lunch-planning service. Request counts alone cannot distinguish 100 checks by one network/browser group from use by many groups. No advertising, account linkage, cross-site profiles, resale, individual recommendations or sensitive-data processing is part of these analytics. The intended GDPR basis is Article 6(1)(f), with a narrow interest in understanding service demand. The balancing safeguards are coarse input reduction, no new device access or measurement calls, random daily keys, short-lived pseudonyms, private aggregates, 90-day aggregate retention and an accessible objection mechanism. Existing saved analytics declines remain opt-outs; no new consent prompt is shown. Pseudonyms are treated as personal data while linkable, not magically anonymous because they are hashed.
+
+This implements a limited first-party log-analysis approach, not a legal certification. Vendor consent-free claims cannot substitute for an assessment of this configuration. The [German supervisory FAQ §3](https://www.baden-wuerttemberg.datenschutz.de/faq-zu-cookies-und-tracking-2/) (March 2022) discusses measurement from ordinary service requests and balancing legitimate interests. The [DSK November 2024 guidance](https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf) requires separate TDDDG/GDPR assessment. The [EDPB adopted guidelines §3.3](https://www.edpb.europa.eu/system/files/documents/2024-10/edpb_guidelines_202302_technical_scope_art_53_eprivacydirective_v2_en_0.pdf) caution that IP-based tracking can fall under ePrivacy; a daily hash alone is not an exemption. This design avoids an additional analytics collection mechanism, derives only coarse within-day groups from the existing delivery request and provides an opt-out. Hosting contracts, transfers, infrastructure logs and operator transparency obligations remain applicable.
+
+[etracker documents its within-day limitation](https://www.etracker.com/en/cookieless-tracking/); [Plausible describes rotating daily identifiers](https://plausible.io/data-policy). Their claims are implementation examples, not supervisory approval of this custom Worker. Do not expand this into persistent IP/browser recognition without reassessing the legal basis.
+
+### Deploy and inspect
 
 ```sh
 cd worker
-npx wrangler d1 execute DB --remote --command "SELECT * FROM traffic_daily ORDER BY day DESC, metric, bucket"
-```
-
-Deploy the schema before the reporting Worker:
-
-```sh
-cd worker
+npm test
 npx wrangler d1 migrations apply DB --remote
+npx wrangler secret put ANALYTICS_ADMIN_TOKEN
 npx wrangler deploy
+npx wrangler d1 execute DB --remote --command "SELECT * FROM visitor_daily ORDER BY day DESC"
 ```
 
-### Optional server-side page counts (requires domain routing)
-
-As checked on 30 November 2026, `eatplato.de` uses Namecheap nameservers and GitHub Pages directly. It does **not** pass through Cloudflare. Installing Web Analytics alone does not provide server-side counting. `worker/wrangler.edge.toml` is a separately deployed, prepared route Worker; deploying the normal reporting Worker does not enable page counts.
-
-To enable this optional component, first set up an active Cloudflare zone and proxied DNS records for the apex and `www`, preserving the existing GitHub Pages origin and all email/verification records. Domain/DNS migration requires access to the registrar and Cloudflare zone. Once routing is verified, deploy `npx wrangler deploy --config wrangler.edge.toml`. Use a **route**, not a Worker Custom Domain, since the code passes requests to the existing origin. Update the public hosting/aggregate-count notice before enabling this route to describe Cloudflare delivering the site and daily landing/menu page-request counts. Verify both hostnames and the picker, and ensure Cloudflare's automatic browser analytics injection is disabled so consent is respected.
-
-The edge Worker counts only successful HTML navigations to the production landing page and picker. It excludes assets, staging, prefetch and service-worker shell preloads. It stores only daily `page_requests` totals in `landing` / `menu` buckets; query strings and headers are not stored. Browser requests without navigation headers and offline visits are missed; repeat navigation and bots may inflate counts. It cannot identify unique, new or returning people. Remove the `plato-traffic` Worker routes to roll back without changing GitHub Pages.
-
-### Privacy rationale and limits
-
-The purpose is understanding daily demand for a free student service. Ordinary service delivery already receives requests; immediately incrementing a bounded daily total avoids retaining event-level or identifiable visitor records. No analytics-specific instruction reads or writes a visitor's device. The application retains only aggregates for 90 days, keeps them private, never reuses report identifiers, and retains consent gating for the optional beacon. This is the deliberately limited design used here; **server-side, cookieless and hashing are not automatic exemptions** from TDDDG/GDPR. Hosting contracts, transfers, provider logs, transparency and the operator's obligations still require attention. This implementation is not a legal certification.
-
-Recognising returning people across days requires linking activity. Do not silently add a persistent ID or IP/browser fingerprint to this counter, including after a visitor declines analytics. See the [German supervisory authority's discussion of aggregate measurement and server-side tracking](https://www.baden-wuerttemberg.datenschutz.de/faq-zu-cookies-und-tracking-2/) (§3; FAQ dated March 2022), the [DSK's November 2024 guidance](https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf), and the [EDPB's adopted technical-scope guidelines](https://www.edpb.europa.eu/system/files/documents/2024-10/edpb_guidelines_202302_technical_scope_art_53_eprivacydirective_v2_en_0.pdf).
+Deploy migrations before the Worker, and deploy the updated notice/client before activating visitor estimation. Measurement errors never block availability requests. Disable daily estimates by removing the `recordVisitor` call; basic request totals continue. The separately prepared `worker/wrangler.edge.toml` page counter is **not deployed**: full website edge counts require a Cloudflare DNS zone/proxy in front of GitHub Pages. No DNS migration is part of this change.
 
 ## GitHub Pages and tests
 
