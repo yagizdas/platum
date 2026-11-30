@@ -122,7 +122,7 @@ View counts privately in [Cloudflare D1](https://dash.cloudflare.com/26098fbb1b3
 
 ```sh
 cd worker
-npx wrangler d1 execute DB --remote --file traffic-summary.sql
+npx wrangler d1 execute DB --remote --command "SELECT * FROM traffic_daily ORDER BY day DESC, metric, bucket"
 ```
 
 Deploy the schema before the reporting Worker:
