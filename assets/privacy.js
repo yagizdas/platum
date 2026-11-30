@@ -24,7 +24,7 @@
     function reflect(){
       const choice=readChoice();
       for(const b of d.querySelectorAll('[data-analytics-choice]'))b.setAttribute('aria-pressed',String(choice===b.dataset.analyticsChoice));
-      const status=d.getElementById('analytics-status');if(status)status.textContent=choice==='granted'?'Analytics allowed. You can change your choice here at any time.':choice==='denied'?'Analytics disabled. Your meal recommendations work as usual.':'Analytics are off until you choose to allow them.';
+      const status=d.getElementById('analytics-status');if(status)status.textContent=choice==='granted'?'Optional browser analytics allowed. You can change your choice here at any time.':choice==='denied'?'Optional browser analytics disabled. Aggregate service counts do not identify visitors.':'Optional browser analytics are off until you allow them. Aggregate service counts do not identify visitors.';
       if(choice)d.getElementById('privacy-banner')?.remove();
       const id=d.getElementById('report-device-id');if(id){try{id.textContent=storage()?.getItem('mensa-device-id')||'No report identifier stored on this device.';}catch(_){id.textContent='Browser storage is unavailable.';}}
     }

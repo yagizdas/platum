@@ -110,11 +110,42 @@ The production account and database IDs are retained in `worker/wrangler.toml`; 
 
 ## Website analytics
 
-Both the landing page and the plate picker load Cloudflare Web Analytics using the public site token registered for `yagizdas.github.io`. No secret analytics credential is included in the site. This uses Cloudflare's free, cookie-free analytics service and its existing dashboard; it adds no database tables or custom analytics server.
+The landing page and picker load **Cloudflare Web Analytics only after consent** through `assets/privacy.js`. Declining or not choosing keeps its browser beacon off. Consent expires after 180 days. Open [Cloudflare Web Analytics](https://dash.cloudflare.com/26098fbb1b3bb06b1719a1e6fb10684f/web-analytics) for the consented sample. This service does not provide identified new/returning people.
 
-Open [Cloudflare Web Analytics](https://dash.cloudflare.com/26098fbb1b3bb06b1719a1e6fb10684f/web-analytics) and select `yagizdas.github.io` to see visits, page views, referring sites, countries, browsers/devices and page performance. Cloudflare's **visits** count incoming visits, not identified unique people. One visit can include both the landing page and the picker. Counts begin after installation, and new data may take a few minutes to appear; blocked JavaScript or analytics blockers can reduce the measured counts. See [Cloudflare's metric definitions](https://developers.cloudflare.com/web-analytics/data-metrics/high-level-metrics/) and [Web Analytics overview](https://developers.cloudflare.com/web-analytics/about/).
+### Aggregate counts without a browser beacon
 
-To move to a custom domain later, edit the hostname under Web Analytics → Manage site and keep the same site snippet. Also update `ALLOWED_ORIGINS` in `worker/wrangler.toml` so plate reporting accepts the new origin. Then redeploy the Worker and static site. See [Cloudflare's setup guide](https://developers.cloudflare.com/web-analytics/get-started/).
+The reporting Worker counts each successful `GET /broken` availability request into `traffic_daily`, whether optional browser analytics was accepted or declined. **These are availability requests, not visits, sessions or unique users.** Reloads, changing dates/campus and bots can add requests. Requests from staging and other clients of this service are also included. Landing-page visits that do not open the picker are not counted. Existing request handling is unchanged; no extra client requests or device access are introduced.
+
+Stored columns are only Berlin calendar day, metric (`availability_requests`), campus bucket and integer request total. There are no individual event records, IPs, IP hashes, user agents, referrers, URLs, cookies, report identifiers or visitor IDs in this table. Do not join report device IDs into analytics. Counters retain the current Berlin day and 89 previous days; each increment removes older rows and a daily scheduled task also purges when traffic stops. Failed counters do not block meal availability. Provider infrastructure may separately process connection information; aggregate application storage does not remove those obligations.
+
+View counts privately in [Cloudflare D1](https://dash.cloudflare.com/26098fbb1b3bb06b1719a1e6fb10684f/workers/d1) → `mensa-plate-reports` → Console using `worker/traffic-summary.sql`, or:
+
+```sh
+cd worker
+npx wrangler d1 execute DB --remote --file traffic-summary.sql
+```
+
+Deploy the schema before the reporting Worker:
+
+```sh
+cd worker
+npx wrangler d1 migrations apply DB --remote
+npx wrangler deploy
+```
+
+### Optional server-side page counts (requires domain routing)
+
+As checked on 30 November 2026, `eatplato.de` uses Namecheap nameservers and GitHub Pages directly. It does **not** pass through Cloudflare. Installing Web Analytics alone does not provide server-side counting. `worker/wrangler.edge.toml` is a separately deployed, prepared route Worker; deploying the normal reporting Worker does not enable page counts.
+
+To enable this optional component, first set up an active Cloudflare zone and proxied DNS records for the apex and `www`, preserving the existing GitHub Pages origin and all email/verification records. Domain/DNS migration requires access to the registrar and Cloudflare zone. Once routing is verified, deploy `npx wrangler deploy --config wrangler.edge.toml`. Use a **route**, not a Worker Custom Domain, since the code passes requests to the existing origin. Update the public hosting/aggregate-count notice before enabling this route to describe Cloudflare delivering the site and daily landing/menu page-request counts. Verify both hostnames and the picker, and ensure Cloudflare's automatic browser analytics injection is disabled so consent is respected.
+
+The edge Worker counts only successful HTML navigations to the production landing page and picker. It excludes assets, staging, prefetch and service-worker shell preloads. It stores only daily `page_requests` totals in `landing` / `menu` buckets; query strings and headers are not stored. Browser requests without navigation headers and offline visits are missed; repeat navigation and bots may inflate counts. It cannot identify unique, new or returning people. Remove the `plato-traffic` Worker routes to roll back without changing GitHub Pages.
+
+### Privacy rationale and limits
+
+The purpose is understanding daily demand for a free student service. Ordinary service delivery already receives requests; immediately incrementing a bounded daily total avoids retaining event-level or identifiable visitor records. No analytics-specific instruction reads or writes a visitor's device. The application retains only aggregates for 90 days, keeps them private, never reuses report identifiers, and retains consent gating for the optional beacon. This is the deliberately limited design used here; **server-side, cookieless and hashing are not automatic exemptions** from TDDDG/GDPR. Hosting contracts, transfers, provider logs, transparency and the operator's obligations still require attention. This implementation is not a legal certification.
+
+Recognising returning people across days requires linking activity. Do not silently add a persistent ID or IP/browser fingerprint to this counter, including after a visitor declines analytics. See the [German supervisory authority's discussion of aggregate measurement and server-side tracking](https://www.baden-wuerttemberg.datenschutz.de/faq-zu-cookies-und-tracking-2/) (§3; FAQ dated March 2022), the [DSK's November 2024 guidance](https://www.datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf), and the [EDPB's adopted technical-scope guidelines](https://www.edpb.europa.eu/system/files/documents/2024-10/edpb_guidelines_202302_technical_scope_art_53_eprivacydirective_v2_en_0.pdf).
 
 ## GitHub Pages and tests
 

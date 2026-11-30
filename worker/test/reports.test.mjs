@@ -94,3 +94,23 @@ test('daily device limit applies across both campuses',async()=>{
   assert.equal(responses.filter(r=>r.status===201).length,3);
   assert.equal(responses.filter(r=>r.status===429).length,5);
 });
+
+test('ordinary availability requests produce only bounded daily totals, without consent or identifiers',async()=>{
+  const insert=spawnSync(process.execPath,[wrangler,'d1','execute','DB','--local','--persist-to',state,'--json',
+    '--command',"INSERT INTO traffic_daily VALUES ('1999-01-01','availability_requests','arcisstr',10)"],{env,encoding:'utf8'});
+  assert.equal(insert.status,0,insert.stderr);
+  assert.equal((await fetch(endpoint+'/broken?date=2026-11-06&campus=garching',{
+    headers:{Cookie:'plato-privacy-v1=denied','CF-Connecting-IP':'192.0.2.50','User-Agent':'private-browser'}
+  })).status,200);
+  const result=spawnSync(process.execPath,[wrangler,'d1','execute','DB','--local','--persist-to',state,'--json',
+    '--command','SELECT * FROM traffic_daily'],{env,encoding:'utf8'});
+  assert.equal(result.status,0,result.stderr);
+  const rows=JSON.parse(result.stdout)[0].results;
+  assert(rows.some(row=>row.bucket==='garching'&&row.requests>=1));
+  for(const row of rows){
+    assert.notEqual(row.day,'1999-01-01');
+    assert.deepEqual(Object.keys(row).sort(),['bucket','day','metric','requests']);
+    assert.equal(row.metric,'availability_requests');
+    assert.match(row.day,/^\d{4}-\d{2}-\d{2}$/);
+  }
+});
