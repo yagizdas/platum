@@ -1,28 +1,19 @@
-export const utcDay=now=>now.toISOString().slice(0,10);
+import {berlinDay,berlinDayOffset} from './traffic.js';
 
-// Discard address detail before constructing a daily pseudonym. No raw address is stored.
-export function networkPrefix(ip) {
+// Canonicalize the trusted connecting address so equivalent spellings hash alike. Never stored.
+export function normalizeIp(ip) {
   if(typeof ip!=='string'||ip.length>64)return null;
   if(/^\d+\.\d+\.\d+\.\d+$/.test(ip)){
-    const p=ip.split('.').map(Number);return p.every(n=>n<=255)?p.slice(0,3).join('.')+'.0/24':null;
+    const p=ip.split('.').map(Number);return p.every(n=>n<=255)?p.join('.'):null;
   }
+  if(!ip.includes(':'))return null;
   try{
-    const normalized=new URL('http://['+ip+']/').hostname.slice(1,-1);
-    const halves=normalized.split('::'),left=halves[0]?halves[0].split(':'):[],right=halves[1]?halves[1].split(':'):[];
-    const parts=halves.length===2?[...left,...Array(8-left.length-right.length).fill('0'),...right]:left;
-    if(parts.length!==8)return null;
-    // IPv4-mapped IPv6 uses the same IPv4 /24 group.
-    if(parts.slice(0,5).every(p=>parseInt(p,16)===0)&&parseInt(parts[5],16)===65535){
-      const a=parseInt(parts[6],16),b=parseInt(parts[7],16);return `${a>>8}.${a&255}.${b>>8}.0/24`;
-    }
-    return parts.slice(0,3).map(p=>parseInt(p,16).toString(16)).join(':')+'::/48';
+    const canonical=new URL('http://['+ip+']/').hostname.slice(1,-1);
+    // IPv4-mapped IPv6 is the same client as its IPv4 form.
+    const mapped=/^::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/.exec(canonical);
+    if(mapped){const a=parseInt(mapped[1],16),b=parseInt(mapped[2],16);return `${a>>8}.${a&255}.${b>>8}.${b&255}`;}
+    return canonical;
   }catch(_){return null;}
-}
-
-export function browserGroup(ua='') {
-  const browser=/Edg\//.test(ua)?'Edge':/Firefox\//.test(ua)?'Firefox':/(Chrome|CriOS)\//.test(ua)?'Chrome':/Safari\//.test(ua)?'Safari':'Other';
-  const os=/Android/.test(ua)?'Android':/iPhone|iPad/.test(ua)?'iOS':/Windows/.test(ua)?'Windows':/Macintosh/.test(ua)?'Mac':/Linux/.test(ua)?'Linux':'Other';
-  return browser+'/'+os;
 }
 
 export function eligibleVisitorRequest(request) {
@@ -34,32 +25,34 @@ export function eligibleVisitorRequest(request) {
   return true;
 }
 
-export async function dailyToken(secret,day,prefix,group) {
+// Site-scoped HMAC of day + full IP + full User-Agent under a random key that exists for one day only.
+export async function dailyToken(secret,day,ip,userAgent) {
   const encoder=new TextEncoder();
   const key=await crypto.subtle.importKey('raw',encoder.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signed=await crypto.subtle.sign('HMAC',key,encoder.encode(JSON.stringify(['eatplato.de',day,prefix,group])));
+  const signed=await crypto.subtle.sign('HMAC',key,encoder.encode(JSON.stringify(['eatplato.de',day,ip,userAgent])));
   return [...new Uint8Array(signed)].map(n=>n.toString(16).padStart(2,'0')).join('');
 }
 
 export async function purgeVisitors(db,now=new Date()) {
-  const day=utcDay(now),cutoff=new Date(now);cutoff.setUTCDate(cutoff.getUTCDate()-89);
+  const day=berlinDay(now);
   await db.batch([
     db.prepare('DELETE FROM visitor_groups WHERE day < ?').bind(day),
     db.prepare('DELETE FROM visitor_keys WHERE day < ?').bind(day),
-    db.prepare('DELETE FROM visitor_daily WHERE day < ?').bind(utcDay(cutoff))
+    db.prepare('DELETE FROM visitor_daily WHERE day < ?').bind(berlinDayOffset(now,-89))
   ]);
 }
 
 export async function recordVisitor(db,request,now=new Date()) {
   if(!eligibleVisitorRequest(request))return;
   // Only Cloudflare's trusted connecting address; never a caller-supplied forwarded-for chain.
-  const prefix=networkPrefix(request.headers.get('CF-Connecting-IP'));
-  if(!prefix)return;
-  const day=utcDay(now),minute=Math.floor(now.getTime()/60000);
+  const ip=normalizeIp(request.headers.get('CF-Connecting-IP'));
+  if(!ip)return;
+  const userAgent=(request.headers.get('User-Agent')||'').slice(0,512);
+  const day=berlinDay(now),minute=Math.floor(now.getTime()/60000);
   await purgeVisitors(db,now);
   await db.prepare('INSERT OR IGNORE INTO visitor_keys(day,secret) VALUES (?,?)').bind(day,crypto.randomUUID()+crypto.randomUUID()).run();
   const key=await db.prepare('SELECT secret FROM visitor_keys WHERE day=?').bind(day).first();
-  const token=await dailyToken(key.secret,day,prefix,browserGroup(request.headers.get('User-Agent')||''));
+  const token=await dailyToken(key.secret,day,ip,userAgent);
   await db.prepare(`INSERT INTO visitor_groups(day,token,last_seen) VALUES (?,?,?)
     ON CONFLICT(day,token) DO UPDATE SET requests=requests+1,
     visits=visits+CASE WHEN excluded.last_seen-last_seen>=30 THEN 1 ELSE 0 END,

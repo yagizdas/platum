@@ -127,8 +127,8 @@ test('concurrent production requests deduplicate daily visitors and count same-d
   assert.equal(rows.length,1);assert.equal(rows[0].estimated_visitors,1);assert.equal(rows[0].requests,12);assert.equal(rows[0].visits,1);assert.equal(rows[0].repeat_visitors,0);
   query('UPDATE visitor_groups SET last_seen=last_seen-31');
   await get();rows=query('SELECT * FROM visitor_daily');assert.equal(rows[0].visits,2);assert.equal(rows[0].repeat_visitors,1);
-  await get({'CF-Connecting-IP':'192.0.2.101'});rows=query('SELECT * FROM visitor_daily');assert.equal(rows[0].estimated_visitors,1);
-  await get({'CF-Connecting-IP':'192.0.3.100'});rows=query('SELECT * FROM visitor_daily');assert.equal(rows[0].estimated_visitors,2);
+  await get({'CF-Connecting-IP':'192.0.2.101'});rows=query('SELECT * FROM visitor_daily');assert.equal(rows[0].estimated_visitors,2);
+  await get({'User-Agent':'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) Safari/604.1'});rows=query('SELECT * FROM visitor_daily');assert.equal(rows[0].estimated_visitors,3);
   assert.deepEqual(Object.keys(query('SELECT * FROM visitor_groups')[0]).sort(),['day','last_seen','requests','token','visits']);
   const before=rows[0].requests;
   await get({'Sec-GPC':'1'});await get({DNT:'1'});await get({'User-Agent':'Googlebot'});

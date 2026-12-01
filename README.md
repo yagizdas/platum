@@ -110,7 +110,7 @@ Original software contributions are made under the project’s AGPL-3.0-only lic
 
 ## Privacy
 
-The picker stores preferences locally. Availability reports use a random identifier created when you submit a report. The availability service also estimates daily menu use from short-lived, coarse network/browser groups, with an opt-out and no analytics cookie or consent banner. These are estimates, not identified people or cross-day returning-user counts.
+The picker stores preferences locally. Availability reports use a random identifier created when you submit a report. The availability service also estimates daily menu use from short-lived daily pseudonyms (a keyed hash of IP address and browser header that is never stored and resets each day), with an opt-out and no analytics cookie or consent banner. These are estimates, not identified people or cross-day returning-user counts.
 
 Read the [privacy notice](https://eatplato.de/assets/legal/) for the data processed, retention and available controls. Technical operation is documented in the [maintainer guide](docs/maintainer-guide.md#website-analytics).
 

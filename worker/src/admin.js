@@ -1,5 +1,5 @@
 import html from './admin-page.js';
-import {utcDay} from './visitors.js';
+import {berlinDay,berlinDayOffset} from './traffic.js';
 
 async function authorized(request,env){
   const supplied=request.headers.get('Authorization')||'';
@@ -23,12 +23,12 @@ export async function adminResponse(request,env){
   if(!await authorized(request,env))return Response.json({error:'Enter a valid dashboard access key.'},{status:401,headers});
   const days=Number(url.searchParams.get('days')||30);
   if(![7,30,90].includes(days))return Response.json({error:'Invalid date range'},{status:400,headers});
-  const now=new Date(),cutoff=new Date(now);cutoff.setUTCDate(cutoff.getUTCDate()-days+1);
+  const now=new Date(),cutoff=berlinDayOffset(now,1-days);
   try{
     const [visitors,availability]=await env.DB.batch([
-      env.DB.prepare('SELECT day,estimated_visitors,visits,repeat_visitors,requests FROM visitor_daily WHERE day>=? ORDER BY day DESC').bind(utcDay(cutoff)),
-      env.DB.prepare("SELECT day,bucket,requests FROM traffic_daily WHERE metric='availability_requests' AND day>=? ORDER BY day DESC,bucket").bind(utcDay(cutoff))
+      env.DB.prepare('SELECT day,estimated_visitors,visits,repeat_visitors,requests FROM visitor_daily WHERE day>=? ORDER BY day DESC').bind(cutoff),
+      env.DB.prepare("SELECT day,bucket,requests FROM traffic_daily WHERE metric='availability_requests' AND day>=? ORDER BY day DESC,bucket").bind(cutoff)
     ]);
-    return Response.json({today:utcDay(now),days,visitors:visitors.results,availability:availability.results,updated_at:now.toISOString()},{headers});
+    return Response.json({today:berlinDay(now),days,visitors:visitors.results,availability:availability.results,updated_at:now.toISOString()},{headers});
   }catch(_){return Response.json({error:'Statistics are temporarily unavailable.'},{status:503,headers});}
 }
