@@ -79,6 +79,8 @@ def test_packaging_allows_a_static_file_to_exist_only_on_staging(tmp_path, workf
             (campus / name).write_text('{"campus":"garching"}')
         (campus / "proposals").mkdir(exist_ok=True)
         (campus / "proposals/private-cache.json").write_text('{}')
+    # Production may still reference an asset removed from the cleaned staging tree.
+    (main / "pwa-install.css").write_text("/* production compatibility */\n")
     # Optional public files may exist only on the staging branch.
     (main / "NOTICE").unlink()
     (main / "staging-source" / "NOTICE").write_text("Staging-only notice\n")
@@ -94,6 +96,8 @@ def test_packaging_allows_a_static_file_to_exist_only_on_staging(tmp_path, workf
     assert result.returncode == 0, result.stderr
     assert not (main / "dist" / "NOTICE").exists()
     assert (main / "dist" / "staging" / "NOTICE").is_file()
+    assert (main / "dist" / "pwa-install.css").is_file()
+    assert not (main / "dist" / "staging" / "pwa-install.css").exists()
 
     assert (main / "dist" / "menu.html").read_bytes() == (ROOT / "menu.html").read_bytes()
     assert (main / "dist" / "staging" / "menu.html").is_file()
