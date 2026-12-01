@@ -56,7 +56,7 @@ jobs:
             destination=$2
             mkdir -p "$destination/data" "$destination/icons"
             cp "$source/index.html" "$destination/index.html"
-            static_files=(LICENSE NOTICE menu.html menu.css landing.css landing.js dish-icons.js menu-days.js report-config.js report-client.js campus-config.js font-trial.js pwa-install.css pwa-install.js service-worker.js)
+            static_files=(LICENSE NOTICE menu.html menu.css landing.css landing.js dish-icons.js menu-days.js report-config.js report-client.js campus-config.js pwa-install.js service-worker.js)
             for file in "${static_files[@]}"; do
               if [[ -f "$source/$file" ]]; then
                 cp "$source/$file" "$destination/$file"
@@ -80,8 +80,10 @@ jobs:
 
           package_site . dist
           package_site staging-source dist/staging
-          cp -R staging-source/label dist/staging/label
-          rm -rf dist/staging/label/c dist/staging/label/d dist/staging/label/e dist/staging/label/g
+          mkdir -p dist/staging/label
+          for part in index.html label.css label.js data.json v2 diversity; do
+            cp -R "staging-source/label/$part" "dist/staging/label/$part"
+          done
           touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v4
         with:

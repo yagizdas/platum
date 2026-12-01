@@ -1,3 +1,5 @@
+> Historical experiment. Its inspector and audit-generation path were retired during the staging cleanup.
+
 # Staging D: deterministic diversity
 
 D is available on Arcisstraße for Bulk, Cut and Budget, including Vegan and all other dietary profiles. Choose **D · Distinct** on the staging menu or open `/staging/label/d/`. A, B, C, Garching and the main branch keep their existing behavior.

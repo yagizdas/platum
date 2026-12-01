@@ -43,7 +43,7 @@ def test_builder_is_reproducible_without_models(tmp_path, fixture_menu, monkeypa
     write_json(tmp_path / 'data/menus' / f"{menu['date']}.json", menu)
     write_json(tmp_path / 'data/dish_cache.json', cache)
     def bomb(*args, **kwargs):raise AssertionError('No model calls when creating a label queue')
-    monkeypatch.setattr('combination_c.generate_json', bomb)
+    monkeypatch.setattr('tag.generate_json', bomb)
     one = build(tmp_path, load_config(), count=12)
     assert one == build(tmp_path, load_config(), count=12)
     assert len(one['pairs']) == 12 and one['summary']['goals'] == {'bulk': 4, 'cut': 4, 'budget': 4}

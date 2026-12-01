@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'plato-shell-v1';
+const CACHE_NAME = 'plato-shell-v2';
 const SHELL = [
   './',
   './index.html',
@@ -8,7 +8,6 @@ const SHELL = [
   './menu.html',
   './assets/site-url.js',
   './assets/privacy.js',
-  './assets/privacy.css',
   './assets/legal/',
   './assets/legal/legal.css',
   './landing.css',
@@ -19,7 +18,6 @@ const SHELL = [
   './campus-config.js',
   './report-config.js',
   './report-client.js',
-  './pwa-install.css',
   './pwa-install.js',
   './manifest.webmanifest',
   './icons/ui/app-192.png',

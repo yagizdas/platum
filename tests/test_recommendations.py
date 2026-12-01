@@ -8,7 +8,6 @@ from bulk_experiment import build_experiment
 from campuses import campus_config, campus_data
 from combination_e import build_e_experiment
 from combination_f import build_f_experiment
-from combination_g import build_g_experiment
 from common import read_json, write_json, week_dates
 from recommendations import POLICY, apply_recommendations
 from rescore_cached import rescore
@@ -22,7 +21,7 @@ def test_public_variants_match_exact_e_balanced_and_g_quality_choices(config, fi
     menu = {**menu, 'campus':campus}
     original = {'schema_version':2, 'campus':campus, 'experiments':{'old':True}, 'scoring':{}, 'extras':{'all':[], 'vegan':[]}}
     expected_bulk, _ = build_e_experiment(build_experiment(menu, cache, cfg, goals=('bulk',), top_k=100))
-    expected_goals, _ = build_g_experiment(build_f_experiment(menu, cache, cfg, top_k=100))
+    expected_goals, _ = build_e_experiment(build_f_experiment(menu, cache, cfg, top_k=100), candidate_prefix='g', picked_by='goal_fit_mmr_v2')
     result = apply_recommendations(original, menu, cache, cfg)
     assert result['recommendation_policy'] == POLICY
     assert 'experiments' not in result and 'scoring' not in result
@@ -51,7 +50,7 @@ def test_rescore_publishes_fixed_policy_without_experiments_or_model_calls(tmp_p
     result=read_json(data/'days'/f'{day}.json')
     assert result['recommendation_policy']==POLICY and 'experiments' not in result
     assert read_json(data/'today.json')==result
-    assert not (tmp_path/'label/g/data/index.json').exists()
+    assert not (tmp_path/'label').exists()
 
 
 def test_weekly_generation_uses_fixed_methods_without_proposal_gate(tmp_path, config, fixture_menu, monkeypatch):

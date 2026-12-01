@@ -84,7 +84,7 @@ def test_scans_beyond_twenty_stops_at_five_and_never_pads():
 
 def test_d_is_deterministic_preserves_candidates_and_all_goal_diets(config, fixture_menu, monkeypatch):
     def bomb(*args, **kwargs):raise AssertionError('D must never call an LLM')
-    monkeypatch.setattr('combination_c.generate_json', bomb)
+    monkeypatch.setattr('tag.generate_json', bomb)
     menu, cache = fixture_menu
     ranking = build_experiment(menu, cache, config, goals=GOALS, top_k=SCAN_K)
     before = deepcopy(ranking)
@@ -106,20 +106,3 @@ def test_d_is_deterministic_preserves_candidates_and_all_goal_diets(config, fixt
     assert 'combination_d' not in a['experiments']
     garching = {**a, 'campus': 'garching'}
     assert attach_d_experiment(garching, ranking) == (garching, None)
-
-
-def test_rescore_writes_d_and_preserves_the_same_b_c_shortlists(tmp_path, fixture_menu, config):
-    from rescore_cached import rescore
-    menu, cache = fixture_menu;day = menu['date']
-    write_json(tmp_path / 'data/week.json', {'week_start': day, 'days': [{'date': day}]})
-    write_json(tmp_path / 'data/menus' / f'{day}.json', menu)
-    write_json(tmp_path / 'data/dish_cache.json', cache)
-    old = build_experiment(menu, cache, config, goals=GOALS, top_k=20)
-    rescore(tmp_path, experiments=True)
-    public = read_json(tmp_path / 'data/days' / f'{day}.json')
-    for key, v in old['variants'].items():
-        assert public['experiments']['bulk_ab']['variants'][key]['plates'] == v['plates'][:5]
-        audit = read_json(tmp_path / 'label/c/data' / f'{day}.json')
-        assert [p['items'] for p in audit['variants'][key]['candidates']] == [p['items'] for p in v['plates']]
-    assert len(public['experiments']['combination_d']['variants']) == 18
-    assert read_json(tmp_path / 'label/d/data/index.json')['days'] == [{'date': day, 'file': day + '.json'}]
