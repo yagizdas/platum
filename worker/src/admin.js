@@ -25,10 +25,13 @@ export async function adminResponse(request,env){
   if(![7,30,90].includes(days))return Response.json({error:'Invalid date range'},{status:400,headers});
   const now=new Date(),cutoff=berlinDayOffset(now,1-days);
   try{
-    const [visitors,availability]=await env.DB.batch([
+    // Two hours of slack covers Berlin's UTC offset; the page buckets slots into Berlin days.
+    const firstSlot=Date.parse(cutoff+'T00:00:00Z')/3600000-2;
+    const [visitors,availability,hourly]=await env.DB.batch([
       env.DB.prepare('SELECT day,estimated_visitors,visits,repeat_visitors,requests FROM visitor_daily WHERE day>=? ORDER BY day DESC').bind(cutoff),
-      env.DB.prepare("SELECT day,bucket,requests FROM traffic_daily WHERE metric='availability_requests' AND day>=? ORDER BY day DESC,bucket").bind(cutoff)
+      env.DB.prepare("SELECT day,bucket,requests FROM traffic_daily WHERE metric='availability_requests' AND day>=? ORDER BY day DESC,bucket").bind(cutoff),
+      env.DB.prepare('SELECT slot,visitors,visits,requests FROM visitor_hourly WHERE slot>=? ORDER BY slot').bind(firstSlot)
     ]);
-    return Response.json({today:berlinDay(now),days,visitors:visitors.results,availability:availability.results,updated_at:now.toISOString()},{headers});
+    return Response.json({today:berlinDay(now),days,visitors:visitors.results,availability:availability.results,hourly:hourly.results,updated_at:now.toISOString()},{headers});
   }catch(_){return Response.json({error:'Statistics are temporarily unavailable.'},{status:503,headers});}
 }

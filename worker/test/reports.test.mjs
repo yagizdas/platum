@@ -134,6 +134,10 @@ test('concurrent production requests deduplicate daily visitors and count same-d
   await get({'Sec-GPC':'1'});await get({DNT:'1'});await get({'User-Agent':'Googlebot'});
   await fetch(endpoint+'/broken?date=2026-11-30&metrics=off',{headers});
   assert.equal(query('SELECT * FROM visitor_daily')[0].requests,before);
+  const daily=query('SELECT * FROM visitor_daily')[0],hourly=query('SELECT SUM(visitors) v,MAX(visitors) mx,SUM(visits) vs,SUM(requests) r FROM visitor_hourly')[0];
+  assert.equal(hourly.r,daily.requests);assert.equal(hourly.vs,daily.visits);
+  assert(hourly.v>=daily.estimated_visitors);assert(hourly.mx<=daily.estimated_visitors);
+  assert.deepEqual(Object.keys(query('SELECT * FROM visitor_hourly')[0]).sort(),['requests','slot','visitors','visits']);
 });
 test('daily keys and pseudonyms expire; only aggregate history remains',async()=>{
   query("INSERT INTO visitor_keys VALUES ('1999-01-01','old-key'); INSERT INTO visitor_groups(day,token,last_seen) VALUES ('1999-01-01','old-token',1)");
@@ -147,6 +151,6 @@ test('private dashboard rejects unauthenticated requests and only returns aggreg
   assert.equal((await fetch(endpoint+'/admin/stats')).status,401);
   assert.equal((await fetch(endpoint+'/admin/stats',{headers:{Authorization:'Bearer wrong-key'}})).status,401);
   const result=await fetch(endpoint+'/admin/stats?days=7',{headers:{Authorization:'Bearer local-test-key'}});
-  assert.equal(result.status,200);const body=await result.json();assert.equal(body.days,7);assert(body.visitors.length>0);assert.doesNotMatch(JSON.stringify(body),/token|secret|192\.0/);
+  assert.equal(result.status,200);const body=await result.json();assert.equal(body.days,7);assert(body.visitors.length>0);assert(body.hourly.length>0);assert.deepEqual(Object.keys(body.hourly[0]).sort(),['requests','slot','visitors','visits']);assert.doesNotMatch(JSON.stringify(body),/token|secret|192\.0/);
   assert.equal((await fetch(endpoint+'/admin/stats?days=1000',{headers:{Authorization:'Bearer local-test-key'}})).status,400);
 });

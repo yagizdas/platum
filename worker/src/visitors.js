@@ -38,7 +38,8 @@ export async function purgeVisitors(db,now=new Date()) {
   await db.batch([
     db.prepare('DELETE FROM visitor_groups WHERE day < ?').bind(day),
     db.prepare('DELETE FROM visitor_keys WHERE day < ?').bind(day),
-    db.prepare('DELETE FROM visitor_daily WHERE day < ?').bind(berlinDayOffset(now,-89))
+    db.prepare('DELETE FROM visitor_daily WHERE day < ?').bind(berlinDayOffset(now,-89)),
+    db.prepare('DELETE FROM visitor_hourly WHERE slot < ?').bind(Math.floor(now.getTime()/3600000)-91*24)
   ]);
 }
 
