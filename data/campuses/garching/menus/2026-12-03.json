@@ -8,9 +8,10 @@
   "published": true,
   "source_url": "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_422_-de.html",
   "price_source_url": "https://tum-dev.github.io/eat-api/mensa-garching/2026/49.json",
-  "fetched_at": "2026-11-30T19:40:39.692425+00:00",
+  "fetched_at": "2026-12-02T03:21:42.446490+00:00",
   "warnings": [
-    "1 unnamed soup(s) excluded from recommendations until the official recipe is published."
+    "1 unnamed soup(s) excluded from recommendations until the official recipe is published.",
+    "1 published dish(es) omitted: no unambiguous student price match."
   ],
   "omitted_dishes": [
     {
@@ -33,6 +34,31 @@
         "source": "eat-api"
       },
       "omission_reason": "unspecified_recipe"
+    },
+    {
+      "name": "Pizza Pollo (mit Hähnchenbrustfilet)",
+      "station": "Pizza",
+      "station_raw": "Pizza",
+      "markers": [],
+      "allergens": [
+        "Gl",
+        "GlG",
+        "GlW",
+        "Mi",
+        "So"
+      ],
+      "additives": [],
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [],
+      "price": {
+        "base_eur": 5.0,
+        "per_100g_eur": 0,
+        "source": "config"
+      },
+      "omission_reason": "unmatched_student_price"
     }
   ],
   "dishes": [
