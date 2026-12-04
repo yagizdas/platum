@@ -21,6 +21,22 @@
     const days=[...index.days].sort((a,b)=>a.date.localeCompare(b.date));
     return days.find(row=>row.state==='open' && (row.date>today || (!late && row.date===today)));
   }
+  function closedUntil(index,day) {
+    if(!index || !Array.isArray(index.days)) return null;
+    const current=index.days.find(row=>row.date===day);
+    if(!current || current.state!=='closed') return null;
+    return [...index.days].sort((a,b)=>a.date.localeCompare(b.date))
+      .find(row=>row.date>day && row.state==='open')?.date || null;
+  }
+  function weekendWait(now=new Date()) {
+    const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now);
+    const value=type=>parts.find(part=>part.type===type)?.value;
+    const weekday=value('weekday'),minutes=Number(value('hour'))*60+Number(value('minute'));
+    if(weekday==='Fri' && minutes>=14*60+30) return 'preparing';
+    if(weekday==='Sat') return minutes<14*60+30?'preparing':'not-ready';
+    if(weekday==='Sun') return 'not-ready';
+    return null;
+  }
   function validWeek(index,now=new Date(),requestedDate=null) {
     if(!index || index.schema_version!==2 || !Array.isArray(index.days) || !index.days.length ||
        !validDate(index.week_start) || !validDate(index.valid_through) || index.week_start>index.valid_through) return false;
@@ -31,5 +47,5 @@
     // Publication age says nothing about validity of individual future menu dates.
     return index.valid_through>=berlinDate(now) || validDate(requestedDate);
   }
-  return {berlinDate,menuDateLabel,defaultMenuDay,validWeek};
+  return {berlinDate,menuDateLabel,defaultMenuDay,closedUntil,weekendWait,validWeek};
 });
