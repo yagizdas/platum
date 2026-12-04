@@ -14,8 +14,6 @@
   <link rel="preload" href="./assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./icons/artwork.css">
   <link rel="stylesheet" href="./menu.css?v=privacy-footer-1">
-  <link rel="stylesheet" href="./pwa-install.css">
-  <link rel="stylesheet" href="./assets/privacy.css?v=privacy-1">
   <script src="./pwa-install.js?v=privacy-1" defer></script>
 </head>
 <body>
@@ -609,7 +607,10 @@
     function renderPlate() {
       if(stale) return empty(selectedDate && selectedDate!==berlinDate()?'That day’s plates aren’t ready.':'Today’s plates aren’t ready.','The published menu does not match '+(selectedDate || berlinDate())+'. Check the official menu for that day.');
       const v=variant();
-      if(data.state==='closed') return empty('No menu today.',v.message);
+      if(data.state==='closed') {
+        const reopening=MenuDays.closedUntil(weekIndex,selectedDate);
+        return empty(reopening?'Mensa closed until '+MenuDays.menuDateLabel(reopening)+'.':'Mensa closed.','Plates appear when it reopens.','tray');
+      }
       if(data.state==='unavailable') return empty('Plates are on the way.',data.reason || v.message);
       const plates=visiblePlates();
       if(v.state!=='ready' || !plates.length) return empty(filterProfile()?'No plates match your filters.':'No plate fits this goal today.',filterProfile()?'Try another goal or adjust your dietary filters.':v.message);
@@ -919,9 +920,10 @@
         if(!MenuDays.validWeek(index,new Date(),requested.get('date'))) throw new Error('Stale week');
         index.days.sort((a,b)=>a.date.localeCompare(b.date));weekIndex=index;
         const explicit=requested.get('date');
+        const today=berlinDate(),closedToday=index.days.find(row=>row.date===today && row.state==='closed');
         const day=/^\d{4}-\d{2}-\d{2}$/.test(explicit || '')
           ? index.days.find(row=>row.date===explicit) || {date:explicit,file:'data/days/'+explicit+'.json'}
-          : defaultMenuDay(index);
+          : closedToday || defaultMenuDay(index);
         if(!day) throw new Error('No upcoming menu');
         const initial=selectDay(day);prefetchMenus();await initial;
       } catch(_) {
@@ -931,7 +933,13 @@
           const explicit=requested.get('date');
           if(/^\d{4}-\d{2}-\d{2}$/.test(explicit || '')) await selectDay({date:explicit,file:'data/days/'+explicit+'.json'});
           else await loadToday(revision);
-        } catch(_) {if(revision===campusRevision){data=undefined;empty(Campuses.get(campus).label+' plates aren’t ready.','Please check the official menu or try again later.','error');}}
+        } catch(_) {if(revision===campusRevision){
+          data=undefined;
+          const wait=MenuDays.weekendWait();
+          if(wait==='preparing') empty("Next week's plates are being prepared.",'Back in a few hours. Check the official menu in the meantime.','tray');
+          else if(wait==='not-ready') empty("Next week's plates aren't ready yet.",'Please check the official menu.','tray');
+          else empty(Campuses.get(campus).label+' plates aren’t ready.','Please check the official menu or try again later.','error');
+        }}
       } finally {if(revision===campusRevision && !weekIndex) $('plate').setAttribute('aria-busy','false');}
     }
     function selectCampus(id,initial=false) {

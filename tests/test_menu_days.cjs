@@ -1,6 +1,6 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {defaultMenuDay,menuDateLabel,validWeek}=require('../menu-days.js');
+const {defaultMenuDay,menuDateLabel,closedUntil,weekendWait,validWeek}=require('../menu-days.js');
 function index() {
   const dates=['2026-11-02','2026-11-03','2026-11-04','2026-11-05','2026-11-06','2026-11-09','2026-11-10','2026-11-11','2026-11-12','2026-11-13'];
   return {schema_version:2,generated_on:'2026-11-03',week_start:dates[0],valid_through:dates.at(-1),lunch_cutoff:'14:30',days:dates.map(date=>({date,state:'open',file:'data/days/'+date+'.json'}))};
@@ -34,6 +34,17 @@ test('closed days are skipped and an exhausted week has no fallback meal',()=>{
   const data=index();data.days.find(d=>d.date==='2026-11-06').state='closed';
   assert.equal(defaultMenuDay(data,new Date('2026-11-06T10:00:00Z')).date,'2026-11-09');
   assert.equal(defaultMenuDay(data,new Date('2026-11-13T14:00:00Z')),undefined);
+});
+test('closed days identify the next reopening date',()=>{
+  const data=index();data.days.find(d=>d.date==='2026-11-06').state='closed';
+  assert.equal(closedUntil(data,'2026-11-06'),'2026-11-09');
+  assert.equal(closedUntil(data,'2026-11-05'),null);
+});
+test('Friday cutoff has a short preparation state before the honest weekend state',()=>{
+  assert.equal(weekendWait(new Date('2026-12-04T13:29:00Z')),null);
+  assert.equal(weekendWait(new Date('2026-12-04T13:30:00Z')),'preparing');
+  assert.equal(weekendWait(new Date('2026-12-05T13:29:00Z')),'preparing');
+  assert.equal(weekendWait(new Date('2026-12-05T13:30:00Z')),'not-ready');
 });
 test('a weekend batch rolls the selector to the following Monday-Friday across months',()=>{
   const dates=['2026-11-30','2026-12-01','2026-12-02','2026-12-03','2026-12-04'];

@@ -3,6 +3,8 @@ name: Refresh menus and publish
 on:
   schedule:
     - cron: '30 6 * * 1-5' # Refresh current Garching recipes each weekday before lunch
+    # GitHub cron is UTC; run both offsets and let the batch step keep only 14:30 in Berlin.
+    - cron: '30 12,13 * * 5'
     - cron: '30 7 * * 6,0' # Saturday batch; Sunday skips completed batches or retries failures
   workflow_dispatch:
 
@@ -36,7 +38,10 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           if [[ "${{ github.event.schedule }}" == '30 6 * * 1-5' ]]; then
-            python weekly_batch.py --campus garching --current-week --refresh
+            python weekly_batch.py --campus all --current-week --refresh
+          elif [[ "${{ github.event.schedule }}" == '30 12,13 * * 5' ]] &&
+               [[ "$(TZ=Europe/Berlin date +%H:%M)" != '14:30' ]]; then
+            echo 'Skipping the inactive daylight-saving offset.'
           else
             python weekly_batch.py
           fi
@@ -79,7 +84,7 @@ jobs:
             destination=$2
             mkdir -p "$destination/data" "$destination/icons"
             cp "$source/index.html" "$destination/index.html"
-            static_files=(LICENSE NOTICE menu.html menu.css landing.css landing.js dish-icons.js menu-days.js report-config.js report-client.js campus-config.js font-trial.js pwa-install.css pwa-install.js service-worker.js)
+            static_files=(LICENSE NOTICE menu.html menu.css landing.css landing.js dish-icons.js menu-days.js report-config.js report-client.js campus-config.js pwa-install.css pwa-install.js service-worker.js)
             for file in "${static_files[@]}"; do
               if [[ -f "$source/$file" ]]; then
                 cp "$source/$file" "$destination/$file"
@@ -103,8 +108,10 @@ jobs:
 
           package_site . dist
           package_site staging-source dist/staging
-          cp -R staging-source/label dist/staging/label
-          rm -rf dist/staging/label/c dist/staging/label/d dist/staging/label/e dist/staging/label/g
+          mkdir -p dist/staging/label
+          for part in index.html label.css label.js data.json v2 diversity; do
+            cp -R "staging-source/label/$part" "dist/staging/label/$part"
+          done
           touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v4
         id: artifact

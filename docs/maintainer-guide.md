@@ -151,7 +151,7 @@ npx wrangler deploy
 npx wrangler d1 execute DB --remote --command "SELECT * FROM visitor_daily ORDER BY day DESC"
 ```
 
-Deploy migrations before the Worker, and deploy the updated notice/client before activating visitor estimation. Measurement errors never block availability requests. Disable daily estimates by removing the `recordVisitor` call; basic request totals continue. The separately prepared `worker/wrangler.edge.toml` page counter is **not deployed**: full website edge counts require a Cloudflare DNS zone/proxy in front of GitHub Pages. No DNS migration is part of this change.
+Deploy migrations before the Worker, and deploy the updated notice/client before activating visitor estimation. Measurement errors never block availability requests. Disable daily estimates by removing the `recordVisitor` call; basic request totals continue. Full website edge counts would require a Cloudflare DNS zone/proxy in front of GitHub Pages; no edge Worker is maintained here.
 
 ## GitHub Pages and tests
 

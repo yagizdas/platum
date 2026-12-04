@@ -50,7 +50,7 @@ def test_pwa_assets_and_relative_scope_support_root_and_staging():
 
     for workflow in ("daily.yml", "publish.yml"):
         definition = (WORKFLOWS / workflow).read_text()
-        for asset in ("service-worker.js", "pwa-install.js", "pwa-install.css"):
+        for asset in ("service-worker.js", "pwa-install.js"):
             assert asset in definition
 
 
@@ -69,8 +69,8 @@ def _packaging_script(workflow) -> str:
 @pytest.mark.parametrize("workflow", ["daily.yml", "publish.yml"])
 def test_packaging_allows_a_static_file_to_exist_only_on_staging(tmp_path, workflow):
     main = tmp_path / "main"
-    shutil.copytree(ROOT, main, ignore=shutil.ignore_patterns(".git", ".venv", ".taste-skill", "node_modules", "font-trial.js"))
-    shutil.copytree(ROOT, main / "staging-source", ignore=shutil.ignore_patterns(".git", ".venv", ".taste-skill", "node_modules"))
+    shutil.copytree(ROOT, main, ignore=shutil.ignore_patterns(".git", ".venv", ".taste-skill", "node_modules", "dist", "site-preview", "local-training", "experiments", "__pycache__", ".pytest_cache", ".env", ".analytics-admin-key"))
+    shutil.copytree(ROOT, main / "staging-source", ignore=shutil.ignore_patterns(".git", ".venv", ".taste-skill", "node_modules", "dist", "site-preview", "local-training", "experiments", "__pycache__", ".pytest_cache", ".env", ".analytics-admin-key"))
 
     for source in (main, main / "staging-source"):
         campus = source / "data/campuses/garching"
@@ -79,8 +79,11 @@ def test_packaging_allows_a_static_file_to_exist_only_on_staging(tmp_path, workf
             (campus / name).write_text('{"campus":"garching"}')
         (campus / "proposals").mkdir(exist_ok=True)
         (campus / "proposals/private-cache.json").write_text('{}')
-    # Optional scripts may exist only on the staging branch.
-    (main / "staging-source" / "font-trial.js").write_text("// staging-only fixture\n")
+    # Production may still reference an asset removed from the cleaned staging tree.
+    (main / "pwa-install.css").write_text("/* production compatibility */\n")
+    # Optional public files may exist only on the staging branch.
+    (main / "NOTICE").unlink()
+    (main / "staging-source" / "NOTICE").write_text("Staging-only notice\n")
     (main / 'staging-source/data/days/2026-11-30.targets.json').write_text('{"schema_version":1}')
 
     result = subprocess.run(
@@ -91,8 +94,10 @@ def test_packaging_allows_a_static_file_to_exist_only_on_staging(tmp_path, workf
     )
 
     assert result.returncode == 0, result.stderr
-    assert not (main / "dist" / "font-trial.js").exists()
-    assert (main / "dist" / "staging" / "font-trial.js").is_file()
+    assert not (main / "dist" / "NOTICE").exists()
+    assert (main / "dist" / "staging" / "NOTICE").is_file()
+    assert (main / "dist" / "pwa-install.css").is_file()
+    assert not (main / "dist" / "staging" / "pwa-install.css").exists()
 
     assert (main / "dist" / "menu.html").read_bytes() == (ROOT / "menu.html").read_bytes()
     assert (main / "dist" / "staging" / "menu.html").is_file()
@@ -137,7 +142,7 @@ def test_generation_is_explicit_or_scheduled_and_deployments_share_a_lock():
     daily = _workflow("daily.yml")
     publish = _workflow("publish.yml")
     assert set(daily["on"]) == {"schedule", "workflow_dispatch"}
-    assert daily["on"]["schedule"] == [{"cron": "30 6 * * 1-5"}, {"cron": "30 7 * * 6,0"}]
+    assert daily["on"]["schedule"] == [{"cron": "30 6 * * 1-5"}, {"cron": "30 12,13 * * 5"}, {"cron": "30 7 * * 6,0"}]
     assert daily["concurrency"] == publish["concurrency"]
     assert daily["concurrency"]["cancel-in-progress"] == "false"
     definition = (WORKFLOWS / "daily.yml").read_text()

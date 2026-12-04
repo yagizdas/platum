@@ -130,24 +130,3 @@ def test_large_or_incomplete_search_does_not_break_a(config, make_dish):
     b = build_experiment(menu, cache, config)
     assert b['variants']['bulk_all']['state'] == 'unavailable'
     assert 'nutrition estimates' in b['variants']['bulk_all']['message']
-
-
-def test_staging_rescore_adds_b_and_preserves_a_recommendations(tmp_path, fixture_menu):
-    from campuses import campus_config
-    from common import load_config, read_json, write_json
-    from pick import build_today
-    from rescore_cached import rescore
-    menu, cache = fixture_menu
-    config = campus_config(load_config(), 'arcisstr')
-    day = menu['date']
-    baseline = build_today(menu, cache, config, no_llm=True)
-    write_json(tmp_path / 'data/week.json', {'week_start': day, 'days': [{'date': day}]})
-    write_json(tmp_path / 'data/menus' / f'{day}.json', menu)
-    write_json(tmp_path / 'data/dish_cache.json', cache)
-    rescore(tmp_path, experiments=True)
-    updated = read_json(tmp_path / 'data/days' / f'{day}.json')
-    assert updated['variants'] == baseline['variants']
-    assert updated['filtered_variants'] == baseline['filtered_variants']
-    assert updated['extras'] == baseline['extras']
-    assert updated['experiments']['bulk_ab']['stats']['valid_candidates'] > 0
-    assert read_json(tmp_path / 'data/today.json') == updated

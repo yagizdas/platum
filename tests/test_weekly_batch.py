@@ -47,6 +47,14 @@ def test_successful_saturday_skips_all_fetches_and_model_calls_on_sunday(tmp_pat
                      tagger=Mock(side_effect=AssertionError('Tagged again')), proposer=Mock(side_effect=AssertionError('Called again')))
 
 
+def test_current_week_rewrites_today_to_the_actual_run_date(tmp_path, config, fixture_menu, monkeypatch):
+    import weekly_batch
+    monday, menus, proposer = batch_fixture(tmp_path, fixture_menu)
+    monkeypatch.setattr(weekly_batch, 'today', lambda cfg: date(2026, 12, 3))
+    assert run_batch(monday, config, root=tmp_path, scraper=Mock(return_value=menus), tagger=Mock(), proposer=proposer)
+    assert read_json(tmp_path / 'data/today.json')['date'] == '2026-12-03'
+
+
 def test_missing_source_date_preserves_public_batch_and_sunday_can_retry(tmp_path, config, fixture_menu):
     monday, menus, proposer = batch_fixture(tmp_path, fixture_menu)
     old = {'week_start': '2026-11-23', 'days': []}

@@ -1,3 +1,5 @@
+> Historical experiment. Its inspector and audit-generation path were retired during the staging cleanup.
+
 # Staging A/B/C comparison
 
 Arcisstraße has A/B/C controls for Bulk, Cut and Budget, including Vegan, Vegetarian, No pork, No beef and the combined exclusions. A keeps the existing pipeline. B enumerates all one-to-four-dish combinations and allowed portions, enforces existing goal limits plus 900g excluding soup, and returns the preference model's top five distinct dish sets. The existing Bulk B recommendations remain the same. Each dish set keeps its highest-ranked portioning; mains may be reused in different sets.

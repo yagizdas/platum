@@ -1,6 +1,6 @@
 # Useful-alternative labeling pilot
 
-Open `/staging/label/diversity/`. Links are also available from the Bulk v2 labeler and D review page. This is a separate human labeling task: **would offering both plates add a meaningful choice for the displayed goal?** It does not ask which plate wins. No current recommendation method, preference model or production page is changed.
+Open `/staging/label/diversity/`. Links are also available from the Bulk v2 labeler. This is a separate human labeling task: **would offering both plates add a meaningful choice for the displayed goal?** It does not ask which plate wins. No current recommendation method, preference model or production page is changed.
 
 ## Decisions and review
 

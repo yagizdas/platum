@@ -1,3 +1,5 @@
+> Historical experiment. Its inspector and audit-generation path were retired during the staging cleanup.
+
 # Staging E: MMR with simple overlap
 
 Choose **E · MMR** on the staging Arcisstraße menu, or open `/staging/label/e/`. E uses the existing exhaustive candidate pool and preference models for Bulk, Cut and Budget, including all dietary profiles. A–D, the main branch, Garching, the frozen label dataset and local training artifacts remain unchanged. E makes no new model calls and does not load the trained usefulness classifier.

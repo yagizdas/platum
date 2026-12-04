@@ -101,7 +101,7 @@ def test_balanced_preset_changes_the_actual_five_when_quality_first_only_reorder
 
 def test_e_preserves_all_goal_diet_candidates_and_a_to_d(config, fixture_menu, monkeypatch):
     def bomb(*args, **kwargs):raise AssertionError('E must not call a model')
-    monkeypatch.setattr('combination_c.generate_json', bomb)
+    monkeypatch.setattr('tag.generate_json', bomb)
     menu, tags = fixture_menu
     ranking = build_experiment(menu, tags, config, goals=GOALS, top_k=100)
     a = {'campus': 'arcisstr', 'variants': {'unchanged': True}, 'experiments': {'combination_d': {'unchanged': True}}}
@@ -125,16 +125,3 @@ def test_e_preserves_all_goal_diet_candidates_and_a_to_d(config, fixture_menu, m
     assert set(audit['variants']) == set(ranking['variants'])
     garching = {**a, 'campus': 'garching'}
     assert attach_e_experiment(garching, ranking) == (garching, None)
-
-
-def test_rescore_generates_mmr_choices_and_audit_without_new_models(tmp_path, fixture_menu):
-    from rescore_cached import rescore
-    menu, tags = fixture_menu;day = menu['date']
-    write_json(tmp_path / 'data/week.json', {'week_start': day, 'days': [{'date': day}]})
-    write_json(tmp_path / 'data/menus' / f'{day}.json', menu)
-    write_json(tmp_path / 'data/dish_cache.json', tags)
-    rescore(tmp_path, experiments=True)
-    v = read_json(tmp_path / 'data/days' / f'{day}.json')
-    assert v['experiments']['combination_e']['method'] == 'mmr_simple_overlap'
-    assert read_json(tmp_path / 'label/e/data/index.json')['days'] == [{'date': day, 'file': day + '.json'}]
-    assert read_json(tmp_path / 'label/e/data' / f'{day}.json')['variants']['bulk_all']['candidates']

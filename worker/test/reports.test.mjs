@@ -125,7 +125,9 @@ test('concurrent production requests deduplicate daily visitors and count same-d
   await Promise.all(Array.from({length:12},()=>get()));
   let rows=query('SELECT * FROM visitor_daily');
   assert.equal(rows.length,1);assert.equal(rows[0].estimated_visitors,1);assert.equal(rows[0].requests,12);assert.equal(rows[0].visits,1);assert.equal(rows[0].repeat_visitors,0);
-  query('UPDATE visitor_groups SET last_seen=last_seen-31');
+  // Move both the visitor timestamp and its aggregate into the previous hour.
+  // Rewinding only last_seen can falsely count the same person twice in the current hour.
+  query('UPDATE visitor_groups SET last_seen=last_seen-61; UPDATE visitor_hourly SET slot=slot-1');
   await get();rows=query('SELECT * FROM visitor_daily');assert.equal(rows[0].visits,2);assert.equal(rows[0].repeat_visitors,1);
   await get({'CF-Connecting-IP':'192.0.2.101'});rows=query('SELECT * FROM visitor_daily');assert.equal(rows[0].estimated_visitors,2);
   await get({'User-Agent':'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) Safari/604.1'});rows=query('SELECT * FROM visitor_daily');assert.equal(rows[0].estimated_visitors,3);
