@@ -1,41 +1,42 @@
 {
   "schema_version": 1,
-  "date": "2026-11-30",
+  "date": "2026-12-07",
   "mensa": "Mensa Garching",
   "campus": "garching",
   "state": "open",
   "source": "official",
   "published": true,
   "source_url": "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_422_-de.html",
-  "price_source_url": "https://tum-dev.github.io/eat-api/mensa-garching/2026/49.json",
-  "fetched_at": "2026-11-30T19:40:39.437177+00:00",
+  "price_source_url": "https://tum-dev.github.io/eat-api/mensa-garching/2026/50.json",
+  "fetched_at": "2026-12-05T16:31:19.962449+00:00",
   "warnings": [],
   "omitted_dishes": [],
   "dishes": [
     {
-      "name": "Ravioli mit Tomate-Basilikumfüllung , dazu Tomatensauce",
+      "name": "Tortellini mit Kürbis-Tomatensauce",
       "station": "Pasta",
       "station_raw": "Pasta",
       "markers": [
-        "f"
+        "v"
       ],
       "allergens": [
-        "Ei",
         "Gl",
         "GlW",
-        "Mi"
+        "Sl"
       ],
-      "additives": [],
-      "is_vegan": false,
+      "additives": [
+        "Kn"
+      ],
+      "is_vegan": true,
       "is_vegetarian": true,
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
+        "CELERY",
         "CEREAL",
-        "CHICKEN_EGGS",
+        "GARLIC",
         "GLUTEN",
-        "LACTOSE",
-        "MILK",
+        "VEGAN",
         "VEGETARIAN",
         "WHEAT"
       ],
@@ -48,18 +49,15 @@
       "counter_policy": "published_stations"
     },
     {
-      "name": "Rindsbratwurst vom Grill (1 Stück)",
+      "name": "Fränkische Bratwurst (1 Stück) mit Sauerkraut",
       "station": "Grill",
       "station_raw": "Grill",
       "markers": [
-        "R"
+        "R",
+        "S"
       ],
-      "allergens": [
-        "Gl",
-        "GlW"
-      ],
+      "allergens": [],
       "additives": [
-        "2",
         "3",
         "8"
       ],
@@ -70,12 +68,9 @@
       "api_labels": [
         "ANTIOXIDANTS",
         "BEEF",
-        "CEREAL",
-        "GLUTEN",
         "MEAT",
         "PHOSPHATES",
-        "PRESERVATIVES",
-        "WHEAT"
+        "PORK"
       ],
       "price": {
         "base_eur": 0.5,
@@ -86,20 +81,20 @@
       "counter_policy": "published_stations"
     },
     {
-      "name": "Kokoscurry mit Soja und Gemüse , dazu geröstete Erdnüsse",
+      "name": "Teriyaki-Tofu",
       "station": "Wok",
       "station_raw": "Wok",
       "markers": [
         "v"
       ],
       "allergens": [
-        "En",
         "Gl",
         "GlW",
-        "Sf",
+        "Se",
         "So"
       ],
       "additives": [
+        "Kn",
         "2"
       ],
       "is_vegan": true,
@@ -108,10 +103,11 @@
       "source": "official",
       "api_labels": [
         "CEREAL",
+        "GARLIC",
         "GLUTEN",
-        "MUSTARD",
-        "PEANUTS",
         "PRESERVATIVES",
+        "SESAME",
+        "SHELL_FRUITS",
         "SOY",
         "VEGAN",
         "VEGETARIAN",
@@ -126,22 +122,22 @@
       "counter_policy": "published_stations"
     },
     {
-      "name": "Polenta mit Wurzelgemüse",
+      "name": "Grüne Bohnen in Kokos-Zitronensauce",
       "station": "Studitopf",
       "station_raw": "Studitopf",
       "markers": [
         "v"
       ],
-      "allergens": [
-        "Sl"
+      "allergens": [],
+      "additives": [
+        "Kn"
       ],
-      "additives": [],
       "is_vegan": true,
       "is_vegetarian": true,
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
-        "CELERY",
+        "GARLIC",
         "VEGAN",
         "VEGETARIAN"
       ],
@@ -154,35 +150,100 @@
       "counter_policy": "published_stations"
     },
     {
-      "name": "Kartoffeltaschen mit Kräuterfrischkäse und Sauerrahmdip",
-      "station": "Vegetarisch/fleischlos",
-      "station_raw": "Vegetarisch/fleischlos",
-      "markers": [
-        "f"
-      ],
+      "name": "Pikante Chickenwings (6 Stück) mit Sweet-Chili-Sauce",
+      "station": "Fleisch",
+      "station_raw": "Fleisch",
+      "markers": [],
       "allergens": [
-        "Gl",
-        "GlG",
-        "Mi",
         "Sf",
         "Sl"
       ],
       "additives": [
-        "1"
+        "11",
+        "Kn"
       ],
       "is_vegan": false,
+      "is_vegetarian": false,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [
+        "CELERY",
+        "GARLIC",
+        "MEAT",
+        "MUSTARD",
+        "SWEETENERS"
+      ],
+      "price": {
+        "base_eur": 1.0,
+        "per_100g_eur": 0.9,
+        "source": "eat-api"
+      },
+      "campus": "garching",
+      "counter_policy": "published_stations"
+    },
+    {
+      "name": "Thailändische Frühlingsrolle mit Sweet-Chilisauce",
+      "station": "Vegan",
+      "station_raw": "Vegan",
+      "markers": [
+        "v"
+      ],
+      "allergens": [
+        "Gl",
+        "GlW",
+        "Sl"
+      ],
+      "additives": [
+        "11",
+        "Kn"
+      ],
+      "is_vegan": true,
       "is_vegetarian": true,
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
-        "BARLEY",
         "CELERY",
         "CEREAL",
-        "DYESTUFF",
+        "GARLIC",
         "GLUTEN",
-        "LACTOSE",
-        "MILK",
-        "MUSTARD",
+        "SWEETENERS",
+        "VEGAN",
+        "VEGETARIAN",
+        "WHEAT"
+      ],
+      "price": {
+        "base_eur": 0.0,
+        "per_100g_eur": 0.9,
+        "source": "eat-api"
+      },
+      "campus": "garching",
+      "counter_policy": "published_stations"
+    },
+    {
+      "name": "Kartoffelsuppe",
+      "station": "Tagessupe, Brot, Obst",
+      "station_raw": "Tagessupe, Brot, Obst",
+      "markers": [
+        "v"
+      ],
+      "allergens": [
+        "Sl"
+      ],
+      "additives": [
+        "2",
+        "3",
+        "8"
+      ],
+      "is_vegan": true,
+      "is_vegetarian": true,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [
+        "ANTIOXIDANTS",
+        "CELERY",
+        "PHOSPHATES",
+        "PRESERVATIVES",
+        "VEGAN",
         "VEGETARIAN"
       ],
       "price": {
@@ -194,58 +255,14 @@
       "counter_policy": "published_stations"
     },
     {
-      "name": "Cordon bleu vom Schwein (1 Stück) (mit Formfleisch Kochschinken)",
-      "station": "Fleisch",
-      "station_raw": "Fleisch",
-      "markers": [
-        "S"
-      ],
-      "allergens": [
-        "Gl",
-        "GlW",
-        "Mi"
-      ],
-      "additives": [
-        "2",
-        "3",
-        "8"
-      ],
-      "is_vegan": false,
-      "is_vegetarian": false,
-      "dietary_source": "official",
-      "source": "official",
-      "api_labels": [
-        "ANTIOXIDANTS",
-        "CEREAL",
-        "GLUTEN",
-        "LACTOSE",
-        "MEAT",
-        "MILK",
-        "PHOSPHATES",
-        "PORK",
-        "PRESERVATIVES",
-        "WHEAT"
-      ],
-      "price": {
-        "base_eur": 1.0,
-        "per_100g_eur": 0.9,
-        "source": "eat-api"
-      },
-      "campus": "garching",
-      "counter_policy": "published_stations"
-    },
-    {
-      "name": "Gemüsecremesuppe",
-      "station": "Tagessupe, Brot, Obst",
-      "station_raw": "Tagessupe, Brot, Obst",
+      "name": "Topfencreme mit Waldbeeren",
+      "station": "Dessert (Glas)",
+      "station_raw": "Dessert (Glas)",
       "markers": [
         "f"
       ],
       "allergens": [
-        "Gl",
-        "GlW",
-        "Mi",
-        "Sl"
+        "Mi"
       ],
       "additives": [],
       "is_vegan": false,
@@ -253,49 +270,9 @@
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
-        "CELERY",
-        "CEREAL",
-        "GLUTEN",
         "LACTOSE",
         "MILK",
-        "VEGETARIAN",
-        "WHEAT"
-      ],
-      "price": {
-        "base_eur": 0.0,
-        "per_100g_eur": 0.9,
-        "source": "eat-api"
-      },
-      "campus": "garching",
-      "counter_policy": "published_stations"
-    },
-    {
-      "name": "Lebkuchenmousse mit Brombeeren",
-      "station": "Dessert (Glas)",
-      "station_raw": "Dessert (Glas)",
-      "markers": [
-        "f"
-      ],
-      "allergens": [
-        "Gl",
-        "GlW",
-        "Mi"
-      ],
-      "additives": [
-        "14"
-      ],
-      "is_vegan": false,
-      "is_vegetarian": true,
-      "dietary_source": "official",
-      "source": "official",
-      "api_labels": [
-        "CEREAL",
-        "GELATIN",
-        "GLUTEN",
-        "LACTOSE",
-        "MILK",
-        "VEGETARIAN",
-        "WHEAT"
+        "VEGETARIAN"
       ],
       "price": {
         "base_eur": 0.0,

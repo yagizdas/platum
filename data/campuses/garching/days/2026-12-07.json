@@ -4,13 +4,11 @@
   "state": "open",
   "source": "official",
   "source_url": "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_422_-de.html",
-  "fetched_at": "2026-12-04T13:58:17.432844+00:00",
-  "warnings": [
-    "1 published dish(es) omitted: no unambiguous student price match."
-  ],
+  "fetched_at": "2026-12-05T16:31:19.962449+00:00",
+  "warnings": [],
   "campus": "garching",
   "schema_version": 2,
-  "menu_count": 7,
+  "menu_count": 8,
   "default_scoop_g": 150,
   "filtered_variants": {
     "bulk_no_pork": {
@@ -48,8 +46,8 @@
                 "Sl"
               ],
               "additives": [
-                "Kn",
-                "11"
+                "11",
+                "Kn"
               ],
               "standing": false,
               "diet": "meat",
@@ -86,8 +84,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -149,7 +147,7 @@
           "has_estimated_prices": false
         },
         {
-          "title": "Thai spring roll + Tortellini + Quark cream",
+          "title": "Thai spring roll + Tortellini + Quark cream + Potato soup",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
@@ -157,7 +155,8 @@
           "stations": [
             "Vegan",
             "Pasta",
-            "Dessert (Glas)"
+            "Dessert (Glas)",
+            "Tagessupe, Brot, Obst"
           ],
           "items": [
             {
@@ -258,24 +257,230 @@
               "price_source": "eat-api",
               "kcal": 202.5,
               "protein_g": 9.75
+            },
+            {
+              "name": "Kartoffelsuppe",
+              "name_en": "Potato soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Sl"
+              ],
+              "additives": [
+                "2",
+                "3",
+                "8"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "8e774ea832c7ce0e",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 97.5,
+              "protein_g": 2.7
             }
           ],
           "total": {
-            "price_cents": 765,
-            "price_eur": 7.65,
-            "weight_g": 850,
-            "kcal": 1342.5,
-            "protein_g": 41.25,
-            "carbs_g": 179.0,
-            "fat_g": 49.25,
+            "price_cents": 900,
+            "price_eur": 9.0,
+            "weight_g": 1000,
+            "kcal": 1440.0,
+            "protein_g": 43.95,
+            "carbs_g": 191.75,
+            "fat_g": 52.85,
             "non_soup_weight_g": 850,
-            "soup_weight_g": 0
+            "soup_weight_g": 150
           },
           "score": {
-            "kcal": 24.1483150465047,
-            "protein": 7.304420259794625,
-            "price": 1.9039377206547001,
-            "total": 33.3567
+            "kcal": 25.9021032901056,
+            "protein": 7.782527767708456,
+            "price": 2.2399267301820003,
+            "total": 35.9246
+          },
+          "has_estimated_prices": false
+        },
+        {
+          "title": "Spicy chicken wings + Thai spring roll + Teriyaki Tofu + Potato soup",
+          "reason": null,
+          "picked_by": "mmr",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Fleisch",
+            "Vegan",
+            "Wok",
+            "Tagessupe, Brot, Obst"
+          ],
+          "items": [
+            {
+              "name": "Pikante Chickenwings (6 Stück) mit Sweet-Chili-Sauce",
+              "name_en": "Spicy chicken wings (6 pieces) with sweet chili sauce",
+              "station": "Fleisch",
+              "counters": [
+                "Fleisch"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 300,
+              "price_cents": 370,
+              "is_vegan": false,
+              "markers": [],
+              "allergens": [
+                "Sf",
+                "Sl"
+              ],
+              "additives": [
+                "11",
+                "Kn"
+              ],
+              "standing": false,
+              "diet": "meat",
+              "meat_types": [
+                "poultry"
+              ],
+              "id": "5546329d0ca4ef56",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 660.0,
+              "protein_g": 49.5
+            },
+            {
+              "name": "Thailändische Frühlingsrolle mit Sweet-Chilisauce",
+              "name_en": "Thai spring roll with sweet chili sauce",
+              "station": "Vegan",
+              "counters": [
+                "Vegan"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 250,
+              "price_cents": 225,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Sl"
+              ],
+              "additives": [
+                "11",
+                "Kn"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "86e7cb9cc6030dcb",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 487.5,
+              "protein_g": 11.25
+            },
+            {
+              "name": "Teriyaki-Tofu",
+              "name_en": "Teriyaki Tofu",
+              "station": "Wok",
+              "counters": [
+                "Wok"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Se",
+                "So"
+              ],
+              "additives": [
+                "Kn",
+                "2"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "c37db57fb50df460",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 202.5,
+              "protein_g": 12.75
+            },
+            {
+              "name": "Kartoffelsuppe",
+              "name_en": "Potato soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Sl"
+              ],
+              "additives": [
+                "2",
+                "3",
+                "8"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "8e774ea832c7ce0e",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 97.5,
+              "protein_g": 2.7
+            }
+          ],
+          "total": {
+            "price_cents": 865,
+            "price_eur": 8.65,
+            "weight_g": 850,
+            "kcal": 1447.5,
+            "protein_g": 76.2,
+            "carbs_g": 128.0,
+            "fat_g": 70.1,
+            "non_soup_weight_g": 700,
+            "soup_weight_g": 150
+          },
+          "score": {
+            "kcal": 26.0370100780749,
+            "protein": 13.493256334456982,
+            "price": 2.1528184684527,
+            "total": 41.6831
           },
           "has_estimated_prices": false
         },
@@ -312,8 +517,8 @@
                 "Sl"
               ],
               "additives": [
-                "Kn",
-                "11"
+                "11",
+                "Kn"
               ],
               "standing": false,
               "diet": "meat",
@@ -472,8 +677,8 @@
                 "Sl"
               ],
               "additives": [
-                "Kn",
-                "11"
+                "11",
+                "Kn"
               ],
               "standing": false,
               "diet": "meat",
@@ -537,172 +742,6 @@
             "protein": 12.351110621107276,
             "price": 1.9288257954345,
             "total": 37.8886
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Spicy chicken wings + Thai spring roll + Green beans + Tortellini",
-          "reason": null,
-          "picked_by": "mmr",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Fleisch",
-            "Vegan",
-            "Studitopf",
-            "Pasta"
-          ],
-          "items": [
-            {
-              "name": "Pikante Chickenwings (6 Stück) mit Sweet-Chili-Sauce",
-              "name_en": "Spicy chicken wings (6 pieces) with sweet chili sauce",
-              "station": "Fleisch",
-              "counters": [
-                "Fleisch"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "piece",
-              "weight_g": 300,
-              "price_cents": 370,
-              "is_vegan": false,
-              "markers": [],
-              "allergens": [
-                "Sf",
-                "Sl"
-              ],
-              "additives": [
-                "Kn",
-                "11"
-              ],
-              "standing": false,
-              "diet": "meat",
-              "meat_types": [
-                "poultry"
-              ],
-              "id": "5546329d0ca4ef56",
-              "serving": "1 piece",
-              "price_source": "eat-api",
-              "kcal": 660.0,
-              "protein_g": 49.5
-            },
-            {
-              "name": "Thailändische Frühlingsrolle mit Sweet-Chilisauce",
-              "name_en": "Thai spring roll with sweet chili sauce",
-              "station": "Vegan",
-              "counters": [
-                "Vegan"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "piece",
-              "weight_g": 250,
-              "price_cents": 225,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Sl"
-              ],
-              "additives": [
-                "11",
-                "Kn"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "86e7cb9cc6030dcb",
-              "serving": "1 piece",
-              "price_source": "eat-api",
-              "kcal": 487.5,
-              "protein_g": 11.25
-            },
-            {
-              "name": "Grüne Bohnen in Kokos-Zitronensauce",
-              "name_en": "Green beans in coconut-lemon sauce",
-              "station": "Studitopf",
-              "counters": [
-                "Studitopf"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 50,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [],
-              "additives": [
-                "Kn"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "a5a0626440757902",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 123.0,
-              "protein_g": 2.85
-            },
-            {
-              "name": "Tortellini mit Kürbis-Tomatensauce",
-              "name_en": "Tortellini with pumpkin-tomato sauce",
-              "station": "Pasta",
-              "counters": [
-                "Pasta"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 135,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Sl"
-              ],
-              "additives": [
-                "Kn"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "baa6f70ce54cdd50",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 217.5,
-              "protein_g": 6.75
-            }
-          ],
-          "total": {
-            "price_cents": 780,
-            "price_eur": 7.8,
-            "weight_g": 850,
-            "kcal": 1488.0,
-            "protein_g": 70.35,
-            "carbs_g": 136.25,
-            "fat_g": 73.7,
-            "non_soup_weight_g": 850,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "kcal": 26.76550673310912,
-            "protein": 12.457356733977015,
-            "price": 1.9412698328244,
-            "total": 41.1641
           },
           "has_estimated_prices": false
         }
@@ -748,8 +787,8 @@
                 "Sl"
               ],
               "additives": [
-                "Kn",
-                "11"
+                "11",
+                "Kn"
               ],
               "standing": false,
               "diet": "meat",
@@ -786,8 +825,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -849,7 +888,7 @@
           "has_estimated_prices": false
         },
         {
-          "title": "Thai spring roll + Tortellini + Quark cream",
+          "title": "Thai spring roll + Tortellini + Quark cream + Potato soup",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
@@ -857,7 +896,8 @@
           "stations": [
             "Vegan",
             "Pasta",
-            "Dessert (Glas)"
+            "Dessert (Glas)",
+            "Tagessupe, Brot, Obst"
           ],
           "items": [
             {
@@ -958,24 +998,230 @@
               "price_source": "eat-api",
               "kcal": 202.5,
               "protein_g": 9.75
+            },
+            {
+              "name": "Kartoffelsuppe",
+              "name_en": "Potato soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Sl"
+              ],
+              "additives": [
+                "2",
+                "3",
+                "8"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "8e774ea832c7ce0e",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 97.5,
+              "protein_g": 2.7
             }
           ],
           "total": {
-            "price_cents": 765,
-            "price_eur": 7.65,
-            "weight_g": 850,
-            "kcal": 1342.5,
-            "protein_g": 41.25,
-            "carbs_g": 179.0,
-            "fat_g": 49.25,
+            "price_cents": 900,
+            "price_eur": 9.0,
+            "weight_g": 1000,
+            "kcal": 1440.0,
+            "protein_g": 43.95,
+            "carbs_g": 191.75,
+            "fat_g": 52.85,
             "non_soup_weight_g": 850,
-            "soup_weight_g": 0
+            "soup_weight_g": 150
           },
           "score": {
-            "kcal": 24.1483150465047,
-            "protein": 7.304420259794625,
-            "price": 1.9039377206547001,
-            "total": 33.3567
+            "kcal": 25.9021032901056,
+            "protein": 7.782527767708456,
+            "price": 2.2399267301820003,
+            "total": 35.9246
+          },
+          "has_estimated_prices": false
+        },
+        {
+          "title": "Spicy chicken wings + Thai spring roll + Teriyaki Tofu + Potato soup",
+          "reason": null,
+          "picked_by": "mmr",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Fleisch",
+            "Vegan",
+            "Wok",
+            "Tagessupe, Brot, Obst"
+          ],
+          "items": [
+            {
+              "name": "Pikante Chickenwings (6 Stück) mit Sweet-Chili-Sauce",
+              "name_en": "Spicy chicken wings (6 pieces) with sweet chili sauce",
+              "station": "Fleisch",
+              "counters": [
+                "Fleisch"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 300,
+              "price_cents": 370,
+              "is_vegan": false,
+              "markers": [],
+              "allergens": [
+                "Sf",
+                "Sl"
+              ],
+              "additives": [
+                "11",
+                "Kn"
+              ],
+              "standing": false,
+              "diet": "meat",
+              "meat_types": [
+                "poultry"
+              ],
+              "id": "5546329d0ca4ef56",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 660.0,
+              "protein_g": 49.5
+            },
+            {
+              "name": "Thailändische Frühlingsrolle mit Sweet-Chilisauce",
+              "name_en": "Thai spring roll with sweet chili sauce",
+              "station": "Vegan",
+              "counters": [
+                "Vegan"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 250,
+              "price_cents": 225,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Sl"
+              ],
+              "additives": [
+                "11",
+                "Kn"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "86e7cb9cc6030dcb",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 487.5,
+              "protein_g": 11.25
+            },
+            {
+              "name": "Teriyaki-Tofu",
+              "name_en": "Teriyaki Tofu",
+              "station": "Wok",
+              "counters": [
+                "Wok"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Se",
+                "So"
+              ],
+              "additives": [
+                "Kn",
+                "2"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "c37db57fb50df460",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 202.5,
+              "protein_g": 12.75
+            },
+            {
+              "name": "Kartoffelsuppe",
+              "name_en": "Potato soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Sl"
+              ],
+              "additives": [
+                "2",
+                "3",
+                "8"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "8e774ea832c7ce0e",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 97.5,
+              "protein_g": 2.7
+            }
+          ],
+          "total": {
+            "price_cents": 865,
+            "price_eur": 8.65,
+            "weight_g": 850,
+            "kcal": 1447.5,
+            "protein_g": 76.2,
+            "carbs_g": 128.0,
+            "fat_g": 70.1,
+            "non_soup_weight_g": 700,
+            "soup_weight_g": 150
+          },
+          "score": {
+            "kcal": 26.0370100780749,
+            "protein": 13.493256334456982,
+            "price": 2.1528184684527,
+            "total": 41.6831
           },
           "has_estimated_prices": false
         },
@@ -1012,8 +1258,8 @@
                 "Sl"
               ],
               "additives": [
-                "Kn",
-                "11"
+                "11",
+                "Kn"
               ],
               "standing": false,
               "diet": "meat",
@@ -1172,8 +1418,8 @@
                 "Sl"
               ],
               "additives": [
-                "Kn",
-                "11"
+                "11",
+                "Kn"
               ],
               "standing": false,
               "diet": "meat",
@@ -1237,172 +1483,6 @@
             "protein": 12.351110621107276,
             "price": 1.9288257954345,
             "total": 37.8886
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Spicy chicken wings + Thai spring roll + Green beans + Tortellini",
-          "reason": null,
-          "picked_by": "mmr",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Fleisch",
-            "Vegan",
-            "Studitopf",
-            "Pasta"
-          ],
-          "items": [
-            {
-              "name": "Pikante Chickenwings (6 Stück) mit Sweet-Chili-Sauce",
-              "name_en": "Spicy chicken wings (6 pieces) with sweet chili sauce",
-              "station": "Fleisch",
-              "counters": [
-                "Fleisch"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "piece",
-              "weight_g": 300,
-              "price_cents": 370,
-              "is_vegan": false,
-              "markers": [],
-              "allergens": [
-                "Sf",
-                "Sl"
-              ],
-              "additives": [
-                "Kn",
-                "11"
-              ],
-              "standing": false,
-              "diet": "meat",
-              "meat_types": [
-                "poultry"
-              ],
-              "id": "5546329d0ca4ef56",
-              "serving": "1 piece",
-              "price_source": "eat-api",
-              "kcal": 660.0,
-              "protein_g": 49.5
-            },
-            {
-              "name": "Thailändische Frühlingsrolle mit Sweet-Chilisauce",
-              "name_en": "Thai spring roll with sweet chili sauce",
-              "station": "Vegan",
-              "counters": [
-                "Vegan"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "piece",
-              "weight_g": 250,
-              "price_cents": 225,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Sl"
-              ],
-              "additives": [
-                "11",
-                "Kn"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "86e7cb9cc6030dcb",
-              "serving": "1 piece",
-              "price_source": "eat-api",
-              "kcal": 487.5,
-              "protein_g": 11.25
-            },
-            {
-              "name": "Grüne Bohnen in Kokos-Zitronensauce",
-              "name_en": "Green beans in coconut-lemon sauce",
-              "station": "Studitopf",
-              "counters": [
-                "Studitopf"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 50,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [],
-              "additives": [
-                "Kn"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "a5a0626440757902",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 123.0,
-              "protein_g": 2.85
-            },
-            {
-              "name": "Tortellini mit Kürbis-Tomatensauce",
-              "name_en": "Tortellini with pumpkin-tomato sauce",
-              "station": "Pasta",
-              "counters": [
-                "Pasta"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 135,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Sl"
-              ],
-              "additives": [
-                "Kn"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "baa6f70ce54cdd50",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 217.5,
-              "protein_g": 6.75
-            }
-          ],
-          "total": {
-            "price_cents": 780,
-            "price_eur": 7.8,
-            "weight_g": 850,
-            "kcal": 1488.0,
-            "protein_g": 70.35,
-            "carbs_g": 136.25,
-            "fat_g": 73.7,
-            "non_soup_weight_g": 850,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "kcal": 26.76550673310912,
-            "protein": 12.457356733977015,
-            "price": 1.9412698328244,
-            "total": 41.1641
           },
           "has_estimated_prices": false
         }
@@ -1448,8 +1528,8 @@
                 "Sl"
               ],
               "additives": [
-                "Kn",
-                "11"
+                "11",
+                "Kn"
               ],
               "standing": false,
               "diet": "meat",
@@ -1486,8 +1566,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -1549,7 +1629,7 @@
           "has_estimated_prices": false
         },
         {
-          "title": "Thai spring roll + Tortellini + Quark cream",
+          "title": "Thai spring roll + Tortellini + Quark cream + Potato soup",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
@@ -1557,7 +1637,8 @@
           "stations": [
             "Vegan",
             "Pasta",
-            "Dessert (Glas)"
+            "Dessert (Glas)",
+            "Tagessupe, Brot, Obst"
           ],
           "items": [
             {
@@ -1658,24 +1739,230 @@
               "price_source": "eat-api",
               "kcal": 202.5,
               "protein_g": 9.75
+            },
+            {
+              "name": "Kartoffelsuppe",
+              "name_en": "Potato soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Sl"
+              ],
+              "additives": [
+                "2",
+                "3",
+                "8"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "8e774ea832c7ce0e",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 97.5,
+              "protein_g": 2.7
             }
           ],
           "total": {
-            "price_cents": 765,
-            "price_eur": 7.65,
-            "weight_g": 850,
-            "kcal": 1342.5,
-            "protein_g": 41.25,
-            "carbs_g": 179.0,
-            "fat_g": 49.25,
+            "price_cents": 900,
+            "price_eur": 9.0,
+            "weight_g": 1000,
+            "kcal": 1440.0,
+            "protein_g": 43.95,
+            "carbs_g": 191.75,
+            "fat_g": 52.85,
             "non_soup_weight_g": 850,
-            "soup_weight_g": 0
+            "soup_weight_g": 150
           },
           "score": {
-            "kcal": 24.1483150465047,
-            "protein": 7.304420259794625,
-            "price": 1.9039377206547001,
-            "total": 33.3567
+            "kcal": 25.9021032901056,
+            "protein": 7.782527767708456,
+            "price": 2.2399267301820003,
+            "total": 35.9246
+          },
+          "has_estimated_prices": false
+        },
+        {
+          "title": "Spicy chicken wings + Thai spring roll + Teriyaki Tofu + Potato soup",
+          "reason": null,
+          "picked_by": "mmr",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Fleisch",
+            "Vegan",
+            "Wok",
+            "Tagessupe, Brot, Obst"
+          ],
+          "items": [
+            {
+              "name": "Pikante Chickenwings (6 Stück) mit Sweet-Chili-Sauce",
+              "name_en": "Spicy chicken wings (6 pieces) with sweet chili sauce",
+              "station": "Fleisch",
+              "counters": [
+                "Fleisch"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 300,
+              "price_cents": 370,
+              "is_vegan": false,
+              "markers": [],
+              "allergens": [
+                "Sf",
+                "Sl"
+              ],
+              "additives": [
+                "11",
+                "Kn"
+              ],
+              "standing": false,
+              "diet": "meat",
+              "meat_types": [
+                "poultry"
+              ],
+              "id": "5546329d0ca4ef56",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 660.0,
+              "protein_g": 49.5
+            },
+            {
+              "name": "Thailändische Frühlingsrolle mit Sweet-Chilisauce",
+              "name_en": "Thai spring roll with sweet chili sauce",
+              "station": "Vegan",
+              "counters": [
+                "Vegan"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 250,
+              "price_cents": 225,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Sl"
+              ],
+              "additives": [
+                "11",
+                "Kn"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "86e7cb9cc6030dcb",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 487.5,
+              "protein_g": 11.25
+            },
+            {
+              "name": "Teriyaki-Tofu",
+              "name_en": "Teriyaki Tofu",
+              "station": "Wok",
+              "counters": [
+                "Wok"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Se",
+                "So"
+              ],
+              "additives": [
+                "Kn",
+                "2"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "c37db57fb50df460",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 202.5,
+              "protein_g": 12.75
+            },
+            {
+              "name": "Kartoffelsuppe",
+              "name_en": "Potato soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Sl"
+              ],
+              "additives": [
+                "2",
+                "3",
+                "8"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "8e774ea832c7ce0e",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 97.5,
+              "protein_g": 2.7
+            }
+          ],
+          "total": {
+            "price_cents": 865,
+            "price_eur": 8.65,
+            "weight_g": 850,
+            "kcal": 1447.5,
+            "protein_g": 76.2,
+            "carbs_g": 128.0,
+            "fat_g": 70.1,
+            "non_soup_weight_g": 700,
+            "soup_weight_g": 150
+          },
+          "score": {
+            "kcal": 26.0370100780749,
+            "protein": 13.493256334456982,
+            "price": 2.1528184684527,
+            "total": 41.6831
           },
           "has_estimated_prices": false
         },
@@ -1712,8 +1999,8 @@
                 "Sl"
               ],
               "additives": [
-                "Kn",
-                "11"
+                "11",
+                "Kn"
               ],
               "standing": false,
               "diet": "meat",
@@ -1872,8 +2159,8 @@
                 "Sl"
               ],
               "additives": [
-                "Kn",
-                "11"
+                "11",
+                "Kn"
               ],
               "standing": false,
               "diet": "meat",
@@ -1939,172 +2226,6 @@
             "total": 37.8886
           },
           "has_estimated_prices": false
-        },
-        {
-          "title": "Spicy chicken wings + Thai spring roll + Green beans + Tortellini",
-          "reason": null,
-          "picked_by": "mmr",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Fleisch",
-            "Vegan",
-            "Studitopf",
-            "Pasta"
-          ],
-          "items": [
-            {
-              "name": "Pikante Chickenwings (6 Stück) mit Sweet-Chili-Sauce",
-              "name_en": "Spicy chicken wings (6 pieces) with sweet chili sauce",
-              "station": "Fleisch",
-              "counters": [
-                "Fleisch"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "piece",
-              "weight_g": 300,
-              "price_cents": 370,
-              "is_vegan": false,
-              "markers": [],
-              "allergens": [
-                "Sf",
-                "Sl"
-              ],
-              "additives": [
-                "Kn",
-                "11"
-              ],
-              "standing": false,
-              "diet": "meat",
-              "meat_types": [
-                "poultry"
-              ],
-              "id": "5546329d0ca4ef56",
-              "serving": "1 piece",
-              "price_source": "eat-api",
-              "kcal": 660.0,
-              "protein_g": 49.5
-            },
-            {
-              "name": "Thailändische Frühlingsrolle mit Sweet-Chilisauce",
-              "name_en": "Thai spring roll with sweet chili sauce",
-              "station": "Vegan",
-              "counters": [
-                "Vegan"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "piece",
-              "weight_g": 250,
-              "price_cents": 225,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Sl"
-              ],
-              "additives": [
-                "11",
-                "Kn"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "86e7cb9cc6030dcb",
-              "serving": "1 piece",
-              "price_source": "eat-api",
-              "kcal": 487.5,
-              "protein_g": 11.25
-            },
-            {
-              "name": "Grüne Bohnen in Kokos-Zitronensauce",
-              "name_en": "Green beans in coconut-lemon sauce",
-              "station": "Studitopf",
-              "counters": [
-                "Studitopf"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 50,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [],
-              "additives": [
-                "Kn"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "a5a0626440757902",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 123.0,
-              "protein_g": 2.85
-            },
-            {
-              "name": "Tortellini mit Kürbis-Tomatensauce",
-              "name_en": "Tortellini with pumpkin-tomato sauce",
-              "station": "Pasta",
-              "counters": [
-                "Pasta"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 135,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Sl"
-              ],
-              "additives": [
-                "Kn"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "baa6f70ce54cdd50",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 217.5,
-              "protein_g": 6.75
-            }
-          ],
-          "total": {
-            "price_cents": 780,
-            "price_eur": 7.8,
-            "weight_g": 850,
-            "kcal": 1488.0,
-            "protein_g": 70.35,
-            "carbs_g": 136.25,
-            "fat_g": 73.7,
-            "non_soup_weight_g": 850,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "kcal": 26.76550673310912,
-            "protein": 12.457356733977015,
-            "price": 1.9412698328244,
-            "total": 41.1641
-          },
-          "has_estimated_prices": false
         }
       ],
       "message": "",
@@ -2117,7 +2238,7 @@
       "state": "ready",
       "plates": [
         {
-          "title": "Thai spring roll + Teriyaki Tofu + Quark cream",
+          "title": "Thai spring roll + Teriyaki Tofu + Quark cream + Potato soup",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
@@ -2125,7 +2246,8 @@
           "stations": [
             "Vegan",
             "Wok",
-            "Dessert (Glas)"
+            "Dessert (Glas)",
+            "Tagessupe, Brot, Obst"
           ],
           "items": [
             {
@@ -2187,8 +2309,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -2228,24 +2350,188 @@
               "price_source": "eat-api",
               "kcal": 202.5,
               "protein_g": 9.75
+            },
+            {
+              "name": "Kartoffelsuppe",
+              "name_en": "Potato soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Sl"
+              ],
+              "additives": [
+                "2",
+                "3",
+                "8"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "8e774ea832c7ce0e",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 97.5,
+              "protein_g": 2.7
             }
           ],
           "total": {
-            "price_cents": 765,
-            "price_eur": 7.65,
-            "weight_g": 850,
-            "kcal": 1297.5,
-            "protein_g": 59.25,
-            "carbs_g": 140.75,
-            "fat_g": 53.75,
+            "price_cents": 900,
+            "price_eur": 9.0,
+            "weight_g": 1000,
+            "kcal": 1395.0,
+            "protein_g": 61.95,
+            "carbs_g": 153.5,
+            "fat_g": 57.35,
             "non_soup_weight_g": 850,
-            "soup_weight_g": 0
+            "soup_weight_g": 150
           },
           "score": {
-            "kcal": 23.338874318688898,
-            "protein": 10.491803645886826,
-            "price": 1.9039377206547001,
-            "total": 35.7346
+            "kcal": 25.092662562289796,
+            "protein": 10.969911153800656,
+            "price": 2.2399267301820003,
+            "total": 38.3025
+          },
+          "has_estimated_prices": false
+        },
+        {
+          "title": "Green beans + Tortellini + Potato soup",
+          "reason": null,
+          "picked_by": "mmr",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Studitopf",
+            "Pasta",
+            "Tagessupe, Brot, Obst"
+          ],
+          "items": [
+            {
+              "name": "Grüne Bohnen in Kokos-Zitronensauce",
+              "name_en": "Green beans in coconut-lemon sauce",
+              "station": "Studitopf",
+              "counters": [
+                "Studitopf"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 3,
+              "unit": "scoop",
+              "weight_g": 450,
+              "price_cents": 149,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [],
+              "additives": [
+                "Kn"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "a5a0626440757902",
+              "serving": "3 scoops",
+              "price_source": "eat-api",
+              "kcal": 369.0,
+              "protein_g": 8.55
+            },
+            {
+              "name": "Tortellini mit Kürbis-Tomatensauce",
+              "name_en": "Tortellini with pumpkin-tomato sauce",
+              "station": "Pasta",
+              "counters": [
+                "Pasta"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 3,
+              "unit": "scoop",
+              "weight_g": 450,
+              "price_cents": 405,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Sl"
+              ],
+              "additives": [
+                "Kn"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "baa6f70ce54cdd50",
+              "serving": "3 scoops",
+              "price_source": "eat-api",
+              "kcal": 652.5,
+              "protein_g": 20.25
+            },
+            {
+              "name": "Kartoffelsuppe",
+              "name_en": "Potato soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 270,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Sl"
+              ],
+              "additives": [
+                "2",
+                "3",
+                "8"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "8e774ea832c7ce0e",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 195.0,
+              "protein_g": 5.4
+            }
+          ],
+          "total": {
+            "price_cents": 824,
+            "price_eur": 8.24,
+            "weight_g": 1200,
+            "kcal": 1216.5,
+            "protein_g": 34.2,
+            "carbs_g": 140.25,
+            "fat_g": 55.8,
+            "non_soup_weight_g": 900,
+            "soup_weight_g": 300
+          },
+          "score": {
+            "kcal": 21.881881008620457,
+            "protein": 6.056028433575181,
+            "price": 2.0507773618555203,
+            "total": 29.9887
           },
           "has_estimated_prices": false
         },
@@ -2318,8 +2604,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -2351,7 +2637,7 @@
           "has_estimated_prices": false
         },
         {
-          "title": "Thai spring roll + Tortellini + Green beans",
+          "title": "Thai spring roll + Tortellini + Quark cream + Potato soup",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
@@ -2359,138 +2645,8 @@
           "stations": [
             "Vegan",
             "Pasta",
-            "Studitopf"
-          ],
-          "items": [
-            {
-              "name": "Thailändische Frühlingsrolle mit Sweet-Chilisauce",
-              "name_en": "Thai spring roll with sweet chili sauce",
-              "station": "Vegan",
-              "counters": [
-                "Vegan"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "piece",
-              "weight_g": 250,
-              "price_cents": 225,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Sl"
-              ],
-              "additives": [
-                "11",
-                "Kn"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "86e7cb9cc6030dcb",
-              "serving": "1 piece",
-              "price_source": "eat-api",
-              "kcal": 487.5,
-              "protein_g": 11.25
-            },
-            {
-              "name": "Tortellini mit Kürbis-Tomatensauce",
-              "name_en": "Tortellini with pumpkin-tomato sauce",
-              "station": "Pasta",
-              "counters": [
-                "Pasta"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 3,
-              "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Sl"
-              ],
-              "additives": [
-                "Kn"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "baa6f70ce54cdd50",
-              "serving": "3 scoops",
-              "price_source": "eat-api",
-              "kcal": 652.5,
-              "protein_g": 20.25
-            },
-            {
-              "name": "Grüne Bohnen in Kokos-Zitronensauce",
-              "name_en": "Green beans in coconut-lemon sauce",
-              "station": "Studitopf",
-              "counters": [
-                "Studitopf"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 50,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [],
-              "additives": [
-                "Kn"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "a5a0626440757902",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 123.0,
-              "protein_g": 2.85
-            }
-          ],
-          "total": {
-            "price_cents": 680,
-            "price_eur": 6.8,
-            "weight_g": 850,
-            "kcal": 1263.0,
-            "protein_g": 34.35,
-            "carbs_g": 163.25,
-            "fat_g": 51.2,
-            "non_soup_weight_g": 850,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "kcal": 22.71830309403012,
-            "protein": 6.082589961792616,
-            "price": 1.6923890850264,
-            "total": 30.4933
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Thai spring roll + Tortellini + Quark cream",
-          "reason": null,
-          "picked_by": "mmr",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Vegan",
-            "Pasta",
-            "Dessert (Glas)"
+            "Dessert (Glas)",
+            "Tagessupe, Brot, Obst"
           ],
           "items": [
             {
@@ -2591,29 +2747,63 @@
               "price_source": "eat-api",
               "kcal": 202.5,
               "protein_g": 9.75
+            },
+            {
+              "name": "Kartoffelsuppe",
+              "name_en": "Potato soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Sl"
+              ],
+              "additives": [
+                "2",
+                "3",
+                "8"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "8e774ea832c7ce0e",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 97.5,
+              "protein_g": 2.7
             }
           ],
           "total": {
-            "price_cents": 765,
-            "price_eur": 7.65,
-            "weight_g": 850,
-            "kcal": 1342.5,
-            "protein_g": 41.25,
-            "carbs_g": 179.0,
-            "fat_g": 49.25,
+            "price_cents": 900,
+            "price_eur": 9.0,
+            "weight_g": 1000,
+            "kcal": 1440.0,
+            "protein_g": 43.95,
+            "carbs_g": 191.75,
+            "fat_g": 52.85,
             "non_soup_weight_g": 850,
-            "soup_weight_g": 0
+            "soup_weight_g": 150
           },
           "score": {
-            "kcal": 24.1483150465047,
-            "protein": 7.304420259794625,
-            "price": 1.9039377206547001,
-            "total": 33.3567
+            "kcal": 25.9021032901056,
+            "protein": 7.782527767708456,
+            "price": 2.2399267301820003,
+            "total": 35.9246
           },
           "has_estimated_prices": false
         },
         {
-          "title": "Thai spring roll + Teriyaki Tofu + Tortellini",
+          "title": "Thai spring roll + Teriyaki Tofu + Tortellini + Potato soup",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
@@ -2621,7 +2811,8 @@
           "stations": [
             "Vegan",
             "Wok",
-            "Pasta"
+            "Pasta",
+            "Tagessupe, Brot, Obst"
           ],
           "items": [
             {
@@ -2683,8 +2874,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -2728,24 +2919,58 @@
               "price_source": "eat-api",
               "kcal": 217.5,
               "protein_g": 6.75
+            },
+            {
+              "name": "Kartoffelsuppe",
+              "name_en": "Potato soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Sl"
+              ],
+              "additives": [
+                "2",
+                "3",
+                "8"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "8e774ea832c7ce0e",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 97.5,
+              "protein_g": 2.7
             }
           ],
           "total": {
-            "price_cents": 765,
-            "price_eur": 7.65,
-            "weight_g": 850,
-            "kcal": 1312.5,
-            "protein_g": 56.25,
-            "carbs_g": 146.75,
-            "fat_g": 54.5,
+            "price_cents": 900,
+            "price_eur": 9.0,
+            "weight_g": 1000,
+            "kcal": 1410.0,
+            "protein_g": 58.95,
+            "carbs_g": 159.5,
+            "fat_g": 58.1,
             "non_soup_weight_g": 850,
-            "soup_weight_g": 0
+            "soup_weight_g": 150
           },
           "score": {
-            "kcal": 23.6086878946275,
-            "protein": 9.960573081538126,
-            "price": 1.9039377206547001,
-            "total": 35.4732
+            "kcal": 25.3624761382284,
+            "protein": 10.438680589451955,
+            "price": 2.2399267301820003,
+            "total": 38.0411
           },
           "has_estimated_prices": false
         }
@@ -2789,8 +3014,8 @@
                 "Sl"
               ],
               "additives": [
-                "Kn",
-                "11"
+                "11",
+                "Kn"
               ],
               "standing": false,
               "diet": "meat",
@@ -2887,8 +3112,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -2953,8 +3178,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -3053,8 +3278,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -3148,8 +3373,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -3219,8 +3444,8 @@
                 "Sl"
               ],
               "additives": [
-                "Kn",
-                "11"
+                "11",
+                "Kn"
               ],
               "standing": false,
               "diet": "meat",
@@ -3317,8 +3542,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -3383,8 +3608,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -3483,8 +3708,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -3578,8 +3803,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -3649,8 +3874,8 @@
                 "Sl"
               ],
               "additives": [
-                "Kn",
-                "11"
+                "11",
+                "Kn"
               ],
               "standing": false,
               "diet": "meat",
@@ -3747,8 +3972,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -3813,8 +4038,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -3913,8 +4138,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -4008,8 +4233,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -4114,8 +4339,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -4180,8 +4405,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -4280,8 +4505,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -4375,8 +4600,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -4407,17 +4632,53 @@
           "has_estimated_prices": false
         },
         {
-          "title": "Green beans + Teriyaki Tofu + Quark cream",
+          "title": "Teriyaki Tofu + Green beans + Potato soup",
           "reason": null,
           "picked_by": "goal_fit_mmr_v2",
           "counter": null,
           "counters": [],
           "stations": [
-            "Studitopf",
             "Wok",
-            "Dessert (Glas)"
+            "Studitopf",
+            "Tagessupe, Brot, Obst"
           ],
           "items": [
+            {
+              "name": "Teriyaki-Tofu",
+              "name_en": "Teriyaki Tofu",
+              "station": "Wok",
+              "counters": [
+                "Wok"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 270,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Se",
+                "So"
+              ],
+              "additives": [
+                "Kn",
+                "2"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "c37db57fb50df460",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 405.0,
+              "protein_g": 25.5
+            },
             {
               "name": "Grüne Bohnen in Kokos-Zitronensauce",
               "name_en": "Green beans in coconut-lemon sauce",
@@ -4449,14 +4710,14 @@
               "protein_g": 2.85
             },
             {
-              "name": "Teriyaki-Tofu",
-              "name_en": "Teriyaki Tofu",
-              "station": "Wok",
+              "name": "Kartoffelsuppe",
+              "name_en": "Potato soup",
+              "station": "Tagessupe, Brot, Obst",
               "counters": [
-                "Wok"
+                "Tagessupe, Brot, Obst"
               ],
-              "role": "main",
-              "texture": "saucy",
+              "role": "soup",
+              "texture": "liquid",
               "count": 1,
               "unit": "scoop",
               "weight_g": 150,
@@ -4466,69 +4727,37 @@
                 "v"
               ],
               "allergens": [
-                "Gl",
-                "GlW",
-                "Se",
-                "So"
+                "Sl"
               ],
               "additives": [
                 "2",
-                "Kn"
+                "3",
+                "8"
               ],
               "standing": false,
               "diet": "vegan",
               "meat_types": [],
-              "id": "c37db57fb50df460",
+              "id": "8e774ea832c7ce0e",
               "serving": "1 scoop",
               "price_source": "eat-api",
-              "kcal": 202.5,
-              "protein_g": 12.75
-            },
-            {
-              "name": "Topfencreme mit Waldbeeren",
-              "name_en": "Quark cream with wild berries",
-              "station": "Dessert (Glas)",
-              "counters": [
-                "Dessert (Glas)"
-              ],
-              "role": "dessert",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "piece",
-              "weight_g": 150,
-              "price_cents": 135,
-              "is_vegan": false,
-              "markers": [
-                "f"
-              ],
-              "allergens": [
-                "Mi"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegetarian",
-              "meat_types": [],
-              "id": "65ec2e1b79df2bea",
-              "serving": "1 piece",
-              "price_source": "eat-api",
-              "kcal": 202.5,
-              "protein_g": 9.75
+              "kcal": 97.5,
+              "protein_g": 2.7
             }
           ],
           "total": {
-            "price_cents": 320,
-            "price_eur": 3.2,
-            "weight_g": 450,
-            "kcal": 528.0,
-            "protein_g": 25.35,
-            "carbs_g": 49.5,
-            "fat_g": 24.45,
+            "price_cents": 455,
+            "price_eur": 4.55,
+            "weight_g": 600,
+            "kcal": 625.5,
+            "protein_g": 31.05,
+            "carbs_g": 55.5,
+            "fat_g": 30.3,
             "non_soup_weight_g": 450,
-            "soup_weight_g": 0
+            "soup_weight_g": 150
           },
           "score": {
-            "total": 1.17220374,
-            "acceptability": 0.92318363,
+            "total": 1.39419236,
+            "acceptability": 0.95644348,
             "eligible": true
           },
           "has_estimated_prices": false
@@ -4608,8 +4837,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -4669,8 +4898,8 @@
                 "Sl"
               ],
               "additives": [
-                "Kn",
-                "11"
+                "11",
+                "Kn"
               ],
               "standing": false,
               "diet": "meat",
@@ -4895,8 +5124,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -5031,8 +5260,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -5092,8 +5321,8 @@
                 "Sl"
               ],
               "additives": [
-                "Kn",
-                "11"
+                "11",
+                "Kn"
               ],
               "standing": false,
               "diet": "meat",
@@ -5318,8 +5547,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -5454,8 +5683,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -5515,8 +5744,8 @@
                 "Sl"
               ],
               "additives": [
-                "Kn",
-                "11"
+                "11",
+                "Kn"
               ],
               "standing": false,
               "diet": "meat",
@@ -5741,8 +5970,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -5877,8 +6106,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -6101,8 +6330,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -6197,8 +6426,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -6306,8 +6535,8 @@
                 "Sl"
               ],
               "additives": [
-                "Kn",
-                "11"
+                "11",
+                "Kn"
               ],
               "standing": false,
               "diet": "meat",
@@ -6344,8 +6573,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -6403,173 +6632,6 @@
             "protein": 16.04316304333074,
             "price": 2.0532661693335,
             "total": 43.1081
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Franconian bratwurst + Thai spring roll + Tortellini + Quark cream",
-          "reason": null,
-          "picked_by": "mmr",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Grill",
-            "Vegan",
-            "Pasta",
-            "Dessert (Glas)"
-          ],
-          "items": [
-            {
-              "name": "Fränkische Bratwurst (1 Stück) mit Sauerkraut",
-              "name_en": "Franconian bratwurst (1 piece) with sauerkraut",
-              "station": "Grill",
-              "counters": [
-                "Grill"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "piece",
-              "weight_g": 300,
-              "price_cents": 320,
-              "is_vegan": false,
-              "markers": [
-                "R",
-                "S"
-              ],
-              "allergens": [],
-              "additives": [
-                "3",
-                "8"
-              ],
-              "standing": false,
-              "diet": "meat",
-              "meat_types": [
-                "beef",
-                "pork"
-              ],
-              "id": "2644da576ce5d04f",
-              "serving": "1 piece",
-              "price_source": "eat-api",
-              "kcal": 555.0,
-              "protein_g": 25.5
-            },
-            {
-              "name": "Thailändische Frühlingsrolle mit Sweet-Chilisauce",
-              "name_en": "Thai spring roll with sweet chili sauce",
-              "station": "Vegan",
-              "counters": [
-                "Vegan"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "piece",
-              "weight_g": 250,
-              "price_cents": 225,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Sl"
-              ],
-              "additives": [
-                "11",
-                "Kn"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "86e7cb9cc6030dcb",
-              "serving": "1 piece",
-              "price_source": "eat-api",
-              "kcal": 487.5,
-              "protein_g": 11.25
-            },
-            {
-              "name": "Tortellini mit Kürbis-Tomatensauce",
-              "name_en": "Tortellini with pumpkin-tomato sauce",
-              "station": "Pasta",
-              "counters": [
-                "Pasta"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 135,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Sl"
-              ],
-              "additives": [
-                "Kn"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "baa6f70ce54cdd50",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 217.5,
-              "protein_g": 6.75
-            },
-            {
-              "name": "Topfencreme mit Waldbeeren",
-              "name_en": "Quark cream with wild berries",
-              "station": "Dessert (Glas)",
-              "counters": [
-                "Dessert (Glas)"
-              ],
-              "role": "dessert",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "piece",
-              "weight_g": 150,
-              "price_cents": 135,
-              "is_vegan": false,
-              "markers": [
-                "f"
-              ],
-              "allergens": [
-                "Mi"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegetarian",
-              "meat_types": [],
-              "id": "65ec2e1b79df2bea",
-              "serving": "1 piece",
-              "price_source": "eat-api",
-              "kcal": 202.5,
-              "protein_g": 9.75
-            }
-          ],
-          "total": {
-            "price_cents": 815,
-            "price_eur": 8.15,
-            "weight_g": 850,
-            "kcal": 1462.5,
-            "protein_g": 53.25,
-            "carbs_g": 128.6,
-            "fat_g": 79.85,
-            "non_soup_weight_g": 850,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "kcal": 26.306823654013503,
-            "protein": 9.429342517189426,
-            "price": 2.0283780945537,
-            "total": 37.7645
           },
           "has_estimated_prices": false
         },
@@ -6640,8 +6702,8 @@
                 "Sl"
               ],
               "additives": [
-                "Kn",
-                "11"
+                "11",
+                "Kn"
               ],
               "standing": false,
               "diet": "meat",
@@ -6705,106 +6767,7 @@
           "has_estimated_prices": false
         },
         {
-          "title": "Spicy chicken wings + Tortellini",
-          "reason": null,
-          "picked_by": "mmr",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Fleisch",
-            "Pasta"
-          ],
-          "items": [
-            {
-              "name": "Pikante Chickenwings (6 Stück) mit Sweet-Chili-Sauce",
-              "name_en": "Spicy chicken wings (6 pieces) with sweet chili sauce",
-              "station": "Fleisch",
-              "counters": [
-                "Fleisch"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "piece",
-              "weight_g": 300,
-              "price_cents": 370,
-              "is_vegan": false,
-              "markers": [],
-              "allergens": [
-                "Sf",
-                "Sl"
-              ],
-              "additives": [
-                "Kn",
-                "11"
-              ],
-              "standing": false,
-              "diet": "meat",
-              "meat_types": [
-                "poultry"
-              ],
-              "id": "5546329d0ca4ef56",
-              "serving": "1 piece",
-              "price_source": "eat-api",
-              "kcal": 660.0,
-              "protein_g": 49.5
-            },
-            {
-              "name": "Tortellini mit Kürbis-Tomatensauce",
-              "name_en": "Tortellini with pumpkin-tomato sauce",
-              "station": "Pasta",
-              "counters": [
-                "Pasta"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 3,
-              "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Sl"
-              ],
-              "additives": [
-                "Kn"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "baa6f70ce54cdd50",
-              "serving": "3 scoops",
-              "price_source": "eat-api",
-              "kcal": 652.5,
-              "protein_g": 20.25
-            }
-          ],
-          "total": {
-            "price_cents": 775,
-            "price_eur": 7.75,
-            "weight_g": 750,
-            "kcal": 1312.5,
-            "protein_g": 69.75,
-            "carbs_g": 123.0,
-            "fat_g": 60.0,
-            "non_soup_weight_g": 750,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "kcal": 23.6086878946275,
-            "protein": 12.351110621107276,
-            "price": 1.9288257954345,
-            "total": 37.8886
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Spicy chicken wings + Thai spring roll + Green beans + Quark cream",
+          "title": "Spicy chicken wings + Thai spring roll + Tortellini + Potato soup",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
@@ -6812,8 +6775,8 @@
           "stations": [
             "Fleisch",
             "Vegan",
-            "Studitopf",
-            "Dessert (Glas)"
+            "Pasta",
+            "Tagessupe, Brot, Obst"
           ],
           "items": [
             {
@@ -6836,8 +6799,8 @@
                 "Sl"
               ],
               "additives": [
-                "Kn",
-                "11"
+                "11",
+                "Kn"
               ],
               "standing": false,
               "diet": "meat",
@@ -6886,82 +6849,364 @@
               "protein_g": 11.25
             },
             {
-              "name": "Grüne Bohnen in Kokos-Zitronensauce",
-              "name_en": "Green beans in coconut-lemon sauce",
-              "station": "Studitopf",
+              "name": "Tortellini mit Kürbis-Tomatensauce",
+              "name_en": "Tortellini with pumpkin-tomato sauce",
+              "station": "Pasta",
               "counters": [
-                "Studitopf"
+                "Pasta"
               ],
               "role": "main",
               "texture": "saucy",
               "count": 1,
               "unit": "scoop",
               "weight_g": 150,
-              "price_cents": 50,
+              "price_cents": 135,
               "is_vegan": true,
               "markers": [
                 "v"
               ],
-              "allergens": [],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Sl"
+              ],
               "additives": [
                 "Kn"
               ],
               "standing": false,
               "diet": "vegan",
               "meat_types": [],
-              "id": "a5a0626440757902",
+              "id": "baa6f70ce54cdd50",
               "serving": "1 scoop",
               "price_source": "eat-api",
-              "kcal": 123.0,
-              "protein_g": 2.85
+              "kcal": 217.5,
+              "protein_g": 6.75
             },
             {
-              "name": "Topfencreme mit Waldbeeren",
-              "name_en": "Quark cream with wild berries",
-              "station": "Dessert (Glas)",
+              "name": "Kartoffelsuppe",
+              "name_en": "Potato soup",
+              "station": "Tagessupe, Brot, Obst",
               "counters": [
-                "Dessert (Glas)"
+                "Tagessupe, Brot, Obst"
               ],
-              "role": "dessert",
-              "texture": "saucy",
+              "role": "soup",
+              "texture": "liquid",
               "count": 1,
-              "unit": "piece",
+              "unit": "scoop",
               "weight_g": 150,
               "price_cents": 135,
-              "is_vegan": false,
+              "is_vegan": true,
               "markers": [
-                "f"
+                "v"
               ],
               "allergens": [
-                "Mi"
+                "Sl"
               ],
-              "additives": [],
+              "additives": [
+                "2",
+                "3",
+                "8"
+              ],
               "standing": false,
-              "diet": "vegetarian",
+              "diet": "vegan",
               "meat_types": [],
-              "id": "65ec2e1b79df2bea",
-              "serving": "1 piece",
+              "id": "8e774ea832c7ce0e",
+              "serving": "1 scoop",
               "price_source": "eat-api",
-              "kcal": 202.5,
-              "protein_g": 9.75
+              "kcal": 97.5,
+              "protein_g": 2.7
             }
           ],
           "total": {
-            "price_cents": 780,
-            "price_eur": 7.8,
+            "price_cents": 865,
+            "price_eur": 8.65,
             "weight_g": 850,
-            "kcal": 1473.0,
-            "protein_g": 73.35,
-            "carbs_g": 130.25,
-            "fat_g": 72.95,
-            "non_soup_weight_g": 850,
+            "kcal": 1462.5,
+            "protein_g": 70.2,
+            "carbs_g": 140.75,
+            "fat_g": 68.6,
+            "non_soup_weight_g": 700,
+            "soup_weight_g": 150
+          },
+          "score": {
+            "kcal": 26.306823654013503,
+            "protein": 12.430795205759582,
+            "price": 2.1528184684527,
+            "total": 40.8904
+          },
+          "has_estimated_prices": false
+        },
+        {
+          "title": "Franconian bratwurst + Teriyaki Tofu + Tortellini",
+          "reason": null,
+          "picked_by": "mmr",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Grill",
+            "Wok",
+            "Pasta"
+          ],
+          "items": [
+            {
+              "name": "Fränkische Bratwurst (1 Stück) mit Sauerkraut",
+              "name_en": "Franconian bratwurst (1 piece) with sauerkraut",
+              "station": "Grill",
+              "counters": [
+                "Grill"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 300,
+              "price_cents": 320,
+              "is_vegan": false,
+              "markers": [
+                "R",
+                "S"
+              ],
+              "allergens": [],
+              "additives": [
+                "3",
+                "8"
+              ],
+              "standing": false,
+              "diet": "meat",
+              "meat_types": [
+                "beef",
+                "pork"
+              ],
+              "id": "2644da576ce5d04f",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 555.0,
+              "protein_g": 25.5
+            },
+            {
+              "name": "Teriyaki-Tofu",
+              "name_en": "Teriyaki Tofu",
+              "station": "Wok",
+              "counters": [
+                "Wok"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 3,
+              "unit": "scoop",
+              "weight_g": 450,
+              "price_cents": 405,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Se",
+                "So"
+              ],
+              "additives": [
+                "Kn",
+                "2"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "c37db57fb50df460",
+              "serving": "3 scoops",
+              "price_source": "eat-api",
+              "kcal": 607.5,
+              "protein_g": 38.25
+            },
+            {
+              "name": "Tortellini mit Kürbis-Tomatensauce",
+              "name_en": "Tortellini with pumpkin-tomato sauce",
+              "station": "Pasta",
+              "counters": [
+                "Pasta"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Sl"
+              ],
+              "additives": [
+                "Kn"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "baa6f70ce54cdd50",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 217.5,
+              "protein_g": 6.75
+            }
+          ],
+          "total": {
+            "price_cents": 860,
+            "price_eur": 8.6,
+            "weight_g": 900,
+            "kcal": 1380.0,
+            "protein_g": 70.5,
+            "carbs_g": 91.35,
+            "fat_g": 80.1,
+            "non_soup_weight_g": 900,
             "soup_weight_g": 0
           },
           "score": {
-            "kcal": 26.495693157170518,
-            "protein": 12.988587298325715,
-            "price": 1.9412698328244,
-            "total": 41.4256
+            "kcal": 24.8228489863512,
+            "protein": 12.48391826219445,
+            "price": 2.1403744310628,
+            "total": 39.4471
+          },
+          "has_estimated_prices": false
+        },
+        {
+          "title": "Franconian bratwurst + Spicy chicken wings + Teriyaki Tofu",
+          "reason": null,
+          "picked_by": "mmr",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Grill",
+            "Fleisch",
+            "Wok"
+          ],
+          "items": [
+            {
+              "name": "Fränkische Bratwurst (1 Stück) mit Sauerkraut",
+              "name_en": "Franconian bratwurst (1 piece) with sauerkraut",
+              "station": "Grill",
+              "counters": [
+                "Grill"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 300,
+              "price_cents": 320,
+              "is_vegan": false,
+              "markers": [
+                "R",
+                "S"
+              ],
+              "allergens": [],
+              "additives": [
+                "3",
+                "8"
+              ],
+              "standing": false,
+              "diet": "meat",
+              "meat_types": [
+                "beef",
+                "pork"
+              ],
+              "id": "2644da576ce5d04f",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 555.0,
+              "protein_g": 25.5
+            },
+            {
+              "name": "Pikante Chickenwings (6 Stück) mit Sweet-Chili-Sauce",
+              "name_en": "Spicy chicken wings (6 pieces) with sweet chili sauce",
+              "station": "Fleisch",
+              "counters": [
+                "Fleisch"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 300,
+              "price_cents": 370,
+              "is_vegan": false,
+              "markers": [],
+              "allergens": [
+                "Sf",
+                "Sl"
+              ],
+              "additives": [
+                "11",
+                "Kn"
+              ],
+              "standing": false,
+              "diet": "meat",
+              "meat_types": [
+                "poultry"
+              ],
+              "id": "5546329d0ca4ef56",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 660.0,
+              "protein_g": 49.5
+            },
+            {
+              "name": "Teriyaki-Tofu",
+              "name_en": "Teriyaki Tofu",
+              "station": "Wok",
+              "counters": [
+                "Wok"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Se",
+                "So"
+              ],
+              "additives": [
+                "Kn",
+                "2"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "c37db57fb50df460",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 202.5,
+              "protein_g": 12.75
+            }
+          ],
+          "total": {
+            "price_cents": 825,
+            "price_eur": 8.25,
+            "weight_g": 750,
+            "kcal": 1417.5,
+            "protein_g": 87.75,
+            "carbs_g": 59.85,
+            "fat_g": 92.1,
+            "non_soup_weight_g": 750,
+            "soup_weight_g": 0
+          },
+          "score": {
+            "kcal": 25.497382926197698,
+            "protein": 15.538494007199475,
+            "price": 2.0532661693335,
+            "total": 43.0891
           },
           "has_estimated_prices": false
         }
@@ -6976,7 +7221,7 @@
       "state": "ready",
       "plates": [
         {
-          "title": "Thai spring roll + Teriyaki Tofu + Tortellini",
+          "title": "Thai spring roll + Teriyaki Tofu + Tortellini + Potato soup",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
@@ -6984,7 +7229,8 @@
           "stations": [
             "Vegan",
             "Wok",
-            "Pasta"
+            "Pasta",
+            "Tagessupe, Brot, Obst"
           ],
           "items": [
             {
@@ -7046,8 +7292,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -7091,24 +7337,159 @@
               "price_source": "eat-api",
               "kcal": 217.5,
               "protein_g": 6.75
+            },
+            {
+              "name": "Kartoffelsuppe",
+              "name_en": "Potato soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Sl"
+              ],
+              "additives": [
+                "2",
+                "3",
+                "8"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "8e774ea832c7ce0e",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 97.5,
+              "protein_g": 2.7
             }
           ],
           "total": {
-            "price_cents": 765,
-            "price_eur": 7.65,
-            "weight_g": 850,
-            "kcal": 1312.5,
-            "protein_g": 56.25,
-            "carbs_g": 146.75,
-            "fat_g": 54.5,
+            "price_cents": 900,
+            "price_eur": 9.0,
+            "weight_g": 1000,
+            "kcal": 1410.0,
+            "protein_g": 58.95,
+            "carbs_g": 159.5,
+            "fat_g": 58.1,
             "non_soup_weight_g": 850,
+            "soup_weight_g": 150
+          },
+          "score": {
+            "kcal": 25.3624761382284,
+            "protein": 10.438680589451955,
+            "price": 2.2399267301820003,
+            "total": 38.0411
+          },
+          "has_estimated_prices": false
+        },
+        {
+          "title": "Tortellini + Teriyaki Tofu",
+          "reason": null,
+          "picked_by": "mmr",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Pasta",
+            "Wok"
+          ],
+          "items": [
+            {
+              "name": "Tortellini mit Kürbis-Tomatensauce",
+              "name_en": "Tortellini with pumpkin-tomato sauce",
+              "station": "Pasta",
+              "counters": [
+                "Pasta"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 3,
+              "unit": "scoop",
+              "weight_g": 450,
+              "price_cents": 405,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Sl"
+              ],
+              "additives": [
+                "Kn"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "baa6f70ce54cdd50",
+              "serving": "3 scoops",
+              "price_source": "eat-api",
+              "kcal": 652.5,
+              "protein_g": 20.25
+            },
+            {
+              "name": "Teriyaki-Tofu",
+              "name_en": "Teriyaki Tofu",
+              "station": "Wok",
+              "counters": [
+                "Wok"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 3,
+              "unit": "scoop",
+              "weight_g": 450,
+              "price_cents": 405,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Se",
+                "So"
+              ],
+              "additives": [
+                "Kn",
+                "2"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "c37db57fb50df460",
+              "serving": "3 scoops",
+              "price_source": "eat-api",
+              "kcal": 607.5,
+              "protein_g": 38.25
+            }
+          ],
+          "total": {
+            "price_cents": 810,
+            "price_eur": 8.1,
+            "weight_g": 900,
+            "kcal": 1260.0,
+            "protein_g": 58.5,
+            "carbs_g": 141.75,
+            "fat_g": 49.5,
+            "non_soup_weight_g": 900,
             "soup_weight_g": 0
           },
           "score": {
-            "kcal": 23.6086878946275,
-            "protein": 9.960573081538126,
-            "price": 1.9039377206547001,
-            "total": 35.4732
+            "kcal": 22.664340378842397,
+            "protein": 10.35899600479965,
+            "price": 2.0159340571638,
+            "total": 35.0393
           },
           "has_estimated_prices": false
         },
@@ -7183,8 +7564,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -7246,239 +7627,7 @@
           "has_estimated_prices": false
         },
         {
-          "title": "Tortellini + Teriyaki Tofu",
-          "reason": null,
-          "picked_by": "mmr",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Pasta",
-            "Wok"
-          ],
-          "items": [
-            {
-              "name": "Tortellini mit Kürbis-Tomatensauce",
-              "name_en": "Tortellini with pumpkin-tomato sauce",
-              "station": "Pasta",
-              "counters": [
-                "Pasta"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 3,
-              "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Sl"
-              ],
-              "additives": [
-                "Kn"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "baa6f70ce54cdd50",
-              "serving": "3 scoops",
-              "price_source": "eat-api",
-              "kcal": 652.5,
-              "protein_g": 20.25
-            },
-            {
-              "name": "Teriyaki-Tofu",
-              "name_en": "Teriyaki Tofu",
-              "station": "Wok",
-              "counters": [
-                "Wok"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 3,
-              "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Se",
-                "So"
-              ],
-              "additives": [
-                "2",
-                "Kn"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "c37db57fb50df460",
-              "serving": "3 scoops",
-              "price_source": "eat-api",
-              "kcal": 607.5,
-              "protein_g": 38.25
-            }
-          ],
-          "total": {
-            "price_cents": 810,
-            "price_eur": 8.1,
-            "weight_g": 900,
-            "kcal": 1260.0,
-            "protein_g": 58.5,
-            "carbs_g": 141.75,
-            "fat_g": 49.5,
-            "non_soup_weight_g": 900,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "kcal": 22.664340378842397,
-            "protein": 10.35899600479965,
-            "price": 2.0159340571638,
-            "total": 35.0393
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Thai spring roll + Tortellini + Green beans",
-          "reason": null,
-          "picked_by": "mmr",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Vegan",
-            "Pasta",
-            "Studitopf"
-          ],
-          "items": [
-            {
-              "name": "Thailändische Frühlingsrolle mit Sweet-Chilisauce",
-              "name_en": "Thai spring roll with sweet chili sauce",
-              "station": "Vegan",
-              "counters": [
-                "Vegan"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "piece",
-              "weight_g": 250,
-              "price_cents": 225,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Sl"
-              ],
-              "additives": [
-                "11",
-                "Kn"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "86e7cb9cc6030dcb",
-              "serving": "1 piece",
-              "price_source": "eat-api",
-              "kcal": 487.5,
-              "protein_g": 11.25
-            },
-            {
-              "name": "Tortellini mit Kürbis-Tomatensauce",
-              "name_en": "Tortellini with pumpkin-tomato sauce",
-              "station": "Pasta",
-              "counters": [
-                "Pasta"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 3,
-              "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Sl"
-              ],
-              "additives": [
-                "Kn"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "baa6f70ce54cdd50",
-              "serving": "3 scoops",
-              "price_source": "eat-api",
-              "kcal": 652.5,
-              "protein_g": 20.25
-            },
-            {
-              "name": "Grüne Bohnen in Kokos-Zitronensauce",
-              "name_en": "Green beans in coconut-lemon sauce",
-              "station": "Studitopf",
-              "counters": [
-                "Studitopf"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 50,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [],
-              "additives": [
-                "Kn"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "a5a0626440757902",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 123.0,
-              "protein_g": 2.85
-            }
-          ],
-          "total": {
-            "price_cents": 680,
-            "price_eur": 6.8,
-            "weight_g": 850,
-            "kcal": 1263.0,
-            "protein_g": 34.35,
-            "carbs_g": 163.25,
-            "fat_g": 51.2,
-            "non_soup_weight_g": 850,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "kcal": 22.71830309403012,
-            "protein": 6.082589961792616,
-            "price": 1.6923890850264,
-            "total": 30.4933
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Teriyaki Tofu + Tortellini + Green beans",
+          "title": "Teriyaki Tofu + Tortellini + Green beans + Potato soup",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
@@ -7486,7 +7635,8 @@
           "stations": [
             "Wok",
             "Pasta",
-            "Studitopf"
+            "Studitopf",
+            "Tagessupe, Brot, Obst"
           ],
           "items": [
             {
@@ -7513,8 +7663,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -7588,24 +7738,195 @@
               "price_source": "eat-api",
               "kcal": 123.0,
               "protein_g": 2.85
+            },
+            {
+              "name": "Kartoffelsuppe",
+              "name_en": "Potato soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Sl"
+              ],
+              "additives": [
+                "2",
+                "3",
+                "8"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "8e774ea832c7ce0e",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 97.5,
+              "protein_g": 2.7
             }
           ],
           "total": {
-            "price_cents": 725,
-            "price_eur": 7.25,
-            "weight_g": 900,
-            "kcal": 1165.5,
-            "protein_g": 54.6,
-            "carbs_g": 120.0,
-            "fat_g": 50.7,
+            "price_cents": 860,
+            "price_eur": 8.6,
+            "weight_g": 1050,
+            "kcal": 1263.0,
+            "protein_g": 57.3,
+            "carbs_g": 132.75,
+            "fat_g": 54.3,
             "non_soup_weight_g": 900,
+            "soup_weight_g": 150
+          },
+          "score": {
+            "kcal": 22.71830309403012,
+            "protein": 10.14650377906017,
+            "price": 2.1403744310628,
+            "total": 35.0052
+          },
+          "has_estimated_prices": false
+        },
+        {
+          "title": "Thai spring roll + Teriyaki Tofu + Tortellini",
+          "reason": null,
+          "picked_by": "mmr",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Vegan",
+            "Wok",
+            "Pasta"
+          ],
+          "items": [
+            {
+              "name": "Thailändische Frühlingsrolle mit Sweet-Chilisauce",
+              "name_en": "Thai spring roll with sweet chili sauce",
+              "station": "Vegan",
+              "counters": [
+                "Vegan"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 250,
+              "price_cents": 225,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Sl"
+              ],
+              "additives": [
+                "11",
+                "Kn"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "86e7cb9cc6030dcb",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 487.5,
+              "protein_g": 11.25
+            },
+            {
+              "name": "Teriyaki-Tofu",
+              "name_en": "Teriyaki Tofu",
+              "station": "Wok",
+              "counters": [
+                "Wok"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 3,
+              "unit": "scoop",
+              "weight_g": 450,
+              "price_cents": 405,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Se",
+                "So"
+              ],
+              "additives": [
+                "Kn",
+                "2"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "c37db57fb50df460",
+              "serving": "3 scoops",
+              "price_source": "eat-api",
+              "kcal": 607.5,
+              "protein_g": 38.25
+            },
+            {
+              "name": "Tortellini mit Kürbis-Tomatensauce",
+              "name_en": "Tortellini with pumpkin-tomato sauce",
+              "station": "Pasta",
+              "counters": [
+                "Pasta"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Sl"
+              ],
+              "additives": [
+                "Kn"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "baa6f70ce54cdd50",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 217.5,
+              "protein_g": 6.75
+            }
+          ],
+          "total": {
+            "price_cents": 765,
+            "price_eur": 7.65,
+            "weight_g": 850,
+            "kcal": 1312.5,
+            "protein_g": 56.25,
+            "carbs_g": 146.75,
+            "fat_g": 54.5,
+            "non_soup_weight_g": 850,
             "soup_weight_g": 0
           },
           "score": {
-            "kcal": 20.964514850429218,
-            "protein": 9.66839627114634,
-            "price": 1.8043854215355002,
-            "total": 32.4373
+            "kcal": 23.6086878946275,
+            "protein": 9.960573081538126,
+            "price": 1.9039377206547001,
+            "total": 35.4732
           },
           "has_estimated_prices": false
         }
@@ -7649,8 +7970,8 @@
                 "Sl"
               ],
               "additives": [
-                "Kn",
-                "11"
+                "11",
+                "Kn"
               ],
               "standing": false,
               "diet": "meat",
@@ -7747,8 +8068,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -7813,8 +8134,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -7913,8 +8234,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -8008,8 +8329,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -8114,8 +8435,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -8180,8 +8501,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -8246,6 +8567,106 @@
           "has_estimated_prices": false
         },
         {
+          "title": "Teriyaki Tofu + Potato soup",
+          "reason": null,
+          "picked_by": "goal_fit_mmr_v2",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Wok",
+            "Tagessupe, Brot, Obst"
+          ],
+          "items": [
+            {
+              "name": "Teriyaki-Tofu",
+              "name_en": "Teriyaki Tofu",
+              "station": "Wok",
+              "counters": [
+                "Wok"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 270,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Se",
+                "So"
+              ],
+              "additives": [
+                "Kn",
+                "2"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "c37db57fb50df460",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 405.0,
+              "protein_g": 25.5
+            },
+            {
+              "name": "Kartoffelsuppe",
+              "name_en": "Potato soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 270,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Sl"
+              ],
+              "additives": [
+                "2",
+                "3",
+                "8"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "8e774ea832c7ce0e",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 195.0,
+              "protein_g": 5.4
+            }
+          ],
+          "total": {
+            "price_cents": 540,
+            "price_eur": 5.4,
+            "weight_g": 600,
+            "kcal": 600.0,
+            "protein_g": 30.9,
+            "carbs_g": 60.0,
+            "fat_g": 25.2,
+            "non_soup_weight_g": 300,
+            "soup_weight_g": 300
+          },
+          "score": {
+            "total": 1.39419236,
+            "acceptability": 0.95771594,
+            "eligible": true
+          },
+          "has_estimated_prices": false
+        },
+        {
           "title": "Teriyaki Tofu",
           "reason": null,
           "picked_by": "goal_fit_mmr_v2",
@@ -8279,8 +8700,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -8311,17 +8732,53 @@
           "has_estimated_prices": false
         },
         {
-          "title": "Green beans + Tortellini + Teriyaki Tofu",
+          "title": "Teriyaki Tofu + Green beans + Potato soup",
           "reason": null,
           "picked_by": "goal_fit_mmr_v2",
           "counter": null,
           "counters": [],
           "stations": [
+            "Wok",
             "Studitopf",
-            "Pasta",
-            "Wok"
+            "Tagessupe, Brot, Obst"
           ],
           "items": [
+            {
+              "name": "Teriyaki-Tofu",
+              "name_en": "Teriyaki Tofu",
+              "station": "Wok",
+              "counters": [
+                "Wok"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 270,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Se",
+                "So"
+              ],
+              "additives": [
+                "Kn",
+                "2"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "c37db57fb50df460",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 405.0,
+              "protein_g": 25.5
+            },
             {
               "name": "Grüne Bohnen in Kokos-Zitronensauce",
               "name_en": "Green beans in coconut-lemon sauce",
@@ -8353,14 +8810,14 @@
               "protein_g": 2.85
             },
             {
-              "name": "Tortellini mit Kürbis-Tomatensauce",
-              "name_en": "Tortellini with pumpkin-tomato sauce",
-              "station": "Pasta",
+              "name": "Kartoffelsuppe",
+              "name_en": "Potato soup",
+              "station": "Tagessupe, Brot, Obst",
               "counters": [
-                "Pasta"
+                "Tagessupe, Brot, Obst"
               ],
-              "role": "main",
-              "texture": "saucy",
+              "role": "soup",
+              "texture": "liquid",
               "count": 1,
               "unit": "scoop",
               "weight_g": 150,
@@ -8370,136 +8827,37 @@
                 "v"
               ],
               "allergens": [
-                "Gl",
-                "GlW",
                 "Sl"
-              ],
-              "additives": [
-                "Kn"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "baa6f70ce54cdd50",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 217.5,
-              "protein_g": 6.75
-            },
-            {
-              "name": "Teriyaki-Tofu",
-              "name_en": "Teriyaki Tofu",
-              "station": "Wok",
-              "counters": [
-                "Wok"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 135,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Se",
-                "So"
               ],
               "additives": [
                 "2",
-                "Kn"
+                "3",
+                "8"
               ],
               "standing": false,
               "diet": "vegan",
               "meat_types": [],
-              "id": "c37db57fb50df460",
+              "id": "8e774ea832c7ce0e",
               "serving": "1 scoop",
               "price_source": "eat-api",
-              "kcal": 202.5,
-              "protein_g": 12.75
+              "kcal": 97.5,
+              "protein_g": 2.7
             }
           ],
           "total": {
-            "price_cents": 320,
-            "price_eur": 3.2,
-            "weight_g": 450,
-            "kcal": 543.0,
-            "protein_g": 22.35,
+            "price_cents": 455,
+            "price_eur": 4.55,
+            "weight_g": 600,
+            "kcal": 625.5,
+            "protein_g": 31.05,
             "carbs_g": 55.5,
-            "fat_g": 25.2,
+            "fat_g": 30.3,
             "non_soup_weight_g": 450,
-            "soup_weight_g": 0
+            "soup_weight_g": 150
           },
           "score": {
-            "total": 0.34639481,
-            "acceptability": 0.8213694,
-            "eligible": true
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Tortellini",
-          "reason": null,
-          "picked_by": "goal_fit_mmr_v2",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Pasta"
-          ],
-          "items": [
-            {
-              "name": "Tortellini mit Kürbis-Tomatensauce",
-              "name_en": "Tortellini with pumpkin-tomato sauce",
-              "station": "Pasta",
-              "counters": [
-                "Pasta"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 2,
-              "unit": "scoop",
-              "weight_g": 300,
-              "price_cents": 270,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Sl"
-              ],
-              "additives": [
-                "Kn"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "baa6f70ce54cdd50",
-              "serving": "2 scoops",
-              "price_source": "eat-api",
-              "kcal": 435.0,
-              "protein_g": 13.5
-            }
-          ],
-          "total": {
-            "price_cents": 270,
-            "price_eur": 2.7,
-            "weight_g": 300,
-            "kcal": 435.0,
-            "protein_g": 13.5,
-            "carbs_g": 60.0,
-            "fat_g": 15.0,
-            "non_soup_weight_g": 300,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "total": -0.01120098,
-            "acceptability": 0.65447205,
+            "total": 1.39419236,
+            "acceptability": 0.95644348,
             "eligible": true
           },
           "has_estimated_prices": false
@@ -8579,8 +8937,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -8640,8 +8998,8 @@
                 "Sl"
               ],
               "additives": [
-                "Kn",
-                "11"
+                "11",
+                "Kn"
               ],
               "standing": false,
               "diet": "meat",
@@ -8970,8 +9328,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -9129,29 +9487,30 @@
           "has_estimated_prices": false
         },
         {
-          "title": "Teriyaki Tofu + Tortellini",
+          "title": "Thai spring roll + Tortellini + Teriyaki Tofu",
           "reason": null,
           "picked_by": "goal_fit_mmr_v2",
           "counter": null,
           "counters": [],
           "stations": [
-            "Wok",
-            "Pasta"
+            "Vegan",
+            "Pasta",
+            "Wok"
           ],
           "items": [
             {
-              "name": "Teriyaki-Tofu",
-              "name_en": "Teriyaki Tofu",
-              "station": "Wok",
+              "name": "Thailändische Frühlingsrolle mit Sweet-Chilisauce",
+              "name_en": "Thai spring roll with sweet chili sauce",
+              "station": "Vegan",
               "counters": [
-                "Wok"
+                "Vegan"
               ],
               "role": "main",
               "texture": "saucy",
-              "count": 2,
-              "unit": "scoop",
-              "weight_g": 300,
-              "price_cents": 270,
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 250,
+              "price_cents": 225,
               "is_vegan": true,
               "markers": [
                 "v"
@@ -9159,21 +9518,20 @@
               "allergens": [
                 "Gl",
                 "GlW",
-                "Se",
-                "So"
+                "Sl"
               ],
               "additives": [
-                "2",
+                "11",
                 "Kn"
               ],
               "standing": false,
               "diet": "vegan",
               "meat_types": [],
-              "id": "c37db57fb50df460",
-              "serving": "2 scoops",
+              "id": "86e7cb9cc6030dcb",
+              "serving": "1 piece",
               "price_source": "eat-api",
-              "kcal": 405.0,
-              "protein_g": 25.5
+              "kcal": 487.5,
+              "protein_g": 11.25
             },
             {
               "name": "Tortellini mit Kürbis-Tomatensauce",
@@ -9208,22 +9566,58 @@
               "price_source": "eat-api",
               "kcal": 217.5,
               "protein_g": 6.75
+            },
+            {
+              "name": "Teriyaki-Tofu",
+              "name_en": "Teriyaki Tofu",
+              "station": "Wok",
+              "counters": [
+                "Wok"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Se",
+                "So"
+              ],
+              "additives": [
+                "Kn",
+                "2"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "c37db57fb50df460",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 202.5,
+              "protein_g": 12.75
             }
           ],
           "total": {
-            "price_cents": 405,
-            "price_eur": 4.05,
-            "weight_g": 450,
-            "kcal": 622.5,
-            "protein_g": 32.25,
-            "carbs_g": 64.5,
-            "fat_g": 25.5,
-            "non_soup_weight_g": 450,
+            "price_cents": 495,
+            "price_eur": 4.95,
+            "weight_g": 550,
+            "kcal": 907.5,
+            "protein_g": 30.75,
+            "carbs_g": 112.25,
+            "fat_g": 36.5,
+            "non_soup_weight_g": 550,
             "soup_weight_g": 0
           },
           "score": {
-            "total": 0.69650876,
-            "acceptability": 0.96977439,
+            "total": 0.64498682,
+            "acceptability": 0.95466966,
             "eligible": true
           },
           "has_estimated_prices": false
@@ -9262,8 +9656,8 @@
                 "So"
               ],
               "additives": [
-                "2",
-                "Kn"
+                "Kn",
+                "2"
               ],
               "standing": false,
               "diet": "vegan",
@@ -9304,6 +9698,20 @@
   "extras": {
     "all": [
       {
+        "name": "Kartoffelsuppe",
+        "name_en": "Potato soup",
+        "station": "Tagessupe, Brot, Obst",
+        "weight_g": 300,
+        "price_cents": 270,
+        "is_vegan": true,
+        "diet": "vegan",
+        "meat_types": [],
+        "serving": "2 scoops",
+        "kcal": 195.0,
+        "protein_g": 5.4,
+        "price_source": "eat-api"
+      },
+      {
         "name": "Topfencreme mit Waldbeeren",
         "name_en": "Quark cream with wild berries",
         "station": "Dessert (Glas)",
@@ -9318,7 +9726,22 @@
         "price_source": "eat-api"
       }
     ],
-    "vegan": []
+    "vegan": [
+      {
+        "name": "Kartoffelsuppe",
+        "name_en": "Potato soup",
+        "station": "Tagessupe, Brot, Obst",
+        "weight_g": 300,
+        "price_cents": 270,
+        "is_vegan": true,
+        "diet": "vegan",
+        "meat_types": [],
+        "serving": "2 scoops",
+        "kcal": 195.0,
+        "protein_g": 5.4,
+        "price_source": "eat-api"
+      }
+    ]
   },
   "generated_on": "2026-12-07",
   "recommendation_policy": {
