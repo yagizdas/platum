@@ -8,31 +8,36 @@
   "published": true,
   "source_url": "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_422_-de.html",
   "price_source_url": "https://tum-dev.github.io/eat-api/mensa-garching/2026/50.json",
-  "fetched_at": "2026-12-07T20:03:52.484611+00:00",
+  "fetched_at": "2026-12-08T18:57:55.136410+00:00",
   "warnings": [
-    "1 unnamed soup(s) excluded from recommendations until the official recipe is published."
+    "1 published dish(es) omitted: no unambiguous student price match."
   ],
   "omitted_dishes": [
     {
-      "name": "Tagessuppe",
+      "name": "Gemüsecremesuppe",
       "station": "Tagessupe, Brot, Obst",
       "station_raw": "Tagessupe, Brot, Obst",
-      "markers": [],
-      "allergens": [],
+      "markers": [
+        "f"
+      ],
+      "allergens": [
+        "Gl",
+        "GlW",
+        "Mi",
+        "Sl"
+      ],
       "additives": [],
       "is_vegan": false,
-      "is_vegetarian": false,
+      "is_vegetarian": true,
       "dietary_source": "official",
       "source": "official",
-      "api_labels": [
-        "MEAT"
-      ],
+      "api_labels": [],
       "price": {
-        "base_eur": 1.0,
+        "base_eur": 0,
         "per_100g_eur": 0.9,
-        "source": "eat-api"
+        "source": "config"
       },
-      "omission_reason": "unspecified_recipe"
+      "omission_reason": "unmatched_student_price"
     }
   ],
   "dishes": [

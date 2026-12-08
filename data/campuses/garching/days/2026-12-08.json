@@ -4,13 +4,11 @@
   "state": "open",
   "source": "official",
   "source_url": "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_422_-de.html",
-  "fetched_at": "2026-12-07T20:03:52.424436+00:00",
-  "warnings": [
-    "1 published dish(es) omitted: no unambiguous student price match."
-  ],
+  "fetched_at": "2026-12-08T18:57:55.057434+00:00",
+  "warnings": [],
   "campus": "garching",
   "schema_version": 2,
-  "menu_count": 7,
+  "menu_count": 8,
   "default_scoop_g": 150,
   "filtered_variants": {
     "bulk_no_pork": {
@@ -190,16 +188,84 @@
           "has_estimated_prices": false
         },
         {
-          "title": "Vegan soy goulash + Pasta",
+          "title": "Duck leg + Pasta + Vegan soy goulash",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
           "counters": [],
           "stations": [
-            "Vegan",
-            "Pasta"
+            "Fleisch",
+            "Pasta",
+            "Vegan"
           ],
           "items": [
+            {
+              "name": "Entenkeule (1 Stück) mit Glühwein-Orangensauce",
+              "name_en": "Duck leg (1 piece) with mulled wine and orange sauce",
+              "station": "Fleisch",
+              "counters": [
+                "Fleisch"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 300,
+              "price_cents": 370,
+              "is_vegan": false,
+              "markers": [],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Sl",
+                "Sw"
+              ],
+              "additives": [
+                "5",
+                "99"
+              ],
+              "standing": false,
+              "diet": "meat",
+              "meat_types": [
+                "poultry"
+              ],
+              "id": "cbfed336c8dbfcd5",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 660.0,
+              "protein_g": 54.0
+            },
+            {
+              "name": "Pasta mit Austernpilzensauce und Spinat",
+              "name_en": "Pasta with oyster mushroom sauce and spinach",
+              "station": "Pasta",
+              "counters": [
+                "Pasta"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 270,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "f730d7fc1b42b4fa",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 435.0,
+              "protein_g": 12.6
+            },
             {
               "name": "Veganes Sojagulasch mit Paprika",
               "name_en": "Vegan soy goulash with bell peppers",
@@ -209,10 +275,10 @@
               ],
               "role": "main",
               "texture": "saucy",
-              "count": 3,
+              "count": 1,
               "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
+              "weight_g": 150,
+              "price_cents": 135,
               "is_vegan": true,
               "markers": [
                 "v"
@@ -233,64 +299,33 @@
               "diet": "vegan",
               "meat_types": [],
               "id": "07e393cd2f60e76e",
-              "serving": "3 scoops",
+              "serving": "1 scoop",
               "price_source": "eat-api",
-              "kcal": 427.5,
-              "protein_g": 33.75
-            },
-            {
-              "name": "Pasta mit Austernpilzensauce und Spinat",
-              "name_en": "Pasta with oyster mushroom sauce and spinach",
-              "station": "Pasta",
-              "counters": [
-                "Pasta"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 3,
-              "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "f730d7fc1b42b4fa",
-              "serving": "3 scoops",
-              "price_source": "eat-api",
-              "kcal": 652.5,
-              "protein_g": 18.9
+              "kcal": 142.5,
+              "protein_g": 11.25
             }
           ],
           "total": {
-            "price_cents": 810,
-            "price_eur": 8.1,
-            "weight_g": 900,
-            "kcal": 1080.0,
-            "protein_g": 52.65,
-            "carbs_g": 122.85,
-            "fat_g": 40.05,
-            "non_soup_weight_g": 900,
+            "price_cents": 775,
+            "price_eur": 7.75,
+            "weight_g": 750,
+            "kcal": 1237.5,
+            "protein_g": 77.85,
+            "carbs_g": 89.7,
+            "fat_g": 63.0,
+            "non_soup_weight_g": 750,
             "soup_weight_g": 0
           },
           "score": {
-            "kcal": 19.4265774675792,
-            "protein": 9.323096404319685,
-            "price": 2.0159340571638,
-            "total": 30.7656
+            "kcal": 22.259620014934498,
+            "protein": 13.785433144848763,
+            "price": 1.9288257954345,
+            "total": 37.9739
           },
           "has_estimated_prices": false
         },
         {
-          "title": "Duck leg + Kofte + Pasta",
+          "title": "Duck leg + Kofte + Vegan stew + Pasta",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
@@ -298,6 +333,7 @@
           "stations": [
             "Fleisch",
             "Grill",
+            "Studitopf",
             "Pasta"
           ],
           "items": [
@@ -374,273 +410,6 @@
               "protein_g": 31.05
             },
             {
-              "name": "Pasta mit Austernpilzensauce und Spinat",
-              "name_en": "Pasta with oyster mushroom sauce and spinach",
-              "station": "Pasta",
-              "counters": [
-                "Pasta"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 135,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "f730d7fc1b42b4fa",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 217.5,
-              "protein_g": 6.3
-            }
-          ],
-          "total": {
-            "price_cents": 812,
-            "price_eur": 8.12,
-            "weight_g": 680,
-            "kcal": 1326.0,
-            "protein_g": 91.35,
-            "carbs_g": 59.1,
-            "fat_g": 80.7,
-            "non_soup_weight_g": 680,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "kcal": 23.85152011297224,
-            "protein": 16.175970684417912,
-            "price": 2.0209116721197597,
-            "total": 42.0484
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Duck leg + Vegan soy goulash + Vanilla cream",
-          "reason": null,
-          "picked_by": "mmr",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Fleisch",
-            "Vegan",
-            "Dessert (Glas)"
-          ],
-          "items": [
-            {
-              "name": "Entenkeule (1 Stück) mit Glühwein-Orangensauce",
-              "name_en": "Duck leg (1 piece) with mulled wine and orange sauce",
-              "station": "Fleisch",
-              "counters": [
-                "Fleisch"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "piece",
-              "weight_g": 300,
-              "price_cents": 370,
-              "is_vegan": false,
-              "markers": [],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Sl",
-                "Sw"
-              ],
-              "additives": [
-                "5",
-                "99"
-              ],
-              "standing": false,
-              "diet": "meat",
-              "meat_types": [
-                "poultry"
-              ],
-              "id": "cbfed336c8dbfcd5",
-              "serving": "1 piece",
-              "price_source": "eat-api",
-              "kcal": 660.0,
-              "protein_g": 54.0
-            },
-            {
-              "name": "Veganes Sojagulasch mit Paprika",
-              "name_en": "Vegan soy goulash with bell peppers",
-              "station": "Vegan",
-              "counters": [
-                "Vegan"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 2,
-              "unit": "scoop",
-              "weight_g": 300,
-              "price_cents": 270,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlG",
-                "GlW",
-                "Sf",
-                "Sl",
-                "So"
-              ],
-              "additives": [
-                "1",
-                "2"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "07e393cd2f60e76e",
-              "serving": "2 scoops",
-              "price_source": "eat-api",
-              "kcal": 285.0,
-              "protein_g": 22.5
-            },
-            {
-              "name": "Vanillecreme mit Erdbeeren",
-              "name_en": "Vanilla cream with strawberries",
-              "station": "Dessert (Glas)",
-              "counters": [
-                "Dessert (Glas)"
-              ],
-              "role": "dessert",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "piece",
-              "weight_g": 140.0,
-              "price_cents": 126,
-              "is_vegan": false,
-              "markers": [
-                "f"
-              ],
-              "allergens": [
-                "Mi"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegetarian",
-              "meat_types": [],
-              "id": "bdf8c4088c127309",
-              "serving": "1 piece",
-              "price_source": "eat-api",
-              "kcal": 189.0,
-              "protein_g": 3.92
-            }
-          ],
-          "total": {
-            "price_cents": 766,
-            "price_eur": 7.66,
-            "weight_g": 740.0,
-            "kcal": 1134.0,
-            "protein_g": 80.42,
-            "carbs_g": 62.9,
-            "fat_g": 61.52,
-            "non_soup_weight_g": 740.0,
-            "soup_weight_g": 0.0
-          },
-          "score": {
-            "kcal": 20.39790634095816,
-            "protein": 14.240520661640819,
-            "price": 1.9064265281326802,
-            "total": 36.5449
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Duck leg + Pasta + Vegan stew + Vanilla cream",
-          "reason": null,
-          "picked_by": "mmr",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Fleisch",
-            "Pasta",
-            "Studitopf",
-            "Dessert (Glas)"
-          ],
-          "items": [
-            {
-              "name": "Entenkeule (1 Stück) mit Glühwein-Orangensauce",
-              "name_en": "Duck leg (1 piece) with mulled wine and orange sauce",
-              "station": "Fleisch",
-              "counters": [
-                "Fleisch"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "piece",
-              "weight_g": 300,
-              "price_cents": 370,
-              "is_vegan": false,
-              "markers": [],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Sl",
-                "Sw"
-              ],
-              "additives": [
-                "5",
-                "99"
-              ],
-              "standing": false,
-              "diet": "meat",
-              "meat_types": [
-                "poultry"
-              ],
-              "id": "cbfed336c8dbfcd5",
-              "serving": "1 piece",
-              "price_source": "eat-api",
-              "kcal": 660.0,
-              "protein_g": 54.0
-            },
-            {
-              "name": "Pasta mit Austernpilzensauce und Spinat",
-              "name_en": "Pasta with oyster mushroom sauce and spinach",
-              "station": "Pasta",
-              "counters": [
-                "Pasta"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 2,
-              "unit": "scoop",
-              "weight_g": 300,
-              "price_cents": 270,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "f730d7fc1b42b4fa",
-              "serving": "2 scoops",
-              "price_source": "eat-api",
-              "kcal": 435.0,
-              "protein_g": 12.6
-            },
-            {
               "name": "Veganer Eintopf mit Kraut, Kartoffeln und Roter Beete",
               "name_en": "Vegan stew with cabbage, potatoes and beetroot",
               "station": "Studitopf",
@@ -676,6 +445,283 @@
               "protein_g": 2.1
             },
             {
+              "name": "Pasta mit Austernpilzensauce und Spinat",
+              "name_en": "Pasta with oyster mushroom sauce and spinach",
+              "station": "Pasta",
+              "counters": [
+                "Pasta"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "f730d7fc1b42b4fa",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 217.5,
+              "protein_g": 6.3
+            }
+          ],
+          "total": {
+            "price_cents": 862,
+            "price_eur": 8.62,
+            "weight_g": 830,
+            "kcal": 1404.0,
+            "protein_g": 93.45,
+            "carbs_g": 71.85,
+            "fat_g": 82.5,
+            "non_soup_weight_g": 830,
+            "soup_weight_g": 0
+          },
+          "score": {
+            "kcal": 25.25455070785296,
+            "protein": 16.547832079462005,
+            "price": 2.14535204601876,
+            "total": 43.9477
+          },
+          "has_estimated_prices": false
+        },
+        {
+          "title": "Duck leg + Kofte + Vegan soy goulash + Vegan stew",
+          "reason": null,
+          "picked_by": "mmr",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Fleisch",
+            "Grill",
+            "Vegan",
+            "Studitopf"
+          ],
+          "items": [
+            {
+              "name": "Entenkeule (1 Stück) mit Glühwein-Orangensauce",
+              "name_en": "Duck leg (1 piece) with mulled wine and orange sauce",
+              "station": "Fleisch",
+              "counters": [
+                "Fleisch"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 300,
+              "price_cents": 370,
+              "is_vegan": false,
+              "markers": [],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Sl",
+                "Sw"
+              ],
+              "additives": [
+                "5",
+                "99"
+              ],
+              "standing": false,
+              "diet": "meat",
+              "meat_types": [
+                "poultry"
+              ],
+              "id": "cbfed336c8dbfcd5",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 660.0,
+              "protein_g": 54.0
+            },
+            {
+              "name": "Köfte (3 Stück) mit Gurken-Minz-Joghurt-Dip",
+              "name_en": "Kofte (3 pieces) with cucumber-mint-yogurt dip",
+              "station": "Grill",
+              "counters": [
+                "Grill"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 230,
+              "price_cents": 307,
+              "is_vegan": false,
+              "markers": [
+                "R"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Mi"
+              ],
+              "additives": [
+                "Kn"
+              ],
+              "standing": false,
+              "diet": "meat",
+              "meat_types": [
+                "beef"
+              ],
+              "id": "d404ca7527e92f79",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 448.5,
+              "protein_g": 31.05
+            },
+            {
+              "name": "Veganes Sojagulasch mit Paprika",
+              "name_en": "Vegan soy goulash with bell peppers",
+              "station": "Vegan",
+              "counters": [
+                "Vegan"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlG",
+                "GlW",
+                "Sf",
+                "Sl",
+                "So"
+              ],
+              "additives": [
+                "1",
+                "2"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "07e393cd2f60e76e",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 142.5,
+              "protein_g": 11.25
+            },
+            {
+              "name": "Veganer Eintopf mit Kraut, Kartoffeln und Roter Beete",
+              "name_en": "Vegan stew with cabbage, potatoes and beetroot",
+              "station": "Studitopf",
+              "counters": [
+                "Studitopf"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 50,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Sw"
+              ],
+              "additives": [
+                "1",
+                "3",
+                "5",
+                "9"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "4a259733b6eebf1e",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 78.0,
+              "protein_g": 2.1
+            }
+          ],
+          "total": {
+            "price_cents": 862,
+            "price_eur": 8.62,
+            "weight_g": 830,
+            "kcal": 1329.0,
+            "protein_g": 98.4,
+            "carbs_g": 51.3,
+            "fat_g": 80.55,
+            "non_soup_weight_g": 830,
+            "soup_weight_g": 0
+          },
+          "score": {
+            "kcal": 23.90548282815996,
+            "protein": 17.424362510637362,
+            "price": 2.14535204601876,
+            "total": 43.4752
+          },
+          "has_estimated_prices": false
+        },
+        {
+          "title": "Duck leg + Vanilla cream + Apple fritters",
+          "reason": null,
+          "picked_by": "mmr",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Fleisch",
+            "Dessert (Glas)",
+            "Süßspeise"
+          ],
+          "items": [
+            {
+              "name": "Entenkeule (1 Stück) mit Glühwein-Orangensauce",
+              "name_en": "Duck leg (1 piece) with mulled wine and orange sauce",
+              "station": "Fleisch",
+              "counters": [
+                "Fleisch"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 300,
+              "price_cents": 370,
+              "is_vegan": false,
+              "markers": [],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Sl",
+                "Sw"
+              ],
+              "additives": [
+                "5",
+                "99"
+              ],
+              "standing": false,
+              "diet": "meat",
+              "meat_types": [
+                "poultry"
+              ],
+              "id": "cbfed336c8dbfcd5",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 660.0,
+              "protein_g": 54.0
+            },
+            {
               "name": "Vanillecreme mit Erdbeeren",
               "name_en": "Vanilla cream with strawberries",
               "station": "Dessert (Glas)",
@@ -704,24 +750,57 @@
               "price_source": "eat-api",
               "kcal": 189.0,
               "protein_g": 3.92
+            },
+            {
+              "name": "Apfelkücherl mit Vanillesauce",
+              "name_en": "Apple fritters with vanilla sauce",
+              "station": "Süßspeise",
+              "counters": [
+                "Süßspeise"
+              ],
+              "role": "dessert",
+              "texture": "saucy",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 270,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Ei",
+                "Gl",
+                "GlW",
+                "Mi"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "151c0ec9f8884cc9",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 585.0,
+              "protein_g": 9.6
             }
           ],
           "total": {
-            "price_cents": 816,
-            "price_eur": 8.16,
-            "weight_g": 890.0,
-            "kcal": 1362.0,
-            "protein_g": 72.62,
-            "carbs_g": 116.75,
-            "fat_g": 67.22,
-            "non_soup_weight_g": 890.0,
+            "price_cents": 766,
+            "price_eur": 7.66,
+            "weight_g": 740.0,
+            "kcal": 1434.0,
+            "protein_g": 67.52,
+            "carbs_g": 125.0,
+            "fat_g": 73.52,
+            "non_soup_weight_g": 740.0,
             "soup_weight_g": 0.0
           },
           "score": {
-            "kcal": 24.499072695224882,
-            "protein": 12.8593211943342,
-            "price": 2.03086690203168,
-            "total": 39.3893
+            "kcal": 25.79417785973016,
+            "protein": 11.956229234941407,
+            "price": 1.9064265281326802,
+            "total": 39.6568
           },
           "has_estimated_prices": false
         }
@@ -2374,6 +2453,168 @@
           "has_estimated_prices": false
         },
         {
+          "title": "Pasta + Vegan stew + Apple fritters + Spicy pumpkin cream soup",
+          "reason": null,
+          "picked_by": "mmr",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Pasta",
+            "Studitopf",
+            "Süßspeise",
+            "Tagessupe, Brot, Obst"
+          ],
+          "items": [
+            {
+              "name": "Pasta mit Austernpilzensauce und Spinat",
+              "name_en": "Pasta with oyster mushroom sauce and spinach",
+              "station": "Pasta",
+              "counters": [
+                "Pasta"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 3,
+              "unit": "scoop",
+              "weight_g": 450,
+              "price_cents": 405,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "f730d7fc1b42b4fa",
+              "serving": "3 scoops",
+              "price_source": "eat-api",
+              "kcal": 652.5,
+              "protein_g": 18.9
+            },
+            {
+              "name": "Veganer Eintopf mit Kraut, Kartoffeln und Roter Beete",
+              "name_en": "Vegan stew with cabbage, potatoes and beetroot",
+              "station": "Studitopf",
+              "counters": [
+                "Studitopf"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 50,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Sw"
+              ],
+              "additives": [
+                "1",
+                "3",
+                "5",
+                "9"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "4a259733b6eebf1e",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 78.0,
+              "protein_g": 2.1
+            },
+            {
+              "name": "Apfelkücherl mit Vanillesauce",
+              "name_en": "Apple fritters with vanilla sauce",
+              "station": "Süßspeise",
+              "counters": [
+                "Süßspeise"
+              ],
+              "role": "dessert",
+              "texture": "saucy",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 270,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Ei",
+                "Gl",
+                "GlW",
+                "Mi"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "151c0ec9f8884cc9",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 585.0,
+              "protein_g": 9.6
+            },
+            {
+              "name": "Pikante Kürbiscremesuppe mit Ingwer",
+              "name_en": "Spicy pumpkin cream soup with ginger",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Mi"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "22b1373d8fb43672",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 87.0,
+              "protein_g": 1.65
+            }
+          ],
+          "total": {
+            "price_cents": 860,
+            "price_eur": 8.6,
+            "weight_g": 1050,
+            "kcal": 1402.5,
+            "protein_g": 32.25,
+            "carbs_g": 197.25,
+            "fat_g": 52.8,
+            "non_soup_weight_g": 900,
+            "soup_weight_g": 150
+          },
+          "score": {
+            "kcal": 25.2275693502591,
+            "protein": 5.710728566748525,
+            "price": 2.1403744310628,
+            "total": 33.0787
+          },
+          "has_estimated_prices": false
+        },
+        {
           "title": "Pasta + Vanilla cream + Apple fritters",
           "reason": null,
           "picked_by": "mmr",
@@ -2496,6 +2737,175 @@
             "protein": 5.740831632061619,
             "price": 1.99353478986198,
             "total": 33.3936
+          },
+          "has_estimated_prices": false
+        },
+        {
+          "title": "Vegan soy goulash + Vegan stew + Apple fritters + Spicy pumpkin cream soup",
+          "reason": null,
+          "picked_by": "mmr",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Vegan",
+            "Studitopf",
+            "Süßspeise",
+            "Tagessupe, Brot, Obst"
+          ],
+          "items": [
+            {
+              "name": "Veganes Sojagulasch mit Paprika",
+              "name_en": "Vegan soy goulash with bell peppers",
+              "station": "Vegan",
+              "counters": [
+                "Vegan"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 3,
+              "unit": "scoop",
+              "weight_g": 450,
+              "price_cents": 405,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlG",
+                "GlW",
+                "Sf",
+                "Sl",
+                "So"
+              ],
+              "additives": [
+                "1",
+                "2"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "07e393cd2f60e76e",
+              "serving": "3 scoops",
+              "price_source": "eat-api",
+              "kcal": 427.5,
+              "protein_g": 33.75
+            },
+            {
+              "name": "Veganer Eintopf mit Kraut, Kartoffeln und Roter Beete",
+              "name_en": "Vegan stew with cabbage, potatoes and beetroot",
+              "station": "Studitopf",
+              "counters": [
+                "Studitopf"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 50,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Sw"
+              ],
+              "additives": [
+                "1",
+                "3",
+                "5",
+                "9"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "4a259733b6eebf1e",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 78.0,
+              "protein_g": 2.1
+            },
+            {
+              "name": "Apfelkücherl mit Vanillesauce",
+              "name_en": "Apple fritters with vanilla sauce",
+              "station": "Süßspeise",
+              "counters": [
+                "Süßspeise"
+              ],
+              "role": "dessert",
+              "texture": "saucy",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 270,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Ei",
+                "Gl",
+                "GlW",
+                "Mi"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "151c0ec9f8884cc9",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 585.0,
+              "protein_g": 9.6
+            },
+            {
+              "name": "Pikante Kürbiscremesuppe mit Ingwer",
+              "name_en": "Spicy pumpkin cream soup with ginger",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Mi"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "22b1373d8fb43672",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 87.0,
+              "protein_g": 1.65
+            }
+          ],
+          "total": {
+            "price_cents": 860,
+            "price_eur": 8.6,
+            "weight_g": 1050,
+            "kcal": 1177.5,
+            "protein_g": 47.1,
+            "carbs_g": 135.6,
+            "fat_g": 46.95,
+            "non_soup_weight_g": 900,
+            "soup_weight_g": 150
+          },
+          "score": {
+            "kcal": 21.180365711180098,
+            "protein": 8.34031986027459,
+            "price": 2.1403744310628,
+            "total": 31.6611
           },
           "has_estimated_prices": false
         },
@@ -2629,275 +3039,6 @@
             "protein": 8.370422925587683,
             "price": 1.99353478986198,
             "total": 31.976
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Pasta + Vegan stew + Apple fritters",
-          "reason": null,
-          "picked_by": "mmr",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Pasta",
-            "Studitopf",
-            "Süßspeise"
-          ],
-          "items": [
-            {
-              "name": "Pasta mit Austernpilzensauce und Spinat",
-              "name_en": "Pasta with oyster mushroom sauce and spinach",
-              "station": "Pasta",
-              "counters": [
-                "Pasta"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 3,
-              "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "f730d7fc1b42b4fa",
-              "serving": "3 scoops",
-              "price_source": "eat-api",
-              "kcal": 652.5,
-              "protein_g": 18.9
-            },
-            {
-              "name": "Veganer Eintopf mit Kraut, Kartoffeln und Roter Beete",
-              "name_en": "Vegan stew with cabbage, potatoes and beetroot",
-              "station": "Studitopf",
-              "counters": [
-                "Studitopf"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 50,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Sw"
-              ],
-              "additives": [
-                "1",
-                "3",
-                "5",
-                "9"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "4a259733b6eebf1e",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 78.0,
-              "protein_g": 2.1
-            },
-            {
-              "name": "Apfelkücherl mit Vanillesauce",
-              "name_en": "Apple fritters with vanilla sauce",
-              "station": "Süßspeise",
-              "counters": [
-                "Süßspeise"
-              ],
-              "role": "dessert",
-              "texture": "saucy",
-              "count": 2,
-              "unit": "scoop",
-              "weight_g": 300,
-              "price_cents": 270,
-              "is_vegan": false,
-              "markers": [
-                "f"
-              ],
-              "allergens": [
-                "Ei",
-                "Gl",
-                "GlW",
-                "Mi"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegetarian",
-              "meat_types": [],
-              "id": "151c0ec9f8884cc9",
-              "serving": "2 scoops",
-              "price_source": "eat-api",
-              "kcal": 585.0,
-              "protein_g": 9.6
-            }
-          ],
-          "total": {
-            "price_cents": 725,
-            "price_eur": 7.25,
-            "weight_g": 900,
-            "kcal": 1315.5,
-            "protein_g": 30.6,
-            "carbs_g": 187.5,
-            "fat_g": 48.15,
-            "non_soup_weight_g": 900,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "kcal": 23.66265060981522,
-            "protein": 5.41855175635674,
-            "price": 1.8043854215355002,
-            "total": 30.8856
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Vegan soy goulash + Vegan stew + Apple fritters",
-          "reason": null,
-          "picked_by": "mmr",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Vegan",
-            "Studitopf",
-            "Süßspeise"
-          ],
-          "items": [
-            {
-              "name": "Veganes Sojagulasch mit Paprika",
-              "name_en": "Vegan soy goulash with bell peppers",
-              "station": "Vegan",
-              "counters": [
-                "Vegan"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 3,
-              "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlG",
-                "GlW",
-                "Sf",
-                "Sl",
-                "So"
-              ],
-              "additives": [
-                "1",
-                "2"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "07e393cd2f60e76e",
-              "serving": "3 scoops",
-              "price_source": "eat-api",
-              "kcal": 427.5,
-              "protein_g": 33.75
-            },
-            {
-              "name": "Veganer Eintopf mit Kraut, Kartoffeln und Roter Beete",
-              "name_en": "Vegan stew with cabbage, potatoes and beetroot",
-              "station": "Studitopf",
-              "counters": [
-                "Studitopf"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 50,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Sw"
-              ],
-              "additives": [
-                "1",
-                "3",
-                "5",
-                "9"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "4a259733b6eebf1e",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 78.0,
-              "protein_g": 2.1
-            },
-            {
-              "name": "Apfelkücherl mit Vanillesauce",
-              "name_en": "Apple fritters with vanilla sauce",
-              "station": "Süßspeise",
-              "counters": [
-                "Süßspeise"
-              ],
-              "role": "dessert",
-              "texture": "saucy",
-              "count": 2,
-              "unit": "scoop",
-              "weight_g": 300,
-              "price_cents": 270,
-              "is_vegan": false,
-              "markers": [
-                "f"
-              ],
-              "allergens": [
-                "Ei",
-                "Gl",
-                "GlW",
-                "Mi"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegetarian",
-              "meat_types": [],
-              "id": "151c0ec9f8884cc9",
-              "serving": "2 scoops",
-              "price_source": "eat-api",
-              "kcal": 585.0,
-              "protein_g": 9.6
-            }
-          ],
-          "total": {
-            "price_cents": 725,
-            "price_eur": 7.25,
-            "weight_g": 900,
-            "kcal": 1090.5,
-            "protein_g": 45.45,
-            "carbs_g": 125.85,
-            "fat_g": 42.3,
-            "non_soup_weight_g": 900,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "kcal": 19.61544697073622,
-            "protein": 8.048143049882807,
-            "price": 1.8043854215355002,
-            "total": 29.468
           },
           "has_estimated_prices": false
         }
@@ -3597,114 +3738,15 @@
           "has_estimated_prices": false
         },
         {
-          "title": "Vegan soy goulash + Pasta",
+          "title": "Vegan soy goulash + Pasta + Spicy pumpkin cream soup",
           "reason": null,
           "picked_by": "goal_fit_mmr_v2",
           "counter": null,
           "counters": [],
           "stations": [
             "Vegan",
-            "Pasta"
-          ],
-          "items": [
-            {
-              "name": "Veganes Sojagulasch mit Paprika",
-              "name_en": "Vegan soy goulash with bell peppers",
-              "station": "Vegan",
-              "counters": [
-                "Vegan"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 3,
-              "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlG",
-                "GlW",
-                "Sf",
-                "Sl",
-                "So"
-              ],
-              "additives": [
-                "1",
-                "2"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "07e393cd2f60e76e",
-              "serving": "3 scoops",
-              "price_source": "eat-api",
-              "kcal": 427.5,
-              "protein_g": 33.75
-            },
-            {
-              "name": "Pasta mit Austernpilzensauce und Spinat",
-              "name_en": "Pasta with oyster mushroom sauce and spinach",
-              "station": "Pasta",
-              "counters": [
-                "Pasta"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 135,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "f730d7fc1b42b4fa",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 217.5,
-              "protein_g": 6.3
-            }
-          ],
-          "total": {
-            "price_cents": 540,
-            "price_eur": 5.4,
-            "weight_g": 600,
-            "kcal": 645.0,
-            "protein_g": 40.05,
-            "carbs_g": 61.35,
-            "fat_g": 24.75,
-            "non_soup_weight_g": 600,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "total": 1.39419236,
-            "acceptability": 0.96237534,
-            "eligible": true
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Vegan soy goulash + Vegan stew + Pasta",
-          "reason": null,
-          "picked_by": "goal_fit_mmr_v2",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Vegan",
-            "Studitopf",
-            "Pasta"
+            "Pasta",
+            "Tagessupe, Brot, Obst"
           ],
           "items": [
             {
@@ -3746,41 +3788,6 @@
               "protein_g": 22.5
             },
             {
-              "name": "Veganer Eintopf mit Kraut, Kartoffeln und Roter Beete",
-              "name_en": "Vegan stew with cabbage, potatoes and beetroot",
-              "station": "Studitopf",
-              "counters": [
-                "Studitopf"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 50,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Sw"
-              ],
-              "additives": [
-                "1",
-                "3",
-                "5",
-                "9"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "4a259733b6eebf1e",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 78.0,
-              "protein_g": 2.1
-            },
-            {
               "name": "Pasta mit Austernpilzensauce und Spinat",
               "name_en": "Pasta with oyster mushroom sauce and spinach",
               "station": "Pasta",
@@ -3810,22 +3817,150 @@
               "price_source": "eat-api",
               "kcal": 217.5,
               "protein_g": 6.3
+            },
+            {
+              "name": "Pikante Kürbiscremesuppe mit Ingwer",
+              "name_en": "Spicy pumpkin cream soup with ginger",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Mi"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "22b1373d8fb43672",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 87.0,
+              "protein_g": 1.65
             }
           ],
           "total": {
-            "price_cents": 455,
-            "price_eur": 4.55,
+            "price_cents": 540,
+            "price_eur": 5.4,
             "weight_g": 600,
-            "kcal": 580.5,
-            "protein_g": 30.9,
-            "carbs_g": 63.9,
-            "fat_g": 20.85,
-            "non_soup_weight_g": 600,
-            "soup_weight_g": 0
+            "kcal": 589.5,
+            "protein_g": 30.45,
+            "carbs_g": 60.9,
+            "fat_g": 23.7,
+            "non_soup_weight_g": 450,
+            "soup_weight_g": 150
           },
           "score": {
             "total": 1.39419236,
-            "acceptability": 0.96223786,
+            "acceptability": 0.95771594,
+            "eligible": true
+          },
+          "has_estimated_prices": false
+        },
+        {
+          "title": "Vegan soy goulash + Spicy pumpkin cream soup",
+          "reason": null,
+          "picked_by": "goal_fit_mmr_v2",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Vegan",
+            "Tagessupe, Brot, Obst"
+          ],
+          "items": [
+            {
+              "name": "Veganes Sojagulasch mit Paprika",
+              "name_en": "Vegan soy goulash with bell peppers",
+              "station": "Vegan",
+              "counters": [
+                "Vegan"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 3,
+              "unit": "scoop",
+              "weight_g": 450,
+              "price_cents": 405,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlG",
+                "GlW",
+                "Sf",
+                "Sl",
+                "So"
+              ],
+              "additives": [
+                "1",
+                "2"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "07e393cd2f60e76e",
+              "serving": "3 scoops",
+              "price_source": "eat-api",
+              "kcal": 427.5,
+              "protein_g": 33.75
+            },
+            {
+              "name": "Pikante Kürbiscremesuppe mit Ingwer",
+              "name_en": "Spicy pumpkin cream soup with ginger",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Mi"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "22b1373d8fb43672",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 87.0,
+              "protein_g": 1.65
+            }
+          ],
+          "total": {
+            "price_cents": 540,
+            "price_eur": 5.4,
+            "weight_g": 600,
+            "kcal": 514.5,
+            "protein_g": 35.4,
+            "carbs_g": 40.35,
+            "fat_g": 21.75,
+            "non_soup_weight_g": 450,
+            "soup_weight_g": 150
+          },
+          "score": {
+            "total": 1.53357887,
+            "acceptability": 0.97508843,
             "eligible": true
           },
           "has_estimated_prices": false
@@ -4076,114 +4211,15 @@
           "has_estimated_prices": false
         },
         {
-          "title": "Vegan soy goulash + Pasta",
+          "title": "Vegan soy goulash + Pasta + Spicy pumpkin cream soup",
           "reason": null,
           "picked_by": "goal_fit_mmr_v2",
           "counter": null,
           "counters": [],
           "stations": [
             "Vegan",
-            "Pasta"
-          ],
-          "items": [
-            {
-              "name": "Veganes Sojagulasch mit Paprika",
-              "name_en": "Vegan soy goulash with bell peppers",
-              "station": "Vegan",
-              "counters": [
-                "Vegan"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 3,
-              "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlG",
-                "GlW",
-                "Sf",
-                "Sl",
-                "So"
-              ],
-              "additives": [
-                "1",
-                "2"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "07e393cd2f60e76e",
-              "serving": "3 scoops",
-              "price_source": "eat-api",
-              "kcal": 427.5,
-              "protein_g": 33.75
-            },
-            {
-              "name": "Pasta mit Austernpilzensauce und Spinat",
-              "name_en": "Pasta with oyster mushroom sauce and spinach",
-              "station": "Pasta",
-              "counters": [
-                "Pasta"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 135,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "f730d7fc1b42b4fa",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 217.5,
-              "protein_g": 6.3
-            }
-          ],
-          "total": {
-            "price_cents": 540,
-            "price_eur": 5.4,
-            "weight_g": 600,
-            "kcal": 645.0,
-            "protein_g": 40.05,
-            "carbs_g": 61.35,
-            "fat_g": 24.75,
-            "non_soup_weight_g": 600,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "total": 1.39419236,
-            "acceptability": 0.96237534,
-            "eligible": true
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Vegan soy goulash + Vegan stew + Pasta",
-          "reason": null,
-          "picked_by": "goal_fit_mmr_v2",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Vegan",
-            "Studitopf",
-            "Pasta"
+            "Pasta",
+            "Tagessupe, Brot, Obst"
           ],
           "items": [
             {
@@ -4225,41 +4261,6 @@
               "protein_g": 22.5
             },
             {
-              "name": "Veganer Eintopf mit Kraut, Kartoffeln und Roter Beete",
-              "name_en": "Vegan stew with cabbage, potatoes and beetroot",
-              "station": "Studitopf",
-              "counters": [
-                "Studitopf"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 50,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Sw"
-              ],
-              "additives": [
-                "1",
-                "3",
-                "5",
-                "9"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "4a259733b6eebf1e",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 78.0,
-              "protein_g": 2.1
-            },
-            {
               "name": "Pasta mit Austernpilzensauce und Spinat",
               "name_en": "Pasta with oyster mushroom sauce and spinach",
               "station": "Pasta",
@@ -4289,22 +4290,150 @@
               "price_source": "eat-api",
               "kcal": 217.5,
               "protein_g": 6.3
+            },
+            {
+              "name": "Pikante Kürbiscremesuppe mit Ingwer",
+              "name_en": "Spicy pumpkin cream soup with ginger",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Mi"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "22b1373d8fb43672",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 87.0,
+              "protein_g": 1.65
             }
           ],
           "total": {
-            "price_cents": 455,
-            "price_eur": 4.55,
+            "price_cents": 540,
+            "price_eur": 5.4,
             "weight_g": 600,
-            "kcal": 580.5,
-            "protein_g": 30.9,
-            "carbs_g": 63.9,
-            "fat_g": 20.85,
-            "non_soup_weight_g": 600,
-            "soup_weight_g": 0
+            "kcal": 589.5,
+            "protein_g": 30.45,
+            "carbs_g": 60.9,
+            "fat_g": 23.7,
+            "non_soup_weight_g": 450,
+            "soup_weight_g": 150
           },
           "score": {
             "total": 1.39419236,
-            "acceptability": 0.96223786,
+            "acceptability": 0.95771594,
+            "eligible": true
+          },
+          "has_estimated_prices": false
+        },
+        {
+          "title": "Vegan soy goulash + Spicy pumpkin cream soup",
+          "reason": null,
+          "picked_by": "goal_fit_mmr_v2",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Vegan",
+            "Tagessupe, Brot, Obst"
+          ],
+          "items": [
+            {
+              "name": "Veganes Sojagulasch mit Paprika",
+              "name_en": "Vegan soy goulash with bell peppers",
+              "station": "Vegan",
+              "counters": [
+                "Vegan"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 3,
+              "unit": "scoop",
+              "weight_g": 450,
+              "price_cents": 405,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlG",
+                "GlW",
+                "Sf",
+                "Sl",
+                "So"
+              ],
+              "additives": [
+                "1",
+                "2"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "07e393cd2f60e76e",
+              "serving": "3 scoops",
+              "price_source": "eat-api",
+              "kcal": 427.5,
+              "protein_g": 33.75
+            },
+            {
+              "name": "Pikante Kürbiscremesuppe mit Ingwer",
+              "name_en": "Spicy pumpkin cream soup with ginger",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Mi"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "22b1373d8fb43672",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 87.0,
+              "protein_g": 1.65
+            }
+          ],
+          "total": {
+            "price_cents": 540,
+            "price_eur": 5.4,
+            "weight_g": 600,
+            "kcal": 514.5,
+            "protein_g": 35.4,
+            "carbs_g": 40.35,
+            "fat_g": 21.75,
+            "non_soup_weight_g": 450,
+            "soup_weight_g": 150
+          },
+          "score": {
+            "total": 1.53357887,
+            "acceptability": 0.97508843,
             "eligible": true
           },
           "has_estimated_prices": false
@@ -4490,14 +4619,144 @@
           "has_estimated_prices": false
         },
         {
-          "title": "Vegan soy goulash + Pasta",
+          "title": "Vegan soy goulash + Pasta + Spicy pumpkin cream soup",
           "reason": null,
           "picked_by": "goal_fit_mmr_v2",
           "counter": null,
           "counters": [],
           "stations": [
             "Vegan",
-            "Pasta"
+            "Pasta",
+            "Tagessupe, Brot, Obst"
+          ],
+          "items": [
+            {
+              "name": "Veganes Sojagulasch mit Paprika",
+              "name_en": "Vegan soy goulash with bell peppers",
+              "station": "Vegan",
+              "counters": [
+                "Vegan"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 270,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlG",
+                "GlW",
+                "Sf",
+                "Sl",
+                "So"
+              ],
+              "additives": [
+                "1",
+                "2"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "07e393cd2f60e76e",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 285.0,
+              "protein_g": 22.5
+            },
+            {
+              "name": "Pasta mit Austernpilzensauce und Spinat",
+              "name_en": "Pasta with oyster mushroom sauce and spinach",
+              "station": "Pasta",
+              "counters": [
+                "Pasta"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "f730d7fc1b42b4fa",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 217.5,
+              "protein_g": 6.3
+            },
+            {
+              "name": "Pikante Kürbiscremesuppe mit Ingwer",
+              "name_en": "Spicy pumpkin cream soup with ginger",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Mi"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "22b1373d8fb43672",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 87.0,
+              "protein_g": 1.65
+            }
+          ],
+          "total": {
+            "price_cents": 540,
+            "price_eur": 5.4,
+            "weight_g": 600,
+            "kcal": 589.5,
+            "protein_g": 30.45,
+            "carbs_g": 60.9,
+            "fat_g": 23.7,
+            "non_soup_weight_g": 450,
+            "soup_weight_g": 150
+          },
+          "score": {
+            "total": 1.39419236,
+            "acceptability": 0.95771594,
+            "eligible": true
+          },
+          "has_estimated_prices": false
+        },
+        {
+          "title": "Vegan soy goulash + Spicy pumpkin cream soup",
+          "reason": null,
+          "picked_by": "goal_fit_mmr_v2",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Vegan",
+            "Tagessupe, Brot, Obst"
           ],
           "items": [
             {
@@ -4539,51 +4798,50 @@
               "protein_g": 33.75
             },
             {
-              "name": "Pasta mit Austernpilzensauce und Spinat",
-              "name_en": "Pasta with oyster mushroom sauce and spinach",
-              "station": "Pasta",
+              "name": "Pikante Kürbiscremesuppe mit Ingwer",
+              "name_en": "Spicy pumpkin cream soup with ginger",
+              "station": "Tagessupe, Brot, Obst",
               "counters": [
-                "Pasta"
+                "Tagessupe, Brot, Obst"
               ],
-              "role": "main",
-              "texture": "saucy",
+              "role": "soup",
+              "texture": "liquid",
               "count": 1,
               "unit": "scoop",
               "weight_g": 150,
               "price_cents": 135,
-              "is_vegan": true,
+              "is_vegan": false,
               "markers": [
-                "v"
+                "f"
               ],
               "allergens": [
-                "Gl",
-                "GlW"
+                "Mi"
               ],
               "additives": [],
               "standing": false,
-              "diet": "vegan",
+              "diet": "vegetarian",
               "meat_types": [],
-              "id": "f730d7fc1b42b4fa",
+              "id": "22b1373d8fb43672",
               "serving": "1 scoop",
               "price_source": "eat-api",
-              "kcal": 217.5,
-              "protein_g": 6.3
+              "kcal": 87.0,
+              "protein_g": 1.65
             }
           ],
           "total": {
             "price_cents": 540,
             "price_eur": 5.4,
             "weight_g": 600,
-            "kcal": 645.0,
-            "protein_g": 40.05,
-            "carbs_g": 61.35,
-            "fat_g": 24.75,
-            "non_soup_weight_g": 600,
-            "soup_weight_g": 0
+            "kcal": 514.5,
+            "protein_g": 35.4,
+            "carbs_g": 40.35,
+            "fat_g": 21.75,
+            "non_soup_weight_g": 450,
+            "soup_weight_g": 150
           },
           "score": {
-            "total": 1.39419236,
-            "acceptability": 0.96237534,
+            "total": 1.53357887,
+            "acceptability": 0.97508843,
             "eligible": true
           },
           "has_estimated_prices": false
@@ -4719,104 +4977,6 @@
           "score": {
             "total": 1.39419236,
             "acceptability": 0.96223786,
-            "eligible": true
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Vegan soy goulash + Vanilla cream",
-          "reason": null,
-          "picked_by": "goal_fit_mmr_v2",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Vegan",
-            "Dessert (Glas)"
-          ],
-          "items": [
-            {
-              "name": "Veganes Sojagulasch mit Paprika",
-              "name_en": "Vegan soy goulash with bell peppers",
-              "station": "Vegan",
-              "counters": [
-                "Vegan"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 3,
-              "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlG",
-                "GlW",
-                "Sf",
-                "Sl",
-                "So"
-              ],
-              "additives": [
-                "1",
-                "2"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "07e393cd2f60e76e",
-              "serving": "3 scoops",
-              "price_source": "eat-api",
-              "kcal": 427.5,
-              "protein_g": 33.75
-            },
-            {
-              "name": "Vanillecreme mit Erdbeeren",
-              "name_en": "Vanilla cream with strawberries",
-              "station": "Dessert (Glas)",
-              "counters": [
-                "Dessert (Glas)"
-              ],
-              "role": "dessert",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "piece",
-              "weight_g": 140.0,
-              "price_cents": 126,
-              "is_vegan": false,
-              "markers": [
-                "f"
-              ],
-              "allergens": [
-                "Mi"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegetarian",
-              "meat_types": [],
-              "id": "bdf8c4088c127309",
-              "serving": "1 piece",
-              "price_source": "eat-api",
-              "kcal": 189.0,
-              "protein_g": 3.92
-            }
-          ],
-          "total": {
-            "price_cents": 531,
-            "price_eur": 5.31,
-            "weight_g": 590.0,
-            "kcal": 616.5,
-            "protein_g": 37.67,
-            "carbs_g": 55.1,
-            "fat_g": 25.22,
-            "non_soup_weight_g": 590.0,
-            "soup_weight_g": 0.0
-          },
-          "score": {
-            "total": 1.39419236,
-            "acceptability": 0.96237534,
             "eligible": true
           },
           "has_estimated_prices": false
@@ -6949,16 +7109,84 @@
           "has_estimated_prices": false
         },
         {
-          "title": "Vegan soy goulash + Pasta",
+          "title": "Duck leg + Pasta + Vegan soy goulash",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
           "counters": [],
           "stations": [
-            "Vegan",
-            "Pasta"
+            "Fleisch",
+            "Pasta",
+            "Vegan"
           ],
           "items": [
+            {
+              "name": "Entenkeule (1 Stück) mit Glühwein-Orangensauce",
+              "name_en": "Duck leg (1 piece) with mulled wine and orange sauce",
+              "station": "Fleisch",
+              "counters": [
+                "Fleisch"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 300,
+              "price_cents": 370,
+              "is_vegan": false,
+              "markers": [],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Sl",
+                "Sw"
+              ],
+              "additives": [
+                "5",
+                "99"
+              ],
+              "standing": false,
+              "diet": "meat",
+              "meat_types": [
+                "poultry"
+              ],
+              "id": "cbfed336c8dbfcd5",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 660.0,
+              "protein_g": 54.0
+            },
+            {
+              "name": "Pasta mit Austernpilzensauce und Spinat",
+              "name_en": "Pasta with oyster mushroom sauce and spinach",
+              "station": "Pasta",
+              "counters": [
+                "Pasta"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 270,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "f730d7fc1b42b4fa",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 435.0,
+              "protein_g": 12.6
+            },
             {
               "name": "Veganes Sojagulasch mit Paprika",
               "name_en": "Vegan soy goulash with bell peppers",
@@ -6968,10 +7196,10 @@
               ],
               "role": "main",
               "texture": "saucy",
-              "count": 3,
+              "count": 1,
               "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
+              "weight_g": 150,
+              "price_cents": 135,
               "is_vegan": true,
               "markers": [
                 "v"
@@ -6992,64 +7220,33 @@
               "diet": "vegan",
               "meat_types": [],
               "id": "07e393cd2f60e76e",
-              "serving": "3 scoops",
+              "serving": "1 scoop",
               "price_source": "eat-api",
-              "kcal": 427.5,
-              "protein_g": 33.75
-            },
-            {
-              "name": "Pasta mit Austernpilzensauce und Spinat",
-              "name_en": "Pasta with oyster mushroom sauce and spinach",
-              "station": "Pasta",
-              "counters": [
-                "Pasta"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 3,
-              "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "f730d7fc1b42b4fa",
-              "serving": "3 scoops",
-              "price_source": "eat-api",
-              "kcal": 652.5,
-              "protein_g": 18.9
+              "kcal": 142.5,
+              "protein_g": 11.25
             }
           ],
           "total": {
-            "price_cents": 810,
-            "price_eur": 8.1,
-            "weight_g": 900,
-            "kcal": 1080.0,
-            "protein_g": 52.65,
-            "carbs_g": 122.85,
-            "fat_g": 40.05,
-            "non_soup_weight_g": 900,
+            "price_cents": 775,
+            "price_eur": 7.75,
+            "weight_g": 750,
+            "kcal": 1237.5,
+            "protein_g": 77.85,
+            "carbs_g": 89.7,
+            "fat_g": 63.0,
+            "non_soup_weight_g": 750,
             "soup_weight_g": 0
           },
           "score": {
-            "kcal": 19.4265774675792,
-            "protein": 9.323096404319685,
-            "price": 2.0159340571638,
-            "total": 30.7656
+            "kcal": 22.259620014934498,
+            "protein": 13.785433144848763,
+            "price": 1.9288257954345,
+            "total": 37.9739
           },
           "has_estimated_prices": false
         },
         {
-          "title": "Duck leg + Kofte + Pasta",
+          "title": "Duck leg + Kofte + Vegan stew + Pasta",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
@@ -7057,6 +7254,7 @@
           "stations": [
             "Fleisch",
             "Grill",
+            "Studitopf",
             "Pasta"
           ],
           "items": [
@@ -7133,273 +7331,6 @@
               "protein_g": 31.05
             },
             {
-              "name": "Pasta mit Austernpilzensauce und Spinat",
-              "name_en": "Pasta with oyster mushroom sauce and spinach",
-              "station": "Pasta",
-              "counters": [
-                "Pasta"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 135,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "f730d7fc1b42b4fa",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 217.5,
-              "protein_g": 6.3
-            }
-          ],
-          "total": {
-            "price_cents": 812,
-            "price_eur": 8.12,
-            "weight_g": 680,
-            "kcal": 1326.0,
-            "protein_g": 91.35,
-            "carbs_g": 59.1,
-            "fat_g": 80.7,
-            "non_soup_weight_g": 680,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "kcal": 23.85152011297224,
-            "protein": 16.175970684417912,
-            "price": 2.0209116721197597,
-            "total": 42.0484
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Duck leg + Vegan soy goulash + Vanilla cream",
-          "reason": null,
-          "picked_by": "mmr",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Fleisch",
-            "Vegan",
-            "Dessert (Glas)"
-          ],
-          "items": [
-            {
-              "name": "Entenkeule (1 Stück) mit Glühwein-Orangensauce",
-              "name_en": "Duck leg (1 piece) with mulled wine and orange sauce",
-              "station": "Fleisch",
-              "counters": [
-                "Fleisch"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "piece",
-              "weight_g": 300,
-              "price_cents": 370,
-              "is_vegan": false,
-              "markers": [],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Sl",
-                "Sw"
-              ],
-              "additives": [
-                "5",
-                "99"
-              ],
-              "standing": false,
-              "diet": "meat",
-              "meat_types": [
-                "poultry"
-              ],
-              "id": "cbfed336c8dbfcd5",
-              "serving": "1 piece",
-              "price_source": "eat-api",
-              "kcal": 660.0,
-              "protein_g": 54.0
-            },
-            {
-              "name": "Veganes Sojagulasch mit Paprika",
-              "name_en": "Vegan soy goulash with bell peppers",
-              "station": "Vegan",
-              "counters": [
-                "Vegan"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 2,
-              "unit": "scoop",
-              "weight_g": 300,
-              "price_cents": 270,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlG",
-                "GlW",
-                "Sf",
-                "Sl",
-                "So"
-              ],
-              "additives": [
-                "1",
-                "2"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "07e393cd2f60e76e",
-              "serving": "2 scoops",
-              "price_source": "eat-api",
-              "kcal": 285.0,
-              "protein_g": 22.5
-            },
-            {
-              "name": "Vanillecreme mit Erdbeeren",
-              "name_en": "Vanilla cream with strawberries",
-              "station": "Dessert (Glas)",
-              "counters": [
-                "Dessert (Glas)"
-              ],
-              "role": "dessert",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "piece",
-              "weight_g": 140.0,
-              "price_cents": 126,
-              "is_vegan": false,
-              "markers": [
-                "f"
-              ],
-              "allergens": [
-                "Mi"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegetarian",
-              "meat_types": [],
-              "id": "bdf8c4088c127309",
-              "serving": "1 piece",
-              "price_source": "eat-api",
-              "kcal": 189.0,
-              "protein_g": 3.92
-            }
-          ],
-          "total": {
-            "price_cents": 766,
-            "price_eur": 7.66,
-            "weight_g": 740.0,
-            "kcal": 1134.0,
-            "protein_g": 80.42,
-            "carbs_g": 62.9,
-            "fat_g": 61.52,
-            "non_soup_weight_g": 740.0,
-            "soup_weight_g": 0.0
-          },
-          "score": {
-            "kcal": 20.39790634095816,
-            "protein": 14.240520661640819,
-            "price": 1.9064265281326802,
-            "total": 36.5449
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Duck leg + Pasta + Vegan stew + Vanilla cream",
-          "reason": null,
-          "picked_by": "mmr",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Fleisch",
-            "Pasta",
-            "Studitopf",
-            "Dessert (Glas)"
-          ],
-          "items": [
-            {
-              "name": "Entenkeule (1 Stück) mit Glühwein-Orangensauce",
-              "name_en": "Duck leg (1 piece) with mulled wine and orange sauce",
-              "station": "Fleisch",
-              "counters": [
-                "Fleisch"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "piece",
-              "weight_g": 300,
-              "price_cents": 370,
-              "is_vegan": false,
-              "markers": [],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Sl",
-                "Sw"
-              ],
-              "additives": [
-                "5",
-                "99"
-              ],
-              "standing": false,
-              "diet": "meat",
-              "meat_types": [
-                "poultry"
-              ],
-              "id": "cbfed336c8dbfcd5",
-              "serving": "1 piece",
-              "price_source": "eat-api",
-              "kcal": 660.0,
-              "protein_g": 54.0
-            },
-            {
-              "name": "Pasta mit Austernpilzensauce und Spinat",
-              "name_en": "Pasta with oyster mushroom sauce and spinach",
-              "station": "Pasta",
-              "counters": [
-                "Pasta"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 2,
-              "unit": "scoop",
-              "weight_g": 300,
-              "price_cents": 270,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "f730d7fc1b42b4fa",
-              "serving": "2 scoops",
-              "price_source": "eat-api",
-              "kcal": 435.0,
-              "protein_g": 12.6
-            },
-            {
               "name": "Veganer Eintopf mit Kraut, Kartoffeln und Roter Beete",
               "name_en": "Vegan stew with cabbage, potatoes and beetroot",
               "station": "Studitopf",
@@ -7435,6 +7366,283 @@
               "protein_g": 2.1
             },
             {
+              "name": "Pasta mit Austernpilzensauce und Spinat",
+              "name_en": "Pasta with oyster mushroom sauce and spinach",
+              "station": "Pasta",
+              "counters": [
+                "Pasta"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "f730d7fc1b42b4fa",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 217.5,
+              "protein_g": 6.3
+            }
+          ],
+          "total": {
+            "price_cents": 862,
+            "price_eur": 8.62,
+            "weight_g": 830,
+            "kcal": 1404.0,
+            "protein_g": 93.45,
+            "carbs_g": 71.85,
+            "fat_g": 82.5,
+            "non_soup_weight_g": 830,
+            "soup_weight_g": 0
+          },
+          "score": {
+            "kcal": 25.25455070785296,
+            "protein": 16.547832079462005,
+            "price": 2.14535204601876,
+            "total": 43.9477
+          },
+          "has_estimated_prices": false
+        },
+        {
+          "title": "Duck leg + Kofte + Vegan soy goulash + Vegan stew",
+          "reason": null,
+          "picked_by": "mmr",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Fleisch",
+            "Grill",
+            "Vegan",
+            "Studitopf"
+          ],
+          "items": [
+            {
+              "name": "Entenkeule (1 Stück) mit Glühwein-Orangensauce",
+              "name_en": "Duck leg (1 piece) with mulled wine and orange sauce",
+              "station": "Fleisch",
+              "counters": [
+                "Fleisch"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 300,
+              "price_cents": 370,
+              "is_vegan": false,
+              "markers": [],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Sl",
+                "Sw"
+              ],
+              "additives": [
+                "5",
+                "99"
+              ],
+              "standing": false,
+              "diet": "meat",
+              "meat_types": [
+                "poultry"
+              ],
+              "id": "cbfed336c8dbfcd5",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 660.0,
+              "protein_g": 54.0
+            },
+            {
+              "name": "Köfte (3 Stück) mit Gurken-Minz-Joghurt-Dip",
+              "name_en": "Kofte (3 pieces) with cucumber-mint-yogurt dip",
+              "station": "Grill",
+              "counters": [
+                "Grill"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 230,
+              "price_cents": 307,
+              "is_vegan": false,
+              "markers": [
+                "R"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Mi"
+              ],
+              "additives": [
+                "Kn"
+              ],
+              "standing": false,
+              "diet": "meat",
+              "meat_types": [
+                "beef"
+              ],
+              "id": "d404ca7527e92f79",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 448.5,
+              "protein_g": 31.05
+            },
+            {
+              "name": "Veganes Sojagulasch mit Paprika",
+              "name_en": "Vegan soy goulash with bell peppers",
+              "station": "Vegan",
+              "counters": [
+                "Vegan"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlG",
+                "GlW",
+                "Sf",
+                "Sl",
+                "So"
+              ],
+              "additives": [
+                "1",
+                "2"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "07e393cd2f60e76e",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 142.5,
+              "protein_g": 11.25
+            },
+            {
+              "name": "Veganer Eintopf mit Kraut, Kartoffeln und Roter Beete",
+              "name_en": "Vegan stew with cabbage, potatoes and beetroot",
+              "station": "Studitopf",
+              "counters": [
+                "Studitopf"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 50,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Sw"
+              ],
+              "additives": [
+                "1",
+                "3",
+                "5",
+                "9"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "4a259733b6eebf1e",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 78.0,
+              "protein_g": 2.1
+            }
+          ],
+          "total": {
+            "price_cents": 862,
+            "price_eur": 8.62,
+            "weight_g": 830,
+            "kcal": 1329.0,
+            "protein_g": 98.4,
+            "carbs_g": 51.3,
+            "fat_g": 80.55,
+            "non_soup_weight_g": 830,
+            "soup_weight_g": 0
+          },
+          "score": {
+            "kcal": 23.90548282815996,
+            "protein": 17.424362510637362,
+            "price": 2.14535204601876,
+            "total": 43.4752
+          },
+          "has_estimated_prices": false
+        },
+        {
+          "title": "Duck leg + Vanilla cream + Apple fritters",
+          "reason": null,
+          "picked_by": "mmr",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Fleisch",
+            "Dessert (Glas)",
+            "Süßspeise"
+          ],
+          "items": [
+            {
+              "name": "Entenkeule (1 Stück) mit Glühwein-Orangensauce",
+              "name_en": "Duck leg (1 piece) with mulled wine and orange sauce",
+              "station": "Fleisch",
+              "counters": [
+                "Fleisch"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 300,
+              "price_cents": 370,
+              "is_vegan": false,
+              "markers": [],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Sl",
+                "Sw"
+              ],
+              "additives": [
+                "5",
+                "99"
+              ],
+              "standing": false,
+              "diet": "meat",
+              "meat_types": [
+                "poultry"
+              ],
+              "id": "cbfed336c8dbfcd5",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 660.0,
+              "protein_g": 54.0
+            },
+            {
               "name": "Vanillecreme mit Erdbeeren",
               "name_en": "Vanilla cream with strawberries",
               "station": "Dessert (Glas)",
@@ -7463,24 +7671,57 @@
               "price_source": "eat-api",
               "kcal": 189.0,
               "protein_g": 3.92
+            },
+            {
+              "name": "Apfelkücherl mit Vanillesauce",
+              "name_en": "Apple fritters with vanilla sauce",
+              "station": "Süßspeise",
+              "counters": [
+                "Süßspeise"
+              ],
+              "role": "dessert",
+              "texture": "saucy",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 270,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Ei",
+                "Gl",
+                "GlW",
+                "Mi"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "151c0ec9f8884cc9",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 585.0,
+              "protein_g": 9.6
             }
           ],
           "total": {
-            "price_cents": 816,
-            "price_eur": 8.16,
-            "weight_g": 890.0,
-            "kcal": 1362.0,
-            "protein_g": 72.62,
-            "carbs_g": 116.75,
-            "fat_g": 67.22,
-            "non_soup_weight_g": 890.0,
+            "price_cents": 766,
+            "price_eur": 7.66,
+            "weight_g": 740.0,
+            "kcal": 1434.0,
+            "protein_g": 67.52,
+            "carbs_g": 125.0,
+            "fat_g": 73.52,
+            "non_soup_weight_g": 740.0,
             "soup_weight_g": 0.0
           },
           "score": {
-            "kcal": 24.499072695224882,
-            "protein": 12.8593211943342,
-            "price": 2.03086690203168,
-            "total": 39.3893
+            "kcal": 25.79417785973016,
+            "protein": 11.956229234941407,
+            "price": 1.9064265281326802,
+            "total": 39.6568
           },
           "has_estimated_prices": false
         }
@@ -9895,6 +10136,20 @@
         "serving": "2 scoops",
         "kcal": 585.0,
         "protein_g": 9.6,
+        "price_source": "eat-api"
+      },
+      {
+        "name": "Pikante Kürbiscremesuppe mit Ingwer",
+        "name_en": "Spicy pumpkin cream soup with ginger",
+        "station": "Tagessupe, Brot, Obst",
+        "weight_g": 300,
+        "price_cents": 270,
+        "is_vegan": false,
+        "diet": "vegetarian",
+        "meat_types": [],
+        "serving": "2 scoops",
+        "kcal": 174.0,
+        "protein_g": 3.3,
         "price_source": "eat-api"
       },
       {

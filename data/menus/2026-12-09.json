@@ -8,7 +8,7 @@
   "published": true,
   "source_url": "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_421_-de.html",
   "price_source_url": "https://tum-dev.github.io/eat-api/mensa-arcisstr/2026/50.json",
-  "fetched_at": "2026-12-07T20:03:34.088777+00:00",
+  "fetched_at": "2026-12-08T18:57:23.174035+00:00",
   "warnings": [],
   "omitted_dishes": [],
   "dishes": [
@@ -50,6 +50,32 @@
       "counter_policy": "none"
     },
     {
+      "name": "Pasta mit Gemüsebolognese",
+      "station": "Unspecified",
+      "station_raw": "",
+      "markers": [
+        "v"
+      ],
+      "allergens": [
+        "Gl",
+        "GlW",
+        "Sl"
+      ],
+      "additives": [],
+      "is_vegan": true,
+      "is_vegetarian": true,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [],
+      "price": {
+        "base_eur": 0,
+        "per_100g_eur": 0.9,
+        "source": "config"
+      },
+      "campus": "arcisstr",
+      "counter_policy": "none"
+    },
+    {
       "name": "Pizza Pollo (mit Hähnchenbrustfilet)",
       "station": "Pizza",
       "station_raw": "Pizza",
@@ -59,9 +85,11 @@
         "GlG",
         "GlW",
         "Mi",
+        "Sl",
         "So"
       ],
       "additives": [
+        "11",
         "Kn"
       ],
       "is_vegan": false,
@@ -88,57 +116,114 @@
       "counter_policy": "none"
     },
     {
-      "name": "Gegrillte Süßkartoffeln mit Gemüse",
+      "name": "Gulasch vom Rind",
       "station": "Grill",
       "station_raw": "Grill",
       "markers": [
-        "v"
+        "R"
       ],
-      "allergens": [],
+      "allergens": [
+        "Gl",
+        "GlW",
+        "Sl",
+        "Sw"
+      ],
       "additives": [
-        "Kn"
+        "5",
+        "99"
       ],
-      "is_vegan": true,
-      "is_vegetarian": true,
+      "is_vegan": false,
+      "is_vegetarian": false,
       "dietary_source": "official",
       "source": "official",
-      "api_labels": [
-        "GARLIC",
-        "VEGAN",
-        "VEGETARIAN"
-      ],
+      "api_labels": [],
       "price": {
-        "base_eur": 0.0,
+        "base_eur": 1.0,
         "per_100g_eur": 0.9,
-        "source": "eat-api"
+        "source": "config"
       },
       "campus": "arcisstr",
       "counter_policy": "none"
     },
     {
-      "name": "Gemüsecurry aus Blumenkohl und Broccoli",
-      "station": "Wok",
-      "station_raw": "Wok",
-      "markers": [
-        "v"
+      "name": "Gegrillte Süßkartoffeln Kräuterdip",
+      "station": "Grill",
+      "station_raw": "Grill",
+      "markers": [],
+      "allergens": [
+        "Mi",
+        "Se"
       ],
-      "allergens": [],
       "additives": [
         "Kn"
       ],
-      "is_vegan": true,
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [],
+      "price": {
+        "base_eur": 0,
+        "per_100g_eur": 0.9,
+        "source": "config"
+      },
+      "campus": "arcisstr",
+      "counter_policy": "none"
+    },
+    {
+      "name": "Kartoffelgratin mit buntem Gemüse und Kräuterdip",
+      "station": "Unspecified",
+      "station_raw": "",
+      "markers": [
+        "f"
+      ],
+      "allergens": [
+        "Ei",
+        "Gl",
+        "GlH",
+        "GlW",
+        "Mi",
+        "So"
+      ],
+      "additives": [
+        "Kn"
+      ],
+      "is_vegan": false,
       "is_vegetarian": true,
       "dietary_source": "official",
       "source": "official",
-      "api_labels": [
-        "GARLIC",
-        "VEGAN",
-        "VEGETARIAN"
-      ],
+      "api_labels": [],
       "price": {
-        "base_eur": 0.0,
+        "base_eur": 0,
         "per_100g_eur": 0.9,
-        "source": "eat-api"
+        "source": "config"
+      },
+      "campus": "arcisstr",
+      "counter_policy": "none"
+    },
+    {
+      "name": "Köfte (3 Stück) mit Ajvar",
+      "station": "Grill",
+      "station_raw": "Grill",
+      "markers": [
+        "R"
+      ],
+      "allergens": [
+        "Gl",
+        "GlW"
+      ],
+      "additives": [
+        "Kn"
+      ],
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [],
+      "price": {
+        "base_eur": 1.0,
+        "per_100g_eur": 0.9,
+        "source": "config"
       },
       "campus": "arcisstr",
       "counter_policy": "none"
@@ -218,7 +303,7 @@
       "counter_policy": "none"
     },
     {
-      "name": "Putengulasch mit Paprika",
+      "name": "Putengulasch mit Champignons",
       "station": "Fleisch",
       "station_raw": "Fleisch",
       "markers": [],
@@ -231,16 +316,39 @@
       "is_vegetarian": false,
       "dietary_source": "official",
       "source": "official",
-      "api_labels": [
-        "CEREAL",
-        "GLUTEN",
-        "MEAT",
-        "WHEAT"
-      ],
+      "api_labels": [],
       "price": {
         "base_eur": 1.0,
         "per_100g_eur": 0.9,
-        "source": "eat-api"
+        "source": "config"
+      },
+      "campus": "arcisstr",
+      "counter_policy": "none"
+    },
+    {
+      "name": "Entenkeule (1 Stück) mit Glühwein-Orangensauce",
+      "station": "Unspecified",
+      "station_raw": "",
+      "markers": [],
+      "allergens": [
+        "Gl",
+        "GlW",
+        "Sl",
+        "Sw"
+      ],
+      "additives": [
+        "5",
+        "99"
+      ],
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [],
+      "price": {
+        "base_eur": 0,
+        "per_100g_eur": 0.9,
+        "source": "config"
       },
       "campus": "arcisstr",
       "counter_policy": "none"

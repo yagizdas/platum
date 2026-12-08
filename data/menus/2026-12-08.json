@@ -8,7 +8,7 @@
   "published": true,
   "source_url": "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_421_-de.html",
   "price_source_url": "https://tum-dev.github.io/eat-api/mensa-arcisstr/2026/50.json",
-  "fetched_at": "2026-12-07T20:03:34.039237+00:00",
+  "fetched_at": "2026-12-08T18:57:23.086413+00:00",
   "warnings": [],
   "omitted_dishes": [],
   "dishes": [
@@ -81,6 +81,35 @@
       "counter_policy": "none"
     },
     {
+      "name": "Fränkische Bratwurst (1 Stück)",
+      "station": "Grill",
+      "station_raw": "Grill",
+      "markers": [
+        "R",
+        "S"
+      ],
+      "allergens": [
+        "Gl",
+        "GlW"
+      ],
+      "additives": [
+        "3",
+        "8"
+      ],
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [],
+      "price": {
+        "base_eur": 1.0,
+        "per_100g_eur": 0.9,
+        "source": "config"
+      },
+      "campus": "arcisstr",
+      "counter_policy": "none"
+    },
+    {
       "name": "Veganer Eintopf mit Kraut, Kartoffeln und Roter Beete",
       "station": "Studitopf",
       "station_raw": "Studitopf",
@@ -118,30 +147,6 @@
       "counter_policy": "none"
     },
     {
-      "name": "Türkische Linsensuppe mit Kreuzkümmel",
-      "station": "Unspecified",
-      "station_raw": "",
-      "markers": [
-        "v"
-      ],
-      "allergens": [
-        "Sl"
-      ],
-      "additives": [],
-      "is_vegan": true,
-      "is_vegetarian": true,
-      "dietary_source": "official",
-      "source": "official",
-      "api_labels": [],
-      "price": {
-        "base_eur": 0,
-        "per_100g_eur": 0.9,
-        "source": "config"
-      },
-      "campus": "arcisstr",
-      "counter_policy": "none"
-    },
-    {
       "name": "Geflügelcremesuppe",
       "station": "Unspecified",
       "station_raw": "",
@@ -161,11 +166,22 @@
       "is_vegetarian": false,
       "dietary_source": "official",
       "source": "official",
-      "api_labels": [],
+      "api_labels": [
+        "ALCOHOL",
+        "CELERY",
+        "CEREAL",
+        "GLUTEN",
+        "LACTOSE",
+        "MEAT",
+        "MILK",
+        "SULFITES",
+        "SULPHURS",
+        "WHEAT"
+      ],
       "price": {
-        "base_eur": 0,
-        "per_100g_eur": 0.9,
-        "source": "config"
+        "base_eur": 0.0,
+        "per_100g_eur": 0.33,
+        "source": "eat-api"
       },
       "campus": "arcisstr",
       "counter_policy": "none"
@@ -180,18 +196,24 @@
         "Sl"
       ],
       "additives": [
-        "Kn",
-        "11"
+        "11",
+        "Kn"
       ],
       "is_vegan": false,
       "is_vegetarian": false,
       "dietary_source": "official",
       "source": "official",
-      "api_labels": [],
+      "api_labels": [
+        "CELERY",
+        "GARLIC",
+        "MEAT",
+        "MUSTARD",
+        "SWEETENERS"
+      ],
       "price": {
         "base_eur": 1.0,
         "per_100g_eur": 0.9,
-        "source": "config"
+        "source": "eat-api"
       },
       "campus": "arcisstr",
       "counter_policy": "none"
@@ -328,11 +350,16 @@
       "is_vegetarian": false,
       "dietary_source": "official",
       "source": "official",
-      "api_labels": [],
+      "api_labels": [
+        "CELERY",
+        "GARLIC",
+        "MEAT",
+        "SOY"
+      ],
       "price": {
-        "base_eur": 1.0,
+        "base_eur": 0.5,
         "per_100g_eur": 0.9,
-        "source": "config"
+        "source": "eat-api"
       },
       "campus": "arcisstr",
       "counter_policy": "none"
