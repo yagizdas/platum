@@ -8,38 +8,9 @@
   "published": true,
   "source_url": "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_422_-de.html",
   "price_source_url": "https://tum-dev.github.io/eat-api/mensa-garching/2026/50.json",
-  "fetched_at": "2026-12-09T21:31:54.257189+00:00",
-  "warnings": [
-    "1 published dish(es) omitted: no unambiguous student price match."
-  ],
-  "omitted_dishes": [
-    {
-      "name": "Austernpilzensuppe",
-      "station": "Tagessupe, Brot, Obst",
-      "station_raw": "Tagessupe, Brot, Obst",
-      "markers": [
-        "v"
-      ],
-      "allergens": [
-        "Gl",
-        "GlH",
-        "GlW",
-        "So"
-      ],
-      "additives": [],
-      "is_vegan": true,
-      "is_vegetarian": true,
-      "dietary_source": "official",
-      "source": "official",
-      "api_labels": [],
-      "price": {
-        "base_eur": 0,
-        "per_100g_eur": 0.9,
-        "source": "config"
-      },
-      "omission_reason": "unmatched_student_price"
-    }
-  ],
+  "fetched_at": "2026-12-10T23:20:32.707640+00:00",
+  "warnings": [],
+  "omitted_dishes": [],
   "dishes": [
     {
       "name": "Kürbis-Teigtaschen mit Käsesauce, Kirschtomaten und Basilikum",
@@ -236,6 +207,41 @@
         "GARLIC",
         "GLUTEN",
         "MUSTARD",
+        "VEGAN",
+        "VEGETARIAN",
+        "WHEAT"
+      ],
+      "price": {
+        "base_eur": 0.0,
+        "per_100g_eur": 0.9,
+        "source": "eat-api"
+      },
+      "campus": "garching",
+      "counter_policy": "published_stations"
+    },
+    {
+      "name": "Austernpilzensuppe",
+      "station": "Tagessupe, Brot, Obst",
+      "station_raw": "Tagessupe, Brot, Obst",
+      "markers": [
+        "v"
+      ],
+      "allergens": [
+        "Gl",
+        "GlH",
+        "GlW",
+        "So"
+      ],
+      "additives": [],
+      "is_vegan": true,
+      "is_vegetarian": true,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [
+        "CEREAL",
+        "GLUTEN",
+        "OAT",
+        "SOY",
         "VEGAN",
         "VEGETARIAN",
         "WHEAT"
