@@ -1,42 +1,75 @@
 {
   "schema_version": 1,
-  "date": "2026-12-07",
+  "date": "2026-12-14",
   "mensa": "Mensa Garching",
   "campus": "garching",
   "state": "open",
   "source": "official",
   "published": true,
   "source_url": "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_422_-de.html",
-  "price_source_url": "https://tum-dev.github.io/eat-api/mensa-garching/2026/50.json",
-  "fetched_at": "2026-12-07T20:03:52.376493+00:00",
-  "warnings": [],
-  "omitted_dishes": [],
-  "dishes": [
+  "price_source_url": "https://tum-dev.github.io/eat-api/mensa-garching/2026/51.json",
+  "fetched_at": "2026-12-11T19:55:40.245015+00:00",
+  "warnings": [
+    "1 published dish(es) omitted: no unambiguous student price match."
+  ],
+  "omitted_dishes": [
     {
-      "name": "Tortellini mit Kürbis-Tomatensauce",
-      "station": "Pasta",
-      "station_raw": "Pasta",
+      "name": "Erbsensuppe",
+      "station": "Tagessupe, Brot, Obst",
+      "station_raw": "Tagessupe, Brot, Obst",
       "markers": [
         "v"
       ],
       "allergens": [
         "Gl",
-        "GlW",
-        "Sl"
+        "GlW"
       ],
-      "additives": [
-        "Kn"
-      ],
+      "additives": [],
       "is_vegan": true,
       "is_vegetarian": true,
       "dietary_source": "official",
       "source": "official",
+      "api_labels": [],
+      "price": {
+        "base_eur": 0,
+        "per_100g_eur": 0.9,
+        "source": "config"
+      },
+      "omission_reason": "unmatched_student_price"
+    }
+  ],
+  "dishes": [
+    {
+      "name": "Teigtaschen gefüllt mit Trüffel und Käse in Weißweinsauce",
+      "station": "Pasta",
+      "station_raw": "Pasta",
+      "markers": [
+        "f"
+      ],
+      "allergens": [
+        "Ei",
+        "Gl",
+        "GlW",
+        "Mi",
+        "Sw"
+      ],
+      "additives": [
+        "5",
+        "99"
+      ],
+      "is_vegan": false,
+      "is_vegetarian": true,
+      "dietary_source": "official",
+      "source": "official",
       "api_labels": [
-        "CELERY",
+        "ALCOHOL",
         "CEREAL",
-        "GARLIC",
+        "CHICKEN_EGGS",
         "GLUTEN",
-        "VEGAN",
+        "LACTOSE",
+        "MILK",
+        "SULFITES",
+        "SULPHURS",
         "VEGETARIAN",
         "WHEAT"
       ],
@@ -49,16 +82,14 @@
       "counter_policy": "published_stations"
     },
     {
-      "name": "Fränkische Bratwurst (1 Stück) mit Sauerkraut",
+      "name": "Wildschweinbratwurst (1 Stück)",
       "station": "Grill",
       "station_raw": "Grill",
       "markers": [
-        "R",
         "S"
       ],
       "allergens": [],
       "additives": [
-        "3",
         "8"
       ],
       "is_vegan": false,
@@ -66,8 +97,6 @@
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
-        "ANTIOXIDANTS",
-        "BEEF",
         "MEAT",
         "PHOSPHATES",
         "PORK"
@@ -81,16 +110,13 @@
       "counter_policy": "published_stations"
     },
     {
-      "name": "Teriyaki-Tofu",
+      "name": "Tofugeschnetzeltes asiatische Art",
       "station": "Wok",
       "station_raw": "Wok",
       "markers": [
         "v"
       ],
       "allergens": [
-        "Gl",
-        "GlW",
-        "Se",
         "So"
       ],
       "additives": [
@@ -102,16 +128,11 @@
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
-        "CEREAL",
         "GARLIC",
-        "GLUTEN",
         "PRESERVATIVES",
-        "SESAME",
-        "SHELL_FRUITS",
         "SOY",
         "VEGAN",
-        "VEGETARIAN",
-        "WHEAT"
+        "VEGETARIAN"
       ],
       "price": {
         "base_eur": 0.0,
@@ -122,22 +143,19 @@
       "counter_policy": "published_stations"
     },
     {
-      "name": "Grüne Bohnen in Kokos-Zitronensauce",
+      "name": "Kartoffelgulasch mit Paprika",
       "station": "Studitopf",
       "station_raw": "Studitopf",
       "markers": [
         "v"
       ],
       "allergens": [],
-      "additives": [
-        "Kn"
-      ],
+      "additives": [],
       "is_vegan": true,
       "is_vegetarian": true,
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
-        "GARLIC",
         "VEGAN",
         "VEGETARIAN"
       ],
@@ -150,64 +168,32 @@
       "counter_policy": "published_stations"
     },
     {
-      "name": "Pikante Chickenwings (6 Stück) mit Sweet-Chili-Sauce",
-      "station": "Fleisch",
-      "station_raw": "Fleisch",
-      "markers": [],
-      "allergens": [
-        "Sf",
-        "Sl"
-      ],
-      "additives": [
-        "Kn",
-        "11"
-      ],
-      "is_vegan": false,
-      "is_vegetarian": false,
-      "dietary_source": "official",
-      "source": "official",
-      "api_labels": [
-        "CELERY",
-        "GARLIC",
-        "MEAT",
-        "MUSTARD",
-        "SWEETENERS"
-      ],
-      "price": {
-        "base_eur": 1.0,
-        "per_100g_eur": 0.9,
-        "source": "eat-api"
-      },
-      "campus": "garching",
-      "counter_policy": "published_stations"
-    },
-    {
-      "name": "Thailändische Frühlingsrolle mit Sweet-Chilisauce",
-      "station": "Vegan",
-      "station_raw": "Vegan",
+      "name": "Blumenkohl-Käse-Medaillon mit Salsa",
+      "station": "Vegetarisch/fleischlos",
+      "station_raw": "Vegetarisch/fleischlos",
       "markers": [
-        "v"
+        "f"
       ],
       "allergens": [
         "Gl",
         "GlW",
+        "Mi",
         "Sl"
       ],
       "additives": [
-        "11",
-        "Kn"
+        "11"
       ],
-      "is_vegan": true,
+      "is_vegan": false,
       "is_vegetarian": true,
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
         "CELERY",
         "CEREAL",
-        "GARLIC",
         "GLUTEN",
+        "LACTOSE",
+        "MILK",
         "SWEETENERS",
-        "VEGAN",
         "VEGETARIAN",
         "WHEAT"
       ],
@@ -220,34 +206,29 @@
       "counter_policy": "published_stations"
     },
     {
-      "name": "Kartoffelsuppe",
-      "station": "Tagessupe, Brot, Obst",
-      "station_raw": "Tagessupe, Brot, Obst",
-      "markers": [
-        "v"
-      ],
+      "name": "Hähnchenschnitzel mit Kürbiskernpanade (1 Stück) und Bratensauce",
+      "station": "Fleisch",
+      "station_raw": "Fleisch",
+      "markers": [],
       "allergens": [
-        "Sl"
+        "Ei",
+        "Gl",
+        "GlW"
       ],
-      "additives": [
-        "2",
-        "3",
-        "8"
-      ],
-      "is_vegan": true,
-      "is_vegetarian": true,
+      "additives": [],
+      "is_vegan": false,
+      "is_vegetarian": false,
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
-        "ANTIOXIDANTS",
-        "CELERY",
-        "PHOSPHATES",
-        "PRESERVATIVES",
-        "VEGAN",
-        "VEGETARIAN"
+        "CEREAL",
+        "CHICKEN_EGGS",
+        "GLUTEN",
+        "MEAT",
+        "WHEAT"
       ],
       "price": {
-        "base_eur": 0.0,
+        "base_eur": 1.0,
         "per_100g_eur": 0.9,
         "source": "eat-api"
       },
@@ -255,23 +236,31 @@
       "counter_policy": "published_stations"
     },
     {
-      "name": "Topfencreme mit Waldbeeren",
+      "name": "Bratapfelcreme mit Mascarpone",
       "station": "Dessert (Glas)",
       "station_raw": "Dessert (Glas)",
       "markers": [
         "f"
       ],
       "allergens": [
-        "Mi"
+        "Mi",
+        "Sc",
+        "ScM"
       ],
-      "additives": [],
+      "additives": [
+        "3"
+      ],
       "is_vegan": false,
       "is_vegetarian": true,
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
+        "ALMONDS",
+        "ANTIOXIDANTS",
         "LACTOSE",
         "MILK",
+        "SHELLFISH",
+        "SHELL_FRUITS",
         "VEGETARIAN"
       ],
       "price": {

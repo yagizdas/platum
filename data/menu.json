@@ -1,42 +1,48 @@
 {
   "schema_version": 1,
-  "date": "2026-12-07",
+  "date": "2026-12-14",
   "mensa": "Mensa Arcisstraße",
   "campus": "arcisstr",
   "state": "open",
   "source": "official",
   "published": true,
   "source_url": "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_421_-de.html",
-  "price_source_url": "https://tum-dev.github.io/eat-api/mensa-arcisstr/2026/50.json",
-  "fetched_at": "2026-12-07T20:03:33.988623+00:00",
+  "price_source_url": "https://tum-dev.github.io/eat-api/mensa-arcisstr/2026/51.json",
+  "fetched_at": "2026-12-11T19:54:48.299671+00:00",
   "warnings": [],
   "omitted_dishes": [],
   "dishes": [
     {
-      "name": "Tortellini mit Kürbis-Tomatensauce",
+      "name": "Teigtaschen gefüllt mit Trüffel und Käse in Weißweinsauce",
       "station": "Pasta",
       "station_raw": "Pasta",
       "markers": [
-        "v"
+        "f"
       ],
       "allergens": [
+        "Ei",
         "Gl",
         "GlW",
-        "Sl"
+        "Mi",
+        "Sw"
       ],
       "additives": [
-        "Kn"
+        "5",
+        "99"
       ],
-      "is_vegan": true,
+      "is_vegan": false,
       "is_vegetarian": true,
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
-        "CELERY",
+        "ALCOHOL",
         "CEREAL",
-        "GARLIC",
+        "CHICKEN_EGGS",
         "GLUTEN",
-        "VEGAN",
+        "LACTOSE",
+        "MILK",
+        "SULFITES",
+        "SULPHURS",
         "VEGETARIAN",
         "WHEAT"
       ],
@@ -49,11 +55,11 @@
       "counter_policy": "none"
     },
     {
-      "name": "Pizza Funghi mit frischen Champignons",
+      "name": "Pizza Regina mit (Vorder-)Schinken und Champignons",
       "station": "Pizza",
       "station_raw": "Pizza",
       "markers": [
-        "f"
+        "S"
       ],
       "allergens": [
         "Gl",
@@ -62,42 +68,8 @@
         "Mi",
         "So"
       ],
-      "additives": [],
-      "is_vegan": false,
-      "is_vegetarian": true,
-      "dietary_source": "official",
-      "source": "official",
-      "api_labels": [
-        "BARLEY",
-        "CEREAL",
-        "GLUTEN",
-        "LACTOSE",
-        "MILK",
-        "SOY",
-        "VEGETARIAN",
-        "WHEAT"
-      ],
-      "price": {
-        "base_eur": 4.5,
-        "per_100g_eur": 0,
-        "source": "eat-api"
-      },
-      "campus": "arcisstr",
-      "counter_policy": "none"
-    },
-    {
-      "name": "Fränkische Bratwurst (1 Stück)",
-      "station": "Grill",
-      "station_raw": "Grill",
-      "markers": [
-        "R",
-        "S"
-      ],
-      "allergens": [
-        "Gl",
-        "GlW"
-      ],
       "additives": [
+        "2",
         "3",
         "8"
       ],
@@ -105,18 +77,47 @@
       "is_vegetarian": false,
       "dietary_source": "official",
       "source": "official",
+      "api_labels": [],
+      "price": {
+        "base_eur": 5.0,
+        "per_100g_eur": 0,
+        "source": "config"
+      },
+      "campus": "arcisstr",
+      "counter_policy": "none"
+    },
+    {
+      "name": "Gebratener Wildschweinrücken (1 Scheibe) in Preiselbeer- Pfefferrahmsauce",
+      "station": "Grill",
+      "station_raw": "Grill",
+      "markers": [],
+      "allergens": [
+        "Gl",
+        "GlW",
+        "Mi",
+        "Sw"
+      ],
+      "additives": [
+        "5",
+        "99"
+      ],
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "dietary_source": "official",
+      "source": "official",
       "api_labels": [
-        "ANTIOXIDANTS",
-        "BEEF",
+        "ALCOHOL",
         "CEREAL",
         "GLUTEN",
+        "LACTOSE",
         "MEAT",
-        "PHOSPHATES",
-        "PORK",
+        "MILK",
+        "SULFITES",
+        "SULPHURS",
         "WHEAT"
       ],
       "price": {
-        "base_eur": 0.5,
+        "base_eur": 1.0,
         "per_100g_eur": 0.9,
         "source": "eat-api"
       },
@@ -124,37 +125,29 @@
       "counter_policy": "none"
     },
     {
-      "name": "Teriyaki-Tofu",
+      "name": "Tofugeschnetzeltes asiatische Art",
       "station": "Wok",
       "station_raw": "Wok",
       "markers": [
         "v"
       ],
       "allergens": [
-        "Gl",
-        "GlW",
-        "Se",
         "So"
       ],
       "additives": [
-        "2",
-        "Kn"
+        "Kn",
+        "2"
       ],
       "is_vegan": true,
       "is_vegetarian": true,
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
-        "CEREAL",
         "GARLIC",
-        "GLUTEN",
         "PRESERVATIVES",
-        "SESAME",
-        "SHELL_FRUITS",
         "SOY",
         "VEGAN",
-        "VEGETARIAN",
-        "WHEAT"
+        "VEGETARIAN"
       ],
       "price": {
         "base_eur": 0.0,
@@ -165,22 +158,19 @@
       "counter_policy": "none"
     },
     {
-      "name": "Grüne Bohnen in Kokos-Zitronensauce",
+      "name": "Kartoffelgulasch mit Paprika",
       "station": "Studitopf",
       "station_raw": "Studitopf",
       "markers": [
         "v"
       ],
       "allergens": [],
-      "additives": [
-        "Kn"
-      ],
+      "additives": [],
       "is_vegan": true,
       "is_vegetarian": true,
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
-        "GARLIC",
         "VEGAN",
         "VEGETARIAN"
       ],
@@ -193,91 +183,32 @@
       "counter_policy": "none"
     },
     {
-      "name": "Kartoffel- Kürbissuppe",
-      "station": "Unspecified",
-      "station_raw": "",
+      "name": "Blumenkohl-Käse-Medaillon mit Salsa",
+      "station": "Vegetarisch/fleischlos",
+      "station_raw": "Vegetarisch/fleischlos",
       "markers": [
         "f"
       ],
       "allergens": [
         "Gl",
         "GlW",
-        "Mi"
-      ],
-      "additives": [],
-      "is_vegan": false,
-      "is_vegetarian": true,
-      "dietary_source": "official",
-      "source": "official",
-      "api_labels": [
-        "CEREAL",
-        "GLUTEN",
-        "LACTOSE",
-        "MILK",
-        "VEGETARIAN",
-        "WHEAT"
-      ],
-      "price": {
-        "base_eur": 0.0,
-        "per_100g_eur": 0.33,
-        "source": "eat-api"
-      },
-      "campus": "arcisstr",
-      "counter_policy": "none"
-    },
-    {
-      "name": "Chickenwings (6 Stück) mit Barbecuedip",
-      "station": "Fleisch",
-      "station_raw": "Fleisch",
-      "markers": [],
-      "allergens": [
-        "Sf",
+        "Mi",
         "Sl"
       ],
       "additives": [
-        "Kn",
         "11"
       ],
       "is_vegan": false,
-      "is_vegetarian": false,
-      "dietary_source": "official",
-      "source": "official",
-      "api_labels": [],
-      "price": {
-        "base_eur": 1.0,
-        "per_100g_eur": 0.9,
-        "source": "config"
-      },
-      "campus": "arcisstr",
-      "counter_policy": "none"
-    },
-    {
-      "name": "Thailändische Frühlingsrolle mit Sweet-Chilisauce",
-      "station": "Vegan",
-      "station_raw": "Vegan",
-      "markers": [
-        "v"
-      ],
-      "allergens": [
-        "Gl",
-        "GlW",
-        "Sl"
-      ],
-      "additives": [
-        "Kn",
-        "11"
-      ],
-      "is_vegan": true,
       "is_vegetarian": true,
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
         "CELERY",
         "CEREAL",
-        "GARLIC",
         "GLUTEN",
+        "LACTOSE",
+        "MILK",
         "SWEETENERS",
-        "VEGAN",
         "VEGETARIAN",
         "WHEAT"
       ],
@@ -290,25 +221,26 @@
       "counter_policy": "none"
     },
     {
-      "name": "Panna Cotta mit Himbeersauce",
-      "station": "Dessert (Glas)",
-      "station_raw": "Dessert (Glas)",
+      "name": "Hähnchenschnitzel mit Kürbiskernpanade (1 Stück) und Bratensauce",
+      "station": "Fleisch",
+      "station_raw": "Fleisch",
       "markers": [],
       "allergens": [
-        "Mi"
+        "Ei",
+        "Gl",
+        "GlW"
       ],
-      "additives": [
-        "14"
-      ],
+      "additives": [],
       "is_vegan": false,
       "is_vegetarian": false,
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
-        "GELATIN",
-        "LACTOSE",
+        "CEREAL",
+        "CHICKEN_EGGS",
+        "GLUTEN",
         "MEAT",
-        "MILK"
+        "WHEAT"
       ],
       "price": {
         "base_eur": 1.0,
