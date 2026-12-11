@@ -8,63 +8,9 @@
   "published": true,
   "source_url": "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_422_-de.html",
   "price_source_url": "https://tum-dev.github.io/eat-api/mensa-garching/2026/50.json",
-  "fetched_at": "2026-12-10T23:20:32.754436+00:00",
-  "warnings": [
-    "2 published dish(es) omitted: no unambiguous student price match."
-  ],
-  "omitted_dishes": [
-    {
-      "name": "Gebratener Zander (1 Stück) mit Gemüse und Weißweinsauce",
-      "station": "Fisch",
-      "station_raw": "Fisch",
-      "markers": [],
-      "allergens": [
-        "Fi",
-        "Gl",
-        "GlW",
-        "Mi",
-        "Sl",
-        "Sw"
-      ],
-      "additives": [
-        "5",
-        "99"
-      ],
-      "is_vegan": false,
-      "is_vegetarian": false,
-      "dietary_source": "official",
-      "source": "official",
-      "api_labels": [],
-      "price": {
-        "base_eur": 1.5,
-        "per_100g_eur": 0.9,
-        "source": "config"
-      },
-      "omission_reason": "unmatched_student_price"
-    },
-    {
-      "name": "Eierflaumsuppe",
-      "station": "Tagessupe, Brot, Obst",
-      "station_raw": "Tagessupe, Brot, Obst",
-      "markers": [],
-      "allergens": [
-        "Ei",
-        "Sl"
-      ],
-      "additives": [],
-      "is_vegan": false,
-      "is_vegetarian": false,
-      "dietary_source": "official",
-      "source": "official",
-      "api_labels": [],
-      "price": {
-        "base_eur": 0,
-        "per_100g_eur": 0.9,
-        "source": "config"
-      },
-      "omission_reason": "unmatched_student_price"
-    }
-  ],
+  "fetched_at": "2026-12-11T23:51:15.447613+00:00",
+  "warnings": [],
+  "omitted_dishes": [],
   "dishes": [
     {
       "name": "Pasta mit Tomaten-Zucchini-Sauce",
@@ -74,10 +20,14 @@
         "v"
       ],
       "allergens": [
+        "Ei",
         "Gl",
-        "GlW"
+        "GlW",
+        "Mi"
       ],
-      "additives": [],
+      "additives": [
+        "Kn"
+      ],
       "is_vegan": true,
       "is_vegetarian": true,
       "dietary_source": "official",
@@ -122,6 +72,47 @@
       "price": {
         "base_eur": 0.0,
         "per_100g_eur": 0.33,
+        "source": "eat-api"
+      },
+      "campus": "garching",
+      "counter_policy": "published_stations"
+    },
+    {
+      "name": "Gebratener Zander (1 Stück) mit Gemüse und Weißweinsauce",
+      "station": "Fisch",
+      "station_raw": "Fisch",
+      "markers": [],
+      "allergens": [
+        "Fi",
+        "Gl",
+        "GlW",
+        "Mi",
+        "Sl",
+        "Sw"
+      ],
+      "additives": [
+        "5",
+        "99"
+      ],
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [
+        "ALCOHOL",
+        "CELERY",
+        "CEREAL",
+        "FISH",
+        "GLUTEN",
+        "LACTOSE",
+        "MILK",
+        "SULFITES",
+        "SULPHURS",
+        "WHEAT"
+      ],
+      "price": {
+        "base_eur": 1.5,
+        "per_100g_eur": 0.9,
         "source": "eat-api"
       },
       "campus": "garching",
@@ -187,6 +178,33 @@
       ],
       "price": {
         "base_eur": 0.0,
+        "per_100g_eur": 0.9,
+        "source": "eat-api"
+      },
+      "campus": "garching",
+      "counter_policy": "published_stations"
+    },
+    {
+      "name": "Eierflaumsuppe",
+      "station": "Tagessupe, Brot, Obst",
+      "station_raw": "Tagessupe, Brot, Obst",
+      "markers": [],
+      "allergens": [
+        "Ei",
+        "Sl"
+      ],
+      "additives": [],
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [
+        "CELERY",
+        "CHICKEN_EGGS",
+        "MEAT"
+      ],
+      "price": {
+        "base_eur": 1.0,
         "per_100g_eur": 0.9,
         "source": "eat-api"
       },
