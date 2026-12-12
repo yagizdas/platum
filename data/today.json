@@ -136,7 +136,7 @@
             "price": 2.06322139924542,
             "total": 40.8797
           },
-          "has_estimated_prices": false
+          "has_estimated_prices": true
         },
         {
           "title": "Cauliflower-cheese medallion + Potato goulash + Rice",
@@ -170,6 +170,7 @@
               "additives": [
                 "11"
               ],
+              "additives": [],
               "standing": false,
               "diet": "vegetarian",
               "meat_types": [],
@@ -6815,10 +6816,10 @@
               "counters": [],
               "role": "side",
               "texture": "dry",
-              "count": 2,
+              "count": 1,
               "unit": "scoop",
-              "weight_g": 300,
-              "price_cents": 270,
+              "weight_g": 150,
+              "price_cents": 135,
               "is_vegan": true,
               "markers": [
                 "v"
@@ -6829,10 +6830,10 @@
               "diet": "vegan",
               "meat_types": [],
               "id": "9f0686a5bcd7307e",
-              "serving": "2 scoops",
+              "serving": "1 scoop",
               "price_source": "config",
-              "kcal": 390.0,
-              "protein_g": 8.1
+              "kcal": 195.0,
+              "protein_g": 4.05
             }
           ],
           "total": {
@@ -7022,13 +7023,16 @@
               "station": "Grill",
               "counters": [],
               "role": "main",
-              "texture": "saucy",
+              "texture": "dry",
               "count": 1,
               "unit": "piece",
               "weight_g": 200.0,
               "price_cents": 280,
               "is_vegan": false,
-              "markers": [],
+              "markers": [
+                "R",
+                "S"
+              ],
               "allergens": [
                 "Gl",
                 "GlW",
@@ -7291,12 +7295,11 @@
               "unit": "scoop",
               "weight_g": 150,
               "price_cents": 135,
-              "is_vegan": false,
+              "is_vegan": true,
               "markers": [
-                "f"
+                "v"
               ],
               "allergens": [
-                "Ei",
                 "Gl",
                 "GlW",
                 "Mi",
@@ -7307,7 +7310,7 @@
                 "99"
               ],
               "standing": false,
-              "diet": "vegetarian",
+              "diet": "vegan",
               "meat_types": [],
               "id": "6b619303974d9b80",
               "serving": "1 scoop",
@@ -7384,7 +7387,7 @@
               "counters": [],
               "role": "main",
               "texture": "saucy",
-              "count": 1,
+              "count": 3,
               "unit": "scoop",
               "weight_g": 150,
               "price_cents": 135,
@@ -7949,12 +7952,11 @@
               "unit": "scoop",
               "weight_g": 150,
               "price_cents": 135,
-              "is_vegan": false,
+              "is_vegan": true,
               "markers": [
-                "f"
+                "v"
               ],
               "allergens": [
-                "Ei",
                 "Gl",
                 "GlW",
                 "Mi",
@@ -7965,7 +7967,7 @@
                 "99"
               ],
               "standing": false,
-              "diet": "vegetarian",
+              "diet": "vegan",
               "meat_types": [],
               "id": "6b619303974d9b80",
               "serving": "1 scoop",
@@ -7984,6 +7986,233 @@
               "unit": "scoop",
               "weight_g": 150,
               "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Se",
+                "So"
+              ],
+              "additives": [
+                "2",
+                "Kn"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "c37db57fb50df460",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 202.5,
+              "protein_g": 12.75
+            }
+          ],
+          "total": {
+            "price_cents": 320,
+            "price_eur": 3.2,
+            "weight_g": 450,
+            "kcal": 543.0,
+            "protein_g": 22.35,
+            "carbs_g": 55.5,
+            "fat_g": 25.2,
+            "non_soup_weight_g": 450,
+            "soup_weight_g": 0
+          },
+          "score": {
+            "total": 0.34639481,
+            "acceptability": 0.8213694,
+            "eligible": true
+          },
+          "has_estimated_prices": false
+        }
+      ],
+      "message": "",
+      "goal": "cut",
+      "vegan": true,
+      "relaxed": false,
+      "note": null
+    },
+    "budget_all": {
+      "state": "ready",
+      "plates": [
+        {
+          "title": "Franconian bratwurst + Teriyaki Tofu",
+          "reason": null,
+          "picked_by": "goal_fit_mmr_v2",
+          "counter": null,
+          "counters": [],
+          "stations": [],
+          "items": [
+            {
+              "name": "Fränkische Bratwurst (1 Stück)",
+              "name_en": "Franconian bratwurst (1 piece)",
+              "station": "Grill",
+              "counters": [],
+              "role": "main",
+              "texture": "dry",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 115,
+              "price_cents": 154,
+              "is_vegan": false,
+              "markers": [
+                "R",
+                "S"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW"
+              ],
+              "additives": [
+                "3",
+                "8"
+              ],
+              "standing": false,
+              "diet": "meat",
+              "meat_types": [
+                "beef",
+                "pork"
+              ],
+              "id": "bc974b42022b1458",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 339.25,
+              "protein_g": 16.68
+            },
+            {
+              "name": "Teriyaki-Tofu",
+              "name_en": "Teriyaki Tofu",
+              "station": "Wok",
+              "counters": [],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Se",
+                "So"
+              ],
+              "additives": [
+                "2",
+                "Kn"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "c37db57fb50df460",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 202.5,
+              "protein_g": 12.75
+            }
+          ],
+          "total": {
+            "price_cents": 289,
+            "price_eur": 2.89,
+            "weight_g": 265,
+            "kcal": 541.75,
+            "protein_g": 29.43,
+            "carbs_g": 18.17,
+            "fat_g": 39.13,
+            "non_soup_weight_g": 265,
+            "soup_weight_g": 0
+          },
+          "score": {
+            "total": 0.69650876,
+            "acceptability": 0.86571672,
+            "eligible": true
+          },
+          "has_estimated_prices": false
+        },
+        {
+          "title": "Chicken wings",
+          "reason": null,
+          "picked_by": "goal_fit_mmr_v2",
+          "counter": null,
+          "counters": [],
+          "stations": [],
+          "items": [
+            {
+              "name": "Chickenwings (6 Stück) mit Barbecuedip",
+              "name_en": "Chicken wings (6 pieces) with barbecue dip",
+              "station": "Fleisch",
+              "counters": [],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 300,
+              "price_cents": 370,
+              "is_vegan": false,
+              "markers": [],
+              "allergens": [
+                "Sf",
+                "Sl"
+              ],
+              "additives": [
+                "Kn",
+                "11"
+              ],
+              "standing": false,
+              "diet": "meat",
+              "meat_types": [
+                "poultry"
+              ],
+              "id": "fc3fd3cb00edd8ca",
+              "serving": "1 piece",
+              "price_source": "config",
+              "kcal": 690.0,
+              "protein_g": 52.5
+            }
+          ],
+          "total": {
+            "price_cents": 370,
+            "price_eur": 3.7,
+            "weight_g": 300,
+            "kcal": 690.0,
+            "protein_g": 52.5,
+            "carbs_g": 21.0,
+            "fat_g": 43.5,
+            "non_soup_weight_g": 300,
+            "soup_weight_g": 0
+          },
+          "score": {
+            "total": 0.69650876,
+            "acceptability": 0.95530922,
+            "eligible": true
+          },
+          "has_estimated_prices": true
+        },
+        {
+          "title": "Pizza Funghi",
+          "reason": null,
+          "picked_by": "goal_fit_mmr_v2",
+          "counter": null,
+          "counters": [],
+          "stations": [],
+          "items": [
+            {
+              "name": "Pizza Funghi mit frischen Champignons",
+              "name_en": "Pizza Funghi with fresh mushrooms",
+              "station": "Pizza",
+              "counters": [],
+              "role": "main",
+              "texture": "dry",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 400,
+              "price_cents": 450,
               "is_vegan": false,
               "markers": [
                 "f"
@@ -7997,6 +8226,7 @@
               "additives": [
                 "11"
               ],
+              "additives": [],
               "standing": false,
               "diet": "vegetarian",
               "meat_types": [],
@@ -8528,30 +8758,38 @@
               "protein_g": 6.6
             },
             {
-              "name": "Reis",
-              "name_en": "Rice",
-              "station": "Beilagen",
+              "name": "Teriyaki-Tofu",
+              "name_en": "Teriyaki Tofu",
+              "station": "Wok",
               "counters": [],
-              "role": "side",
-              "texture": "dry",
-              "count": 1,
+              "role": "main",
+              "texture": "saucy",
+              "count": 2,
               "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 135,
+              "weight_g": 300,
+              "price_cents": 270,
               "is_vegan": true,
               "markers": [
                 "v"
               ],
-              "allergens": [],
-              "additives": [],
-              "standing": true,
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Se",
+                "So"
+              ],
+              "additives": [
+                "2",
+                "Kn"
+              ],
+              "standing": false,
               "diet": "vegan",
               "meat_types": [],
-              "id": "9f0686a5bcd7307e",
-              "serving": "1 scoop",
-              "price_source": "config",
-              "kcal": 195.0,
-              "protein_g": 4.05
+              "id": "c37db57fb50df460",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 405.0,
+              "protein_g": 25.5
             }
           ],
           "total": {
@@ -8566,11 +8804,11 @@
             "soup_weight_g": 0
           },
           "score": {
-            "total": 0.60088165,
-            "acceptability": 0.95913854,
+            "total": 0.69650876,
+            "acceptability": 0.96977439,
             "eligible": true
           },
-          "has_estimated_prices": true
+          "has_estimated_prices": false
         },
         {
           "title": "Asian-style sliced tofu stir-fry + Rice",
@@ -8651,7 +8889,7 @@
           },
           "score": {
             "total": 0.60088165,
-            "acceptability": 0.96977439,
+            "acceptability": 0.95913854,
             "eligible": true
           },
           "has_estimated_prices": true

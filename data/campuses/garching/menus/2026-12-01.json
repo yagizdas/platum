@@ -8,56 +8,34 @@
   "published": true,
   "source_url": "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_422_-de.html",
   "price_source_url": "https://tum-dev.github.io/eat-api/mensa-garching/2026/49.json",
-  "fetched_at": "2026-11-30T19:40:39.518654+00:00",
+  "fetched_at": "2026-12-02T03:21:42.332181+00:00",
   "warnings": [
-    "2 published dish(es) omitted: no unambiguous student price match."
+    "1 published dish(es) omitted: no unambiguous student price match."
   ],
   "omitted_dishes": [
     {
-      "name": "Kohlrabicremesuppe",
-      "station": "Tagessupe, Brot, Obst",
-      "station_raw": "Tagessupe, Brot, Obst",
+      "name": "Rindsbratwurst vom Grill (1 Stück)",
+      "station": "Fleisch",
+      "station_raw": "Fleisch",
       "markers": [
-        "f"
+        "R"
       ],
       "allergens": [
         "Gl",
-        "GlW",
-        "Mi"
-      ],
-      "additives": [],
-      "is_vegan": false,
-      "is_vegetarian": true,
-      "dietary_source": "official",
-      "source": "official",
-      "api_labels": [],
-      "price": {
-        "base_eur": 0,
-        "per_100g_eur": 0.9,
-        "source": "config"
-      },
-      "omission_reason": "unmatched_student_price"
-    },
-    {
-      "name": "Schokocreme mit Beeren",
-      "station": "Dessert (Glas)",
-      "station_raw": "Dessert (Glas)",
-      "markers": [
-        "f"
-      ],
-      "allergens": [
-        "Mi"
+        "GlW"
       ],
       "additives": [
-        "99"
+        "2",
+        "3",
+        "8"
       ],
       "is_vegan": false,
-      "is_vegetarian": true,
+      "is_vegetarian": false,
       "dietary_source": "official",
       "source": "official",
       "api_labels": [],
       "price": {
-        "base_eur": 0,
+        "base_eur": 1.0,
         "per_100g_eur": 0.9,
         "source": "config"
       },
@@ -91,41 +69,6 @@
       "price": {
         "base_eur": 0.0,
         "per_100g_eur": 0.9,
-        "source": "eat-api"
-      },
-      "campus": "garching",
-      "counter_policy": "published_stations"
-    },
-    {
-      "name": "Pizza Pollo (mit Hähnchenbrustfilet)",
-      "station": "Pizza",
-      "station_raw": "Pizza",
-      "markers": [],
-      "allergens": [
-        "Gl",
-        "GlG",
-        "GlW",
-        "Mi",
-        "So"
-      ],
-      "additives": [],
-      "is_vegan": false,
-      "is_vegetarian": false,
-      "dietary_source": "official",
-      "source": "official",
-      "api_labels": [
-        "BARLEY",
-        "CEREAL",
-        "GLUTEN",
-        "LACTOSE",
-        "MEAT",
-        "MILK",
-        "SOY",
-        "WHEAT"
-      ],
-      "price": {
-        "base_eur": 5.0,
-        "per_100g_eur": 0,
         "source": "eat-api"
       },
       "campus": "garching",
@@ -295,6 +238,70 @@
       ],
       "price": {
         "base_eur": 1.0,
+        "per_100g_eur": 0.9,
+        "source": "eat-api"
+      },
+      "campus": "garching",
+      "counter_policy": "published_stations"
+    },
+    {
+      "name": "Kohlrabicremesuppe",
+      "station": "Tagessupe, Brot, Obst",
+      "station_raw": "Tagessupe, Brot, Obst",
+      "markers": [
+        "f"
+      ],
+      "allergens": [
+        "Gl",
+        "GlW",
+        "Mi"
+      ],
+      "additives": [],
+      "is_vegan": false,
+      "is_vegetarian": true,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [
+        "CEREAL",
+        "GLUTEN",
+        "LACTOSE",
+        "MILK",
+        "VEGETARIAN",
+        "WHEAT"
+      ],
+      "price": {
+        "base_eur": 0.0,
+        "per_100g_eur": 0.9,
+        "source": "eat-api"
+      },
+      "campus": "garching",
+      "counter_policy": "published_stations"
+    },
+    {
+      "name": "Schokocreme mit Beeren",
+      "station": "Dessert (Glas)",
+      "station_raw": "Dessert (Glas)",
+      "markers": [
+        "f"
+      ],
+      "allergens": [
+        "Mi"
+      ],
+      "additives": [
+        "99"
+      ],
+      "is_vegan": false,
+      "is_vegetarian": true,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [
+        "ALCOHOL",
+        "LACTOSE",
+        "MILK",
+        "VEGETARIAN"
+      ],
+      "price": {
+        "base_eur": 0.0,
         "per_100g_eur": 0.9,
         "source": "eat-api"
       },
