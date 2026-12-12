@@ -138,6 +138,15 @@ def test_pushes_publish_cached_data_without_model_access():
     assert workflow["jobs"]["publish"]["permissions"]["contents"] == "read"
 
 
+@pytest.mark.parametrize("filename", ["publish.yml", "daily.yml"])
+def test_rescoring_staging_does_not_replace_its_future_week_with_production(filename):
+    definition = _workflow(filename)
+    commands = "\n".join(step.get("run", "") for job in definition["jobs"].values() for step in job["steps"])
+    assert "cp data/week.json staging-source/data/week.json" not in commands
+    assert "cp -R data/campuses/. staging-source/data/campuses/" not in commands
+    assert 'for directory in menus proposals' in commands
+
+
 def test_generation_is_explicit_or_scheduled_and_deployments_share_a_lock():
     daily = _workflow("daily.yml")
     publish = _workflow("publish.yml")

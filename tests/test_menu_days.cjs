@@ -25,10 +25,13 @@ test('no default ever selects a past day, even in an expired index',()=>{
   assert.equal(validWeek(data,now,'2026-11-02'),true);
   assert.equal(validWeek(data,now,'2026-10-30'),true); // explicit history can be outside the current strip
 });
-test('a future week is allowed and dates are sorted before choosing',()=>{
-  const data=index();data.days=data.days.filter(d=>d.date>='2026-11-09').reverse();data.week_start='2026-11-09';
-  assert(validWeek(data,new Date('2026-11-07T10:00:00Z')));
-  assert.equal(defaultMenuDay(data,new Date('2026-11-07T10:00:00Z')).date,'2026-11-09');
+test('weekend before a week whose week_start is in the future selects Monday first',()=>{
+  const dates=['2026-12-14','2026-12-15','2026-12-16','2026-12-17','2026-12-18'];
+  const data={schema_version:2,generated_on:'2026-12-14',week_start:dates[0],valid_through:dates.at(-1),lunch_cutoff:'14:30',
+    days:[...dates].reverse().map(date=>({date,state:'open',file:'data/days/'+date+'.json'}))};
+  const saturday=new Date('2026-12-12T10:00:00Z');
+  assert(validWeek(data,saturday));
+  assert.equal(defaultMenuDay(data,saturday).date,'2026-12-14');
 });
 test('closed days are skipped and an exhausted week has no fallback meal',()=>{
   const data=index();data.days.find(d=>d.date==='2026-11-06').state='closed';

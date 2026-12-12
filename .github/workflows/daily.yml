@@ -73,11 +73,16 @@ jobs:
           python rescore_cached.py
           cp data/{dish_cache.json,pairing_cache.json} staging-source/data/
           cp -R data/{menus,proposals} staging-source/data/
-          cp data/week.json staging-source/data/week.json
-          if [[ -d data/campuses ]]; then
-            mkdir -p staging-source/data/campuses
-            cp -R data/campuses/. staging-source/data/campuses/
-          fi
+          # Keep staging's public week index: it can intentionally point at the
+          # upcoming week while production still points at the week just ended.
+          for campus in data/campuses/*; do
+            [[ -d "$campus" ]] || continue
+            target="staging-source/$campus"
+            mkdir -p "$target"
+            for directory in menus proposals; do
+              [[ -d "$campus/$directory" ]] && cp -R "$campus/$directory" "$target/"
+            done
+          done
           (cd staging-source && python rescore_cached.py)
       - name: Package only public static files
         id: package
