@@ -38,7 +38,11 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           if [[ "${{ github.event.schedule }}" == '30 6 * * 1-5' ]]; then
-            python weekly_batch.py --campus all --current-week --refresh
+            if [[ "$(TZ=Europe/Berlin date +%u)" -ge 6 ]]; then
+              echo 'Skipping the delayed weekday refresh on the Berlin weekend.'
+            else
+              python weekly_batch.py --campus all --current-week --refresh
+            fi
           elif [[ "${{ github.event.schedule }}" == '30 12,13 * * 5' ]] &&
                [[ "$(TZ=Europe/Berlin date +%H:%M)" != '14:30' ]]; then
             echo 'Skipping the inactive daylight-saving offset.'

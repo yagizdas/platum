@@ -125,10 +125,15 @@ def run_batch(monday, config, *, root=ROOT, scraper=scrape_week, tagger=tag_menu
         else:
             for day, payload in days.items():
                 write_json(data / 'days' / f'{day}.json', payload)
-            write_json(data / 'menu.json', menus[dates[0]])
-            current = today(config).isoformat()
-            write_json(data / 'today.json', days.get(current, days[dates[0]]))
-            write_json(data / 'week.json', index)
+            public_index = read_json(data / 'week.json', {})
+            if public_index.get('week_start', '') > dates[0]:
+                print(f'{monday}: retaining later public batch starting '
+                      f'{public_index["week_start"]}.')
+            else:
+                write_json(data / 'menu.json', menus[dates[0]])
+                current = today(config).isoformat()
+                write_json(data / 'today.json', days.get(current, days[dates[0]]))
+                write_json(data / 'week.json', index)
     write_json(data / 'batches' / f'{monday}.json',
                {'complete': not errors, 'dates': dates, 'errors': errors})
     for error in errors:

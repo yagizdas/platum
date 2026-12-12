@@ -55,6 +55,23 @@ def test_current_week_rewrites_today_to_the_actual_run_date(tmp_path, config, fi
     assert read_json(tmp_path / 'data/today.json')['date'] == '2026-12-03'
 
 
+def test_late_current_week_refresh_keeps_next_weeks_public_index(tmp_path, config, fixture_menu):
+    monday, menus, proposer = batch_fixture(tmp_path, fixture_menu)
+    public = {
+        'week.json': {'week_start': '2026-12-07', 'days': [{'date': '2026-12-07'}]},
+        'today.json': {'date': '2026-12-07'},
+        'menu.json': {'date': '2026-12-07', 'dishes': []},
+    }
+    for filename, payload in public.items():
+        write_json(tmp_path / 'data' / filename, payload)
+
+    assert run_batch(monday, config, root=tmp_path, scraper=Mock(return_value=menus),
+                     tagger=Mock(), proposer=proposer, refresh=True)
+
+    for filename, payload in public.items():
+        assert read_json(tmp_path / 'data' / filename) == payload
+
+
 def test_missing_source_date_preserves_public_batch_and_sunday_can_retry(tmp_path, config, fixture_menu):
     monday, menus, proposer = batch_fixture(tmp_path, fixture_menu)
     old = {'week_start': '2026-11-23', 'days': []}
