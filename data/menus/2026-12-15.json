@@ -8,12 +8,12 @@
   "published": true,
   "source_url": "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_421_-de.html",
   "price_source_url": "https://tum-dev.github.io/eat-api/mensa-arcisstr/2026/51.json",
-  "fetched_at": "2026-12-11T19:54:48.342190+00:00",
+  "fetched_at": "2026-12-15T02:27:25.547105+00:00",
   "warnings": [],
   "omitted_dishes": [],
   "dishes": [
     {
-      "name": "Lasagne Bolognese",
+      "name": "Pasta Bolognese",
       "station": "Pasta",
       "station_raw": "Pasta",
       "markers": [
@@ -22,25 +22,54 @@
       "allergens": [
         "Gl",
         "GlW",
-        "Mi"
+        "Sl"
       ],
       "additives": [],
       "is_vegan": false,
       "is_vegetarian": false,
       "dietary_source": "official",
       "source": "official",
-      "api_labels": [
-        "BEEF",
-        "CEREAL",
-        "GLUTEN",
-        "LACTOSE",
-        "MEAT",
-        "MILK",
-        "WHEAT"
-      ],
+      "api_labels": [],
       "price": {
         "base_eur": 1.0,
         "per_100g_eur": 0.9,
+        "source": "config"
+      },
+      "campus": "arcisstr",
+      "counter_policy": "none"
+    },
+    {
+      "name": "Pizza Funghi mit frischen Champignons",
+      "station": "Pizza",
+      "station_raw": "Pizza",
+      "markers": [
+        "f"
+      ],
+      "allergens": [
+        "Gl",
+        "GlG",
+        "GlW",
+        "Mi",
+        "So"
+      ],
+      "additives": [],
+      "is_vegan": false,
+      "is_vegetarian": true,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [
+        "BARLEY",
+        "CEREAL",
+        "GLUTEN",
+        "LACTOSE",
+        "MILK",
+        "SOY",
+        "VEGETARIAN",
+        "WHEAT"
+      ],
+      "price": {
+        "base_eur": 4.5,
+        "per_100g_eur": 0,
         "source": "eat-api"
       },
       "campus": "arcisstr",
@@ -85,6 +114,34 @@
       "counter_policy": "none"
     },
     {
+      "name": "Gebratener Wildschweinrücken (1 Scheibe) in Preiselbeer- Pfefferrahmsauce",
+      "station": "Grill",
+      "station_raw": "Grill",
+      "markers": [],
+      "allergens": [
+        "Gl",
+        "GlW",
+        "Mi",
+        "Sw"
+      ],
+      "additives": [
+        "5",
+        "99"
+      ],
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [],
+      "price": {
+        "base_eur": 1.0,
+        "per_100g_eur": 0.9,
+        "source": "config"
+      },
+      "campus": "arcisstr",
+      "counter_policy": "none"
+    },
+    {
       "name": "Zartweizen mit Kürbis, Lauch und Kräutern",
       "station": "Studitopf",
       "station_raw": "Studitopf",
@@ -116,7 +173,37 @@
       "counter_policy": "none"
     },
     {
-      "name": "Kartoffel-Zucchini-Auflauf mit Paprikasauce",
+      "name": "Türkische Linsensuppe mit Kreuzkümmel",
+      "station": "Unspecified",
+      "station_raw": "",
+      "markers": [
+        "f"
+      ],
+      "allergens": [
+        "Mi",
+        "Sl"
+      ],
+      "additives": [],
+      "is_vegan": false,
+      "is_vegetarian": true,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [
+        "CELERY",
+        "LACTOSE",
+        "MILK",
+        "VEGETARIAN"
+      ],
+      "price": {
+        "base_eur": 0.0,
+        "per_100g_eur": 0.33,
+        "source": "eat-api"
+      },
+      "campus": "arcisstr",
+      "counter_policy": "none"
+    },
+    {
+      "name": "Kartoffel-Zucchini-Auflauf mit Sauerrahmdip",
       "station": "Vegetarisch/fleischlos",
       "station_raw": "Vegetarisch/fleischlos",
       "markers": [
@@ -125,10 +212,14 @@
       "allergens": [
         "Ei",
         "Gl",
+        "GlH",
         "GlW",
-        "Mi"
+        "Mi",
+        "So"
       ],
-      "additives": [],
+      "additives": [
+        "1"
+      ],
       "is_vegan": false,
       "is_vegetarian": true,
       "dietary_source": "official",
@@ -136,9 +227,12 @@
       "api_labels": [
         "CEREAL",
         "CHICKEN_EGGS",
+        "DYESTUFF",
         "GLUTEN",
         "LACTOSE",
         "MILK",
+        "OAT",
+        "SOY",
         "VEGETARIAN",
         "WHEAT"
       ],
@@ -238,19 +332,19 @@
       "counter_policy": "none"
     },
     {
-      "name": "Panna Cotta mit Amarettini",
+      "name": "\"Nussbecher\" mit Walnussmousse und Amarettini",
       "station": "Dessert (Glas)",
       "station_raw": "Dessert (Glas)",
       "markers": [],
       "allergens": [
-        "Ei",
+        "En",
         "Gl",
-        "GlW",
+        "GlG",
         "Mi",
-        "Sw"
+        "Sc",
+        "ScW"
       ],
       "additives": [
-        "5",
         "14"
       ],
       "is_vegan": false,
@@ -258,16 +352,17 @@
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
+        "BARLEY",
         "CEREAL",
-        "CHICKEN_EGGS",
         "GELATIN",
         "GLUTEN",
         "LACTOSE",
         "MEAT",
         "MILK",
-        "SULFITES",
-        "SULPHURS",
-        "WHEAT"
+        "PEANUTS",
+        "SHELLFISH",
+        "SHELL_FRUITS",
+        "WALNUTS"
       ],
       "price": {
         "base_eur": 1.0,

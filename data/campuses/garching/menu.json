@@ -8,36 +8,9 @@
   "published": true,
   "source_url": "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_422_-de.html",
   "price_source_url": "https://tum-dev.github.io/eat-api/mensa-garching/2026/51.json",
-  "fetched_at": "2026-12-11T19:55:40.245015+00:00",
-  "warnings": [
-    "1 published dish(es) omitted: no unambiguous student price match."
-  ],
-  "omitted_dishes": [
-    {
-      "name": "Erbsensuppe",
-      "station": "Tagessupe, Brot, Obst",
-      "station_raw": "Tagessupe, Brot, Obst",
-      "markers": [
-        "v"
-      ],
-      "allergens": [
-        "Gl",
-        "GlW"
-      ],
-      "additives": [],
-      "is_vegan": true,
-      "is_vegetarian": true,
-      "dietary_source": "official",
-      "source": "official",
-      "api_labels": [],
-      "price": {
-        "base_eur": 0,
-        "per_100g_eur": 0.9,
-        "source": "config"
-      },
-      "omission_reason": "unmatched_student_price"
-    }
-  ],
+  "fetched_at": "2026-12-15T02:27:43.551185+00:00",
+  "warnings": [],
+  "omitted_dishes": [],
   "dishes": [
     {
       "name": "Teigtaschen gefüllt mit Trüffel und Käse in Weißweinsauce",
@@ -229,6 +202,37 @@
       ],
       "price": {
         "base_eur": 1.0,
+        "per_100g_eur": 0.9,
+        "source": "eat-api"
+      },
+      "campus": "garching",
+      "counter_policy": "published_stations"
+    },
+    {
+      "name": "Erbsensuppe",
+      "station": "Tagessupe, Brot, Obst",
+      "station_raw": "Tagessupe, Brot, Obst",
+      "markers": [
+        "v"
+      ],
+      "allergens": [
+        "Gl",
+        "GlW"
+      ],
+      "additives": [],
+      "is_vegan": true,
+      "is_vegetarian": true,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [
+        "CEREAL",
+        "GLUTEN",
+        "VEGAN",
+        "VEGETARIAN",
+        "WHEAT"
+      ],
+      "price": {
+        "base_eur": 0.0,
         "per_100g_eur": 0.9,
         "source": "eat-api"
       },
