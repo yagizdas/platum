@@ -4,20 +4,18 @@
   "state": "open",
   "source": "official",
   "source_url": "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_422_-de.html",
-  "fetched_at": "2026-12-16T02:34:47.997055+00:00",
-  "warnings": [
-    "2 published dish(es) omitted: no unambiguous student price match."
-  ],
+  "fetched_at": "2026-12-16T17:30:16.388738+00:00",
+  "warnings": [],
   "campus": "garching",
   "schema_version": 2,
-  "menu_count": 6,
+  "menu_count": 8,
   "default_scoop_g": 150,
   "filtered_variants": {
     "bulk_no_pork": {
       "state": "ready",
       "plates": [
         {
-          "title": "Andalusian beef ragout + Fried smoked tofu + Spicy mushroom stew",
+          "title": "Andalusian beef ragout + Fried smoked tofu + Vegan chocolate mousse",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
@@ -25,7 +23,7 @@
           "stations": [
             "Fleisch",
             "Grill",
-            "Studitopf"
+            "Dessert (Glas)"
           ],
           "items": [
             {
@@ -98,62 +96,68 @@
               "protein_g": 25.5
             },
             {
-              "name": "Pikanter Pilztopf mit Kartoffeln und Kraut",
-              "name_en": "Spicy mushroom stew with potatoes and cabbage",
-              "station": "Studitopf",
+              "name": "Veganes Mousse au chocolat mit Mango",
+              "name_en": "Vegan chocolate mousse with mango",
+              "station": "Dessert (Glas)",
               "counters": [
-                "Studitopf"
+                "Dessert (Glas)"
               ],
-              "role": "main",
+              "role": "dessert",
               "texture": "saucy",
               "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 50,
+              "unit": "piece",
+              "weight_g": 125.0,
+              "price_cents": 113,
               "is_vegan": true,
               "markers": [
                 "v"
               ],
-              "allergens": [],
+              "allergens": [
+                "Gl",
+                "GlH",
+                "So"
+              ],
               "additives": [],
               "standing": false,
               "diet": "vegan",
               "meat_types": [],
-              "id": "c800cd1420a29a9e",
-              "serving": "1 scoop",
+              "id": "d5d060b2ca67b242",
+              "serving": "1 piece",
               "price_source": "eat-api",
-              "kcal": 108.0,
-              "protein_g": 3.15
+              "kcal": 243.75,
+              "protein_g": 3.12
             }
           ],
           "total": {
-            "price_cents": 825,
-            "price_eur": 8.25,
-            "weight_g": 900,
-            "kcal": 1045.5,
-            "protein_g": 80.4,
-            "carbs_g": 52.5,
-            "fat_g": 56.85,
-            "non_soup_weight_g": 900,
-            "soup_weight_g": 0
+            "price_cents": 888,
+            "price_eur": 8.88,
+            "weight_g": 875.0,
+            "kcal": 1181.25,
+            "protein_g": 80.38,
+            "carbs_g": 67.0,
+            "fat_g": 66.22,
+            "non_soup_weight_g": 875.0,
+            "soup_weight_g": 0.0
           },
           "score": {
-            "kcal": 18.806006242920418,
-            "protein": 14.236979124545162,
-            "price": 2.0532661693335,
-            "total": 35.0963
+            "kcal": 21.247819105164748,
+            "protein": 14.232552203175587,
+            "price": 2.21006104044624,
+            "total": 37.6904
           },
           "has_estimated_prices": false
         },
         {
-          "title": "Pasta + Red vegetable curry",
+          "title": "Pasta + Red vegetable curry + Spicy mushroom stew + Cream of mushroom soup",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
           "counters": [],
           "stations": [
             "Pasta",
-            "Wok"
+            "Wok",
+            "Studitopf",
+            "Tagessupe, Brot, Obst"
           ],
           "items": [
             {
@@ -197,10 +201,10 @@
               ],
               "role": "main",
               "texture": "saucy",
-              "count": 3,
+              "count": 2,
               "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
+              "weight_g": 300,
+              "price_cents": 270,
               "is_vegan": true,
               "markers": [
                 "v"
@@ -213,28 +217,92 @@
               "diet": "vegan",
               "meat_types": [],
               "id": "f43fe529449c1eb7",
-              "serving": "3 scoops",
+              "serving": "2 scoops",
               "price_source": "eat-api",
-              "kcal": 517.5,
-              "protein_g": 11.25
+              "kcal": 345.0,
+              "protein_g": 7.5
+            },
+            {
+              "name": "Pikanter Pilztopf mit Kartoffeln und Kraut",
+              "name_en": "Spicy mushroom stew with potatoes and cabbage",
+              "station": "Studitopf",
+              "counters": [
+                "Studitopf"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 50,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "c800cd1420a29a9e",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 108.0,
+              "protein_g": 3.15
+            },
+            {
+              "name": "Champignoncremesuppe",
+              "name_en": "Cream of mushroom soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Mi",
+                "Sw"
+              ],
+              "additives": [
+                "5",
+                "99"
+              ],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "3de889330f5bf56a",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 97.5,
+              "protein_g": 2.25
             }
           ],
           "total": {
-            "price_cents": 810,
-            "price_eur": 8.1,
-            "weight_g": 900,
-            "kcal": 1125.0,
-            "protein_g": 31.5,
-            "carbs_g": 135.0,
-            "fat_g": 47.25,
+            "price_cents": 860,
+            "price_eur": 8.6,
+            "weight_g": 1050,
+            "kcal": 1158.0,
+            "protein_g": 33.15,
+            "carbs_g": 144.0,
+            "fat_g": 46.65,
             "non_soup_weight_g": 900,
-            "soup_weight_g": 0
+            "soup_weight_g": 150
           },
           "score": {
-            "kcal": 20.236018195395,
-            "protein": 5.577920925661351,
-            "price": 2.0159340571638,
-            "total": 27.8299
+            "kcal": 20.82960806245992,
+            "protein": 5.870097736053134,
+            "price": 2.1403744310628,
+            "total": 28.8401
           },
           "has_estimated_prices": false
         },
@@ -334,14 +402,16 @@
           "has_estimated_prices": false
         },
         {
-          "title": "Andalusian beef ragout + Pasta",
+          "title": "Andalusian beef ragout + Pasta + Red vegetable curry + Vegan chocolate mousse",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
           "counters": [],
           "stations": [
             "Fleisch",
-            "Pasta"
+            "Pasta",
+            "Wok",
+            "Dessert (Glas)"
           ],
           "items": [
             {
@@ -390,10 +460,10 @@
               ],
               "role": "main",
               "texture": "saucy",
-              "count": 2,
+              "count": 1,
               "unit": "scoop",
-              "weight_g": 300,
-              "price_cents": 270,
+              "weight_g": 150,
+              "price_cents": 135,
               "is_vegan": true,
               "markers": [
                 "v"
@@ -408,73 +478,10 @@
               "diet": "vegan",
               "meat_types": [],
               "id": "ced448cdc5e4640f",
-              "serving": "2 scoops",
+              "serving": "1 scoop",
               "price_source": "eat-api",
-              "kcal": 405.0,
-              "protein_g": 13.5
-            }
-          ],
-          "total": {
-            "price_cents": 775,
-            "price_eur": 7.75,
-            "weight_g": 750,
-            "kcal": 967.5,
-            "protein_g": 65.25,
-            "carbs_g": 86.25,
-            "fat_g": 39.6,
-            "non_soup_weight_g": 750,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "kcal": 17.4029756480397,
-            "protein": 11.554264774584226,
-            "price": 1.9288257954345,
-            "total": 30.8861
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Fried smoked tofu + Red vegetable curry",
-          "reason": null,
-          "picked_by": "mmr",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Grill",
-            "Wok"
-          ],
-          "items": [
-            {
-              "name": "Gebratener Räuchertofu mit Gemüse (scharf)",
-              "name_en": "Fried smoked tofu with spicy vegetables",
-              "station": "Grill",
-              "counters": [
-                "Grill"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 3,
-              "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "So"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "4c2d3896cbaef87e",
-              "serving": "3 scoops",
-              "price_source": "eat-api",
-              "kcal": 562.5,
-              "protein_g": 38.25
+              "kcal": 202.5,
+              "protein_g": 6.75
             },
             {
               "name": "Rotes Gemüsecurry",
@@ -485,10 +492,10 @@
               ],
               "role": "main",
               "texture": "saucy",
-              "count": 3,
+              "count": 1,
               "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
+              "weight_g": 150,
+              "price_cents": 135,
               "is_vegan": true,
               "markers": [
                 "v"
@@ -501,28 +508,226 @@
               "diet": "vegan",
               "meat_types": [],
               "id": "f43fe529449c1eb7",
-              "serving": "3 scoops",
+              "serving": "1 scoop",
               "price_source": "eat-api",
-              "kcal": 517.5,
-              "protein_g": 11.25
+              "kcal": 172.5,
+              "protein_g": 3.75
+            },
+            {
+              "name": "Veganes Mousse au chocolat mit Mango",
+              "name_en": "Vegan chocolate mousse with mango",
+              "station": "Dessert (Glas)",
+              "counters": [
+                "Dessert (Glas)"
+              ],
+              "role": "dessert",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 125.0,
+              "price_cents": 113,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlH",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "d5d060b2ca67b242",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 243.75,
+              "protein_g": 3.12
             }
           ],
           "total": {
-            "price_cents": 810,
-            "price_eur": 8.1,
-            "weight_g": 900,
-            "kcal": 1080.0,
-            "protein_g": 49.5,
-            "carbs_g": 63.0,
-            "fat_g": 67.5,
-            "non_soup_weight_g": 900,
-            "soup_weight_g": 0
+            "price_cents": 888,
+            "price_eur": 8.88,
+            "weight_g": 875.0,
+            "kcal": 1181.25,
+            "protein_g": 65.38,
+            "carbs_g": 94.0,
+            "fat_g": 59.48,
+            "non_soup_weight_g": 875.0,
+            "soup_weight_g": 0.0
           },
           "score": {
-            "kcal": 19.4265774675792,
-            "protein": 8.76530431175355,
-            "price": 2.0159340571638,
-            "total": 30.2078
+            "kcal": 21.247819105164748,
+            "protein": 11.576399381432088,
+            "price": 2.21006104044624,
+            "total": 35.0343
+          },
+          "has_estimated_prices": false
+        },
+        {
+          "title": "Andalusian beef ragout + Spicy mushroom stew + Vegan chocolate mousse + Cream of mushroom soup",
+          "reason": null,
+          "picked_by": "mmr",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Fleisch",
+            "Studitopf",
+            "Dessert (Glas)",
+            "Tagessupe, Brot, Obst"
+          ],
+          "items": [
+            {
+              "name": "Andalusisches Rinderragout",
+              "name_en": "Andalusian beef ragout",
+              "station": "Fleisch",
+              "counters": [
+                "Fleisch"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 3,
+              "unit": "scoop",
+              "weight_g": 450,
+              "price_cents": 505,
+              "is_vegan": false,
+              "markers": [
+                "R"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Sw"
+              ],
+              "additives": [
+                "5",
+                "99"
+              ],
+              "standing": false,
+              "diet": "meat",
+              "meat_types": [
+                "beef"
+              ],
+              "id": "1df16615b773e5ee",
+              "serving": "3 scoops",
+              "price_source": "eat-api",
+              "kcal": 562.5,
+              "protein_g": 51.75
+            },
+            {
+              "name": "Pikanter Pilztopf mit Kartoffeln und Kraut",
+              "name_en": "Spicy mushroom stew with potatoes and cabbage",
+              "station": "Studitopf",
+              "counters": [
+                "Studitopf"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 99,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "c800cd1420a29a9e",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 216.0,
+              "protein_g": 6.3
+            },
+            {
+              "name": "Veganes Mousse au chocolat mit Mango",
+              "name_en": "Vegan chocolate mousse with mango",
+              "station": "Dessert (Glas)",
+              "counters": [
+                "Dessert (Glas)"
+              ],
+              "role": "dessert",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 125.0,
+              "price_cents": 113,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlH",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "d5d060b2ca67b242",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 243.75,
+              "protein_g": 3.12
+            },
+            {
+              "name": "Champignoncremesuppe",
+              "name_en": "Cream of mushroom soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Mi",
+                "Sw"
+              ],
+              "additives": [
+                "5",
+                "99"
+              ],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "3de889330f5bf56a",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 97.5,
+              "protein_g": 2.25
+            }
+          ],
+          "total": {
+            "price_cents": 852,
+            "price_eur": 8.52,
+            "weight_g": 1025.0,
+            "kcal": 1119.75,
+            "protein_g": 63.42,
+            "carbs_g": 84.25,
+            "fat_g": 58.12,
+            "non_soup_weight_g": 875.0,
+            "soup_weight_g": 150.0
+          },
+          "score": {
+            "kcal": 20.14158344381649,
+            "protein": 11.231099514605432,
+            "price": 2.12046397123896,
+            "total": 33.4931
           },
           "has_estimated_prices": false
         }
@@ -537,14 +742,15 @@
       "state": "ready",
       "plates": [
         {
-          "title": "Fried smoked tofu + Pasta",
+          "title": "Fried smoked tofu + Pasta + Vegan chocolate mousse",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
           "counters": [],
           "stations": [
             "Grill",
-            "Pasta"
+            "Pasta",
+            "Dessert (Glas)"
           ],
           "items": [
             {
@@ -588,10 +794,10 @@
               ],
               "role": "main",
               "texture": "saucy",
-              "count": 3,
+              "count": 2,
               "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
+              "weight_g": 300,
+              "price_cents": 270,
               "is_vegan": true,
               "markers": [
                 "v"
@@ -606,33 +812,65 @@
               "diet": "vegan",
               "meat_types": [],
               "id": "ced448cdc5e4640f",
-              "serving": "3 scoops",
+              "serving": "2 scoops",
               "price_source": "eat-api",
-              "kcal": 607.5,
-              "protein_g": 20.25
+              "kcal": 405.0,
+              "protein_g": 13.5
+            },
+            {
+              "name": "Veganes Mousse au chocolat mit Mango",
+              "name_en": "Vegan chocolate mousse with mango",
+              "station": "Dessert (Glas)",
+              "counters": [
+                "Dessert (Glas)"
+              ],
+              "role": "dessert",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 125.0,
+              "price_cents": 113,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlH",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "d5d060b2ca67b242",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 243.75,
+              "protein_g": 3.12
             }
           ],
           "total": {
-            "price_cents": 810,
-            "price_eur": 8.1,
-            "weight_g": 900,
-            "kcal": 1170.0,
-            "protein_g": 58.5,
-            "carbs_g": 126.0,
-            "fat_g": 47.25,
-            "non_soup_weight_g": 900,
-            "soup_weight_g": 0
+            "price_cents": 788,
+            "price_eur": 7.88,
+            "weight_g": 875.0,
+            "kcal": 1211.25,
+            "protein_g": 54.88,
+            "carbs_g": 121.75,
+            "fat_g": 55.88,
+            "non_soup_weight_g": 875.0,
+            "soup_weight_g": 0.0
           },
           "score": {
-            "kcal": 21.0454589232108,
-            "protein": 10.35899600479965,
-            "price": 2.0159340571638,
-            "total": 33.4204
+            "kcal": 21.787446257041946,
+            "protein": 9.717092406211638,
+            "price": 1.96118029264824,
+            "total": 33.4657
           },
           "has_estimated_prices": false
         },
         {
-          "title": "Fried smoked tofu + Red vegetable curry + Spicy mushroom stew",
+          "title": "Fried smoked tofu + Red vegetable curry + Spicy mushroom stew + Cream of mushroom soup",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
@@ -640,7 +878,8 @@
           "stations": [
             "Grill",
             "Wok",
-            "Studitopf"
+            "Studitopf",
+            "Tagessupe, Brot, Obst"
           ],
           "items": [
             {
@@ -732,36 +971,74 @@
               "price_source": "eat-api",
               "kcal": 108.0,
               "protein_g": 3.15
+            },
+            {
+              "name": "Champignoncremesuppe",
+              "name_en": "Cream of mushroom soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Mi",
+                "Sw"
+              ],
+              "additives": [
+                "5",
+                "99"
+              ],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "3de889330f5bf56a",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 97.5,
+              "protein_g": 2.25
             }
           ],
           "total": {
-            "price_cents": 725,
-            "price_eur": 7.25,
-            "weight_g": 900,
-            "kcal": 1015.5,
-            "protein_g": 48.9,
-            "carbs_g": 65.25,
-            "fat_g": 60.0,
+            "price_cents": 860,
+            "price_eur": 8.6,
+            "weight_g": 1050,
+            "kcal": 1113.0,
+            "protein_g": 51.15,
+            "carbs_g": 72.0,
+            "fat_g": 66.9,
             "non_soup_weight_g": 900,
-            "soup_weight_g": 0
+            "soup_weight_g": 150
           },
           "score": {
-            "kcal": 18.26637909104322,
-            "protein": 8.659058198883809,
-            "price": 1.8043854215355002,
-            "total": 28.7298
+            "kcal": 20.02016733464412,
+            "protein": 9.057481122145335,
+            "price": 2.1403744310628,
+            "total": 31.218
           },
           "has_estimated_prices": false
         },
         {
-          "title": "Pasta + Red vegetable curry",
+          "title": "Pasta + Spicy mushroom stew + Vegan chocolate mousse + Cream of mushroom soup",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
           "counters": [],
           "stations": [
             "Pasta",
-            "Wok"
+            "Studitopf",
+            "Dessert (Glas)",
+            "Tagessupe, Brot, Obst"
           ],
           "items": [
             {
@@ -797,52 +1074,118 @@
               "protein_g": 20.25
             },
             {
-              "name": "Rotes Gemüsecurry",
-              "name_en": "Red vegetable curry",
-              "station": "Wok",
+              "name": "Pikanter Pilztopf mit Kartoffeln und Kraut",
+              "name_en": "Spicy mushroom stew with potatoes and cabbage",
+              "station": "Studitopf",
               "counters": [
-                "Wok"
+                "Studitopf"
               ],
               "role": "main",
               "texture": "saucy",
-              "count": 3,
+              "count": 2,
               "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
+              "weight_g": 300,
+              "price_cents": 99,
               "is_vegan": true,
               "markers": [
                 "v"
               ],
               "allergens": [],
-              "additives": [
-                "Kn"
-              ],
+              "additives": [],
               "standing": false,
               "diet": "vegan",
               "meat_types": [],
-              "id": "f43fe529449c1eb7",
-              "serving": "3 scoops",
+              "id": "c800cd1420a29a9e",
+              "serving": "2 scoops",
               "price_source": "eat-api",
-              "kcal": 517.5,
-              "protein_g": 11.25
+              "kcal": 216.0,
+              "protein_g": 6.3
+            },
+            {
+              "name": "Veganes Mousse au chocolat mit Mango",
+              "name_en": "Vegan chocolate mousse with mango",
+              "station": "Dessert (Glas)",
+              "counters": [
+                "Dessert (Glas)"
+              ],
+              "role": "dessert",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 125.0,
+              "price_cents": 113,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlH",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "d5d060b2ca67b242",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 243.75,
+              "protein_g": 3.12
+            },
+            {
+              "name": "Champignoncremesuppe",
+              "name_en": "Cream of mushroom soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 270,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Mi",
+                "Sw"
+              ],
+              "additives": [
+                "5",
+                "99"
+              ],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "3de889330f5bf56a",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 195.0,
+              "protein_g": 4.5
             }
           ],
           "total": {
-            "price_cents": 810,
-            "price_eur": 8.1,
-            "weight_g": 900,
-            "kcal": 1125.0,
-            "protein_g": 31.5,
-            "carbs_g": 135.0,
-            "fat_g": 47.25,
-            "non_soup_weight_g": 900,
-            "soup_weight_g": 0
+            "price_cents": 887,
+            "price_eur": 8.87,
+            "weight_g": 1175.0,
+            "kcal": 1262.25,
+            "protein_g": 34.17,
+            "carbs_g": 169.75,
+            "fat_g": 47.92,
+            "non_soup_weight_g": 875.0,
+            "soup_weight_g": 300.0
           },
           "score": {
-            "kcal": 20.236018195395,
-            "protein": 5.577920925661351,
-            "price": 2.0159340571638,
-            "total": 27.8299
+            "kcal": 22.704812415233192,
+            "protein": 6.0516015122056075,
+            "price": 2.20757223296826,
+            "total": 30.964
           },
           "has_estimated_prices": false
         },
@@ -973,15 +1316,15 @@
           "has_estimated_prices": false
         },
         {
-          "title": "Fried smoked tofu + Pasta + Spicy mushroom stew",
+          "title": "Fried smoked tofu + Red vegetable curry + Vegan chocolate mousse",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
           "counters": [],
           "stations": [
             "Grill",
-            "Pasta",
-            "Studitopf"
+            "Wok",
+            "Dessert (Glas)"
           ],
           "items": [
             {
@@ -1017,11 +1360,11 @@
               "protein_g": 38.25
             },
             {
-              "name": "Pasta mit Gemüsebolognese",
-              "name_en": "Pasta with vegetable bolognese",
-              "station": "Pasta",
+              "name": "Rotes Gemüsecurry",
+              "name_en": "Red vegetable curry",
+              "station": "Wok",
               "counters": [
-                "Pasta"
+                "Wok"
               ],
               "role": "main",
               "texture": "saucy",
@@ -1033,66 +1376,68 @@
               "markers": [
                 "v"
               ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Sl"
+              "allergens": [],
+              "additives": [
+                "Kn"
               ],
-              "additives": [],
               "standing": false,
               "diet": "vegan",
               "meat_types": [],
-              "id": "ced448cdc5e4640f",
+              "id": "f43fe529449c1eb7",
               "serving": "2 scoops",
               "price_source": "eat-api",
-              "kcal": 405.0,
-              "protein_g": 13.5
+              "kcal": 345.0,
+              "protein_g": 7.5
             },
             {
-              "name": "Pikanter Pilztopf mit Kartoffeln und Kraut",
-              "name_en": "Spicy mushroom stew with potatoes and cabbage",
-              "station": "Studitopf",
+              "name": "Veganes Mousse au chocolat mit Mango",
+              "name_en": "Vegan chocolate mousse with mango",
+              "station": "Dessert (Glas)",
               "counters": [
-                "Studitopf"
+                "Dessert (Glas)"
               ],
-              "role": "main",
+              "role": "dessert",
               "texture": "saucy",
               "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 50,
+              "unit": "piece",
+              "weight_g": 125.0,
+              "price_cents": 113,
               "is_vegan": true,
               "markers": [
                 "v"
               ],
-              "allergens": [],
+              "allergens": [
+                "Gl",
+                "GlH",
+                "So"
+              ],
               "additives": [],
               "standing": false,
               "diet": "vegan",
               "meat_types": [],
-              "id": "c800cd1420a29a9e",
-              "serving": "1 scoop",
+              "id": "d5d060b2ca67b242",
+              "serving": "1 piece",
               "price_source": "eat-api",
-              "kcal": 108.0,
-              "protein_g": 3.15
+              "kcal": 243.75,
+              "protein_g": 3.12
             }
           ],
           "total": {
-            "price_cents": 725,
-            "price_eur": 7.25,
-            "weight_g": 900,
-            "kcal": 1075.5,
-            "protein_g": 54.9,
-            "carbs_g": 107.25,
-            "fat_g": 46.5,
-            "non_soup_weight_g": 900,
-            "soup_weight_g": 0
+            "price_cents": 788,
+            "price_eur": 7.88,
+            "weight_g": 875.0,
+            "kcal": 1151.25,
+            "protein_g": 48.88,
+            "carbs_g": 79.75,
+            "fat_g": 69.38,
+            "non_soup_weight_g": 875.0,
+            "soup_weight_g": 0.0
           },
           "score": {
-            "kcal": 19.34563339479762,
-            "protein": 9.721519327581209,
-            "price": 1.8043854215355002,
-            "total": 30.8715
+            "kcal": 20.70819195328755,
+            "protein": 8.654631277514238,
+            "price": 1.96118029264824,
+            "total": 31.324
           },
           "has_estimated_prices": false
         }
@@ -1107,14 +1452,15 @@
       "state": "ready",
       "plates": [
         {
-          "title": "Fried smoked tofu + Pasta",
+          "title": "Fried smoked tofu + Pasta + Vegan chocolate mousse",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
           "counters": [],
           "stations": [
             "Grill",
-            "Pasta"
+            "Pasta",
+            "Dessert (Glas)"
           ],
           "items": [
             {
@@ -1158,10 +1504,10 @@
               ],
               "role": "main",
               "texture": "saucy",
-              "count": 3,
+              "count": 2,
               "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
+              "weight_g": 300,
+              "price_cents": 270,
               "is_vegan": true,
               "markers": [
                 "v"
@@ -1176,33 +1522,65 @@
               "diet": "vegan",
               "meat_types": [],
               "id": "ced448cdc5e4640f",
-              "serving": "3 scoops",
+              "serving": "2 scoops",
               "price_source": "eat-api",
-              "kcal": 607.5,
-              "protein_g": 20.25
+              "kcal": 405.0,
+              "protein_g": 13.5
+            },
+            {
+              "name": "Veganes Mousse au chocolat mit Mango",
+              "name_en": "Vegan chocolate mousse with mango",
+              "station": "Dessert (Glas)",
+              "counters": [
+                "Dessert (Glas)"
+              ],
+              "role": "dessert",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 125.0,
+              "price_cents": 113,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlH",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "d5d060b2ca67b242",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 243.75,
+              "protein_g": 3.12
             }
           ],
           "total": {
-            "price_cents": 810,
-            "price_eur": 8.1,
-            "weight_g": 900,
-            "kcal": 1170.0,
-            "protein_g": 58.5,
-            "carbs_g": 126.0,
-            "fat_g": 47.25,
-            "non_soup_weight_g": 900,
-            "soup_weight_g": 0
+            "price_cents": 788,
+            "price_eur": 7.88,
+            "weight_g": 875.0,
+            "kcal": 1211.25,
+            "protein_g": 54.88,
+            "carbs_g": 121.75,
+            "fat_g": 55.88,
+            "non_soup_weight_g": 875.0,
+            "soup_weight_g": 0.0
           },
           "score": {
-            "kcal": 21.0454589232108,
-            "protein": 10.35899600479965,
-            "price": 2.0159340571638,
-            "total": 33.4204
+            "kcal": 21.787446257041946,
+            "protein": 9.717092406211638,
+            "price": 1.96118029264824,
+            "total": 33.4657
           },
           "has_estimated_prices": false
         },
         {
-          "title": "Fried smoked tofu + Red vegetable curry + Spicy mushroom stew",
+          "title": "Fried smoked tofu + Red vegetable curry + Spicy mushroom stew + Cream of mushroom soup",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
@@ -1210,7 +1588,8 @@
           "stations": [
             "Grill",
             "Wok",
-            "Studitopf"
+            "Studitopf",
+            "Tagessupe, Brot, Obst"
           ],
           "items": [
             {
@@ -1302,36 +1681,74 @@
               "price_source": "eat-api",
               "kcal": 108.0,
               "protein_g": 3.15
+            },
+            {
+              "name": "Champignoncremesuppe",
+              "name_en": "Cream of mushroom soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Mi",
+                "Sw"
+              ],
+              "additives": [
+                "5",
+                "99"
+              ],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "3de889330f5bf56a",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 97.5,
+              "protein_g": 2.25
             }
           ],
           "total": {
-            "price_cents": 725,
-            "price_eur": 7.25,
-            "weight_g": 900,
-            "kcal": 1015.5,
-            "protein_g": 48.9,
-            "carbs_g": 65.25,
-            "fat_g": 60.0,
+            "price_cents": 860,
+            "price_eur": 8.6,
+            "weight_g": 1050,
+            "kcal": 1113.0,
+            "protein_g": 51.15,
+            "carbs_g": 72.0,
+            "fat_g": 66.9,
             "non_soup_weight_g": 900,
-            "soup_weight_g": 0
+            "soup_weight_g": 150
           },
           "score": {
-            "kcal": 18.26637909104322,
-            "protein": 8.659058198883809,
-            "price": 1.8043854215355002,
-            "total": 28.7298
+            "kcal": 20.02016733464412,
+            "protein": 9.057481122145335,
+            "price": 2.1403744310628,
+            "total": 31.218
           },
           "has_estimated_prices": false
         },
         {
-          "title": "Pasta + Red vegetable curry",
+          "title": "Pasta + Spicy mushroom stew + Vegan chocolate mousse + Cream of mushroom soup",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
           "counters": [],
           "stations": [
             "Pasta",
-            "Wok"
+            "Studitopf",
+            "Dessert (Glas)",
+            "Tagessupe, Brot, Obst"
           ],
           "items": [
             {
@@ -1367,52 +1784,118 @@
               "protein_g": 20.25
             },
             {
-              "name": "Rotes Gemüsecurry",
-              "name_en": "Red vegetable curry",
-              "station": "Wok",
+              "name": "Pikanter Pilztopf mit Kartoffeln und Kraut",
+              "name_en": "Spicy mushroom stew with potatoes and cabbage",
+              "station": "Studitopf",
               "counters": [
-                "Wok"
+                "Studitopf"
               ],
               "role": "main",
               "texture": "saucy",
-              "count": 3,
+              "count": 2,
               "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
+              "weight_g": 300,
+              "price_cents": 99,
               "is_vegan": true,
               "markers": [
                 "v"
               ],
               "allergens": [],
-              "additives": [
-                "Kn"
-              ],
+              "additives": [],
               "standing": false,
               "diet": "vegan",
               "meat_types": [],
-              "id": "f43fe529449c1eb7",
-              "serving": "3 scoops",
+              "id": "c800cd1420a29a9e",
+              "serving": "2 scoops",
               "price_source": "eat-api",
-              "kcal": 517.5,
-              "protein_g": 11.25
+              "kcal": 216.0,
+              "protein_g": 6.3
+            },
+            {
+              "name": "Veganes Mousse au chocolat mit Mango",
+              "name_en": "Vegan chocolate mousse with mango",
+              "station": "Dessert (Glas)",
+              "counters": [
+                "Dessert (Glas)"
+              ],
+              "role": "dessert",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 125.0,
+              "price_cents": 113,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlH",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "d5d060b2ca67b242",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 243.75,
+              "protein_g": 3.12
+            },
+            {
+              "name": "Champignoncremesuppe",
+              "name_en": "Cream of mushroom soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 270,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Mi",
+                "Sw"
+              ],
+              "additives": [
+                "5",
+                "99"
+              ],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "3de889330f5bf56a",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 195.0,
+              "protein_g": 4.5
             }
           ],
           "total": {
-            "price_cents": 810,
-            "price_eur": 8.1,
-            "weight_g": 900,
-            "kcal": 1125.0,
-            "protein_g": 31.5,
-            "carbs_g": 135.0,
-            "fat_g": 47.25,
-            "non_soup_weight_g": 900,
-            "soup_weight_g": 0
+            "price_cents": 887,
+            "price_eur": 8.87,
+            "weight_g": 1175.0,
+            "kcal": 1262.25,
+            "protein_g": 34.17,
+            "carbs_g": 169.75,
+            "fat_g": 47.92,
+            "non_soup_weight_g": 875.0,
+            "soup_weight_g": 300.0
           },
           "score": {
-            "kcal": 20.236018195395,
-            "protein": 5.577920925661351,
-            "price": 2.0159340571638,
-            "total": 27.8299
+            "kcal": 22.704812415233192,
+            "protein": 6.0516015122056075,
+            "price": 2.20757223296826,
+            "total": 30.964
           },
           "has_estimated_prices": false
         },
@@ -1543,15 +2026,15 @@
           "has_estimated_prices": false
         },
         {
-          "title": "Fried smoked tofu + Pasta + Spicy mushroom stew",
+          "title": "Fried smoked tofu + Red vegetable curry + Vegan chocolate mousse",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
           "counters": [],
           "stations": [
             "Grill",
-            "Pasta",
-            "Studitopf"
+            "Wok",
+            "Dessert (Glas)"
           ],
           "items": [
             {
@@ -1587,11 +2070,11 @@
               "protein_g": 38.25
             },
             {
-              "name": "Pasta mit Gemüsebolognese",
-              "name_en": "Pasta with vegetable bolognese",
-              "station": "Pasta",
+              "name": "Rotes Gemüsecurry",
+              "name_en": "Red vegetable curry",
+              "station": "Wok",
               "counters": [
-                "Pasta"
+                "Wok"
               ],
               "role": "main",
               "texture": "saucy",
@@ -1603,66 +2086,68 @@
               "markers": [
                 "v"
               ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Sl"
+              "allergens": [],
+              "additives": [
+                "Kn"
               ],
-              "additives": [],
               "standing": false,
               "diet": "vegan",
               "meat_types": [],
-              "id": "ced448cdc5e4640f",
+              "id": "f43fe529449c1eb7",
               "serving": "2 scoops",
               "price_source": "eat-api",
-              "kcal": 405.0,
-              "protein_g": 13.5
+              "kcal": 345.0,
+              "protein_g": 7.5
             },
             {
-              "name": "Pikanter Pilztopf mit Kartoffeln und Kraut",
-              "name_en": "Spicy mushroom stew with potatoes and cabbage",
-              "station": "Studitopf",
+              "name": "Veganes Mousse au chocolat mit Mango",
+              "name_en": "Vegan chocolate mousse with mango",
+              "station": "Dessert (Glas)",
               "counters": [
-                "Studitopf"
+                "Dessert (Glas)"
               ],
-              "role": "main",
+              "role": "dessert",
               "texture": "saucy",
               "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 50,
+              "unit": "piece",
+              "weight_g": 125.0,
+              "price_cents": 113,
               "is_vegan": true,
               "markers": [
                 "v"
               ],
-              "allergens": [],
+              "allergens": [
+                "Gl",
+                "GlH",
+                "So"
+              ],
               "additives": [],
               "standing": false,
               "diet": "vegan",
               "meat_types": [],
-              "id": "c800cd1420a29a9e",
-              "serving": "1 scoop",
+              "id": "d5d060b2ca67b242",
+              "serving": "1 piece",
               "price_source": "eat-api",
-              "kcal": 108.0,
-              "protein_g": 3.15
+              "kcal": 243.75,
+              "protein_g": 3.12
             }
           ],
           "total": {
-            "price_cents": 725,
-            "price_eur": 7.25,
-            "weight_g": 900,
-            "kcal": 1075.5,
-            "protein_g": 54.9,
-            "carbs_g": 107.25,
-            "fat_g": 46.5,
-            "non_soup_weight_g": 900,
-            "soup_weight_g": 0
+            "price_cents": 788,
+            "price_eur": 7.88,
+            "weight_g": 875.0,
+            "kcal": 1151.25,
+            "protein_g": 48.88,
+            "carbs_g": 79.75,
+            "fat_g": 69.38,
+            "non_soup_weight_g": 875.0,
+            "soup_weight_g": 0.0
           },
           "score": {
-            "kcal": 19.34563339479762,
-            "protein": 9.721519327581209,
-            "price": 1.8043854215355002,
-            "total": 30.8715
+            "kcal": 20.70819195328755,
+            "protein": 8.654631277514238,
+            "price": 1.96118029264824,
+            "total": 31.324
           },
           "has_estimated_prices": false
         }
@@ -1677,14 +2162,15 @@
       "state": "ready",
       "plates": [
         {
-          "title": "Fried smoked tofu + Pasta",
+          "title": "Fried smoked tofu + Pasta + Vegan chocolate mousse",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
           "counters": [],
           "stations": [
             "Grill",
-            "Pasta"
+            "Pasta",
+            "Dessert (Glas)"
           ],
           "items": [
             {
@@ -1728,10 +2214,10 @@
               ],
               "role": "main",
               "texture": "saucy",
-              "count": 3,
+              "count": 2,
               "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
+              "weight_g": 300,
+              "price_cents": 270,
               "is_vegan": true,
               "markers": [
                 "v"
@@ -1746,33 +2232,65 @@
               "diet": "vegan",
               "meat_types": [],
               "id": "ced448cdc5e4640f",
-              "serving": "3 scoops",
+              "serving": "2 scoops",
               "price_source": "eat-api",
-              "kcal": 607.5,
-              "protein_g": 20.25
+              "kcal": 405.0,
+              "protein_g": 13.5
+            },
+            {
+              "name": "Veganes Mousse au chocolat mit Mango",
+              "name_en": "Vegan chocolate mousse with mango",
+              "station": "Dessert (Glas)",
+              "counters": [
+                "Dessert (Glas)"
+              ],
+              "role": "dessert",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 125.0,
+              "price_cents": 113,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlH",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "d5d060b2ca67b242",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 243.75,
+              "protein_g": 3.12
             }
           ],
           "total": {
-            "price_cents": 810,
-            "price_eur": 8.1,
-            "weight_g": 900,
-            "kcal": 1170.0,
-            "protein_g": 58.5,
-            "carbs_g": 126.0,
-            "fat_g": 47.25,
-            "non_soup_weight_g": 900,
-            "soup_weight_g": 0
+            "price_cents": 788,
+            "price_eur": 7.88,
+            "weight_g": 875.0,
+            "kcal": 1211.25,
+            "protein_g": 54.88,
+            "carbs_g": 121.75,
+            "fat_g": 55.88,
+            "non_soup_weight_g": 875.0,
+            "soup_weight_g": 0.0
           },
           "score": {
-            "kcal": 21.0454589232108,
-            "protein": 10.35899600479965,
-            "price": 2.0159340571638,
-            "total": 33.4204
+            "kcal": 21.787446257041946,
+            "protein": 9.717092406211638,
+            "price": 1.96118029264824,
+            "total": 33.4657
           },
           "has_estimated_prices": false
         },
         {
-          "title": "Fried smoked tofu + Red vegetable curry + Spicy mushroom stew",
+          "title": "Fried smoked tofu + Red vegetable curry + Spicy mushroom stew + Cream of mushroom soup",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
@@ -1780,7 +2298,8 @@
           "stations": [
             "Grill",
             "Wok",
-            "Studitopf"
+            "Studitopf",
+            "Tagessupe, Brot, Obst"
           ],
           "items": [
             {
@@ -1872,36 +2391,74 @@
               "price_source": "eat-api",
               "kcal": 108.0,
               "protein_g": 3.15
+            },
+            {
+              "name": "Champignoncremesuppe",
+              "name_en": "Cream of mushroom soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Mi",
+                "Sw"
+              ],
+              "additives": [
+                "5",
+                "99"
+              ],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "3de889330f5bf56a",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 97.5,
+              "protein_g": 2.25
             }
           ],
           "total": {
-            "price_cents": 725,
-            "price_eur": 7.25,
-            "weight_g": 900,
-            "kcal": 1015.5,
-            "protein_g": 48.9,
-            "carbs_g": 65.25,
-            "fat_g": 60.0,
+            "price_cents": 860,
+            "price_eur": 8.6,
+            "weight_g": 1050,
+            "kcal": 1113.0,
+            "protein_g": 51.15,
+            "carbs_g": 72.0,
+            "fat_g": 66.9,
             "non_soup_weight_g": 900,
-            "soup_weight_g": 0
+            "soup_weight_g": 150
           },
           "score": {
-            "kcal": 18.26637909104322,
-            "protein": 8.659058198883809,
-            "price": 1.8043854215355002,
-            "total": 28.7298
+            "kcal": 20.02016733464412,
+            "protein": 9.057481122145335,
+            "price": 2.1403744310628,
+            "total": 31.218
           },
           "has_estimated_prices": false
         },
         {
-          "title": "Pasta + Red vegetable curry",
+          "title": "Pasta + Spicy mushroom stew + Vegan chocolate mousse + Cream of mushroom soup",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
           "counters": [],
           "stations": [
             "Pasta",
-            "Wok"
+            "Studitopf",
+            "Dessert (Glas)",
+            "Tagessupe, Brot, Obst"
           ],
           "items": [
             {
@@ -1937,52 +2494,118 @@
               "protein_g": 20.25
             },
             {
-              "name": "Rotes Gemüsecurry",
-              "name_en": "Red vegetable curry",
-              "station": "Wok",
+              "name": "Pikanter Pilztopf mit Kartoffeln und Kraut",
+              "name_en": "Spicy mushroom stew with potatoes and cabbage",
+              "station": "Studitopf",
               "counters": [
-                "Wok"
+                "Studitopf"
               ],
               "role": "main",
               "texture": "saucy",
-              "count": 3,
+              "count": 2,
               "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
+              "weight_g": 300,
+              "price_cents": 99,
               "is_vegan": true,
               "markers": [
                 "v"
               ],
               "allergens": [],
-              "additives": [
-                "Kn"
-              ],
+              "additives": [],
               "standing": false,
               "diet": "vegan",
               "meat_types": [],
-              "id": "f43fe529449c1eb7",
-              "serving": "3 scoops",
+              "id": "c800cd1420a29a9e",
+              "serving": "2 scoops",
               "price_source": "eat-api",
-              "kcal": 517.5,
-              "protein_g": 11.25
+              "kcal": 216.0,
+              "protein_g": 6.3
+            },
+            {
+              "name": "Veganes Mousse au chocolat mit Mango",
+              "name_en": "Vegan chocolate mousse with mango",
+              "station": "Dessert (Glas)",
+              "counters": [
+                "Dessert (Glas)"
+              ],
+              "role": "dessert",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 125.0,
+              "price_cents": 113,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlH",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "d5d060b2ca67b242",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 243.75,
+              "protein_g": 3.12
+            },
+            {
+              "name": "Champignoncremesuppe",
+              "name_en": "Cream of mushroom soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 270,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Mi",
+                "Sw"
+              ],
+              "additives": [
+                "5",
+                "99"
+              ],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "3de889330f5bf56a",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 195.0,
+              "protein_g": 4.5
             }
           ],
           "total": {
-            "price_cents": 810,
-            "price_eur": 8.1,
-            "weight_g": 900,
-            "kcal": 1125.0,
-            "protein_g": 31.5,
-            "carbs_g": 135.0,
-            "fat_g": 47.25,
-            "non_soup_weight_g": 900,
-            "soup_weight_g": 0
+            "price_cents": 887,
+            "price_eur": 8.87,
+            "weight_g": 1175.0,
+            "kcal": 1262.25,
+            "protein_g": 34.17,
+            "carbs_g": 169.75,
+            "fat_g": 47.92,
+            "non_soup_weight_g": 875.0,
+            "soup_weight_g": 300.0
           },
           "score": {
-            "kcal": 20.236018195395,
-            "protein": 5.577920925661351,
-            "price": 2.0159340571638,
-            "total": 27.8299
+            "kcal": 22.704812415233192,
+            "protein": 6.0516015122056075,
+            "price": 2.20757223296826,
+            "total": 30.964
           },
           "has_estimated_prices": false
         },
@@ -2113,15 +2736,15 @@
           "has_estimated_prices": false
         },
         {
-          "title": "Fried smoked tofu + Pasta + Spicy mushroom stew",
+          "title": "Fried smoked tofu + Red vegetable curry + Vegan chocolate mousse",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
           "counters": [],
           "stations": [
             "Grill",
-            "Pasta",
-            "Studitopf"
+            "Wok",
+            "Dessert (Glas)"
           ],
           "items": [
             {
@@ -2157,11 +2780,11 @@
               "protein_g": 38.25
             },
             {
-              "name": "Pasta mit Gemüsebolognese",
-              "name_en": "Pasta with vegetable bolognese",
-              "station": "Pasta",
+              "name": "Rotes Gemüsecurry",
+              "name_en": "Red vegetable curry",
+              "station": "Wok",
               "counters": [
-                "Pasta"
+                "Wok"
               ],
               "role": "main",
               "texture": "saucy",
@@ -2173,66 +2796,68 @@
               "markers": [
                 "v"
               ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Sl"
+              "allergens": [],
+              "additives": [
+                "Kn"
               ],
-              "additives": [],
               "standing": false,
               "diet": "vegan",
               "meat_types": [],
-              "id": "ced448cdc5e4640f",
+              "id": "f43fe529449c1eb7",
               "serving": "2 scoops",
               "price_source": "eat-api",
-              "kcal": 405.0,
-              "protein_g": 13.5
+              "kcal": 345.0,
+              "protein_g": 7.5
             },
             {
-              "name": "Pikanter Pilztopf mit Kartoffeln und Kraut",
-              "name_en": "Spicy mushroom stew with potatoes and cabbage",
-              "station": "Studitopf",
+              "name": "Veganes Mousse au chocolat mit Mango",
+              "name_en": "Vegan chocolate mousse with mango",
+              "station": "Dessert (Glas)",
               "counters": [
-                "Studitopf"
+                "Dessert (Glas)"
               ],
-              "role": "main",
+              "role": "dessert",
               "texture": "saucy",
               "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 50,
+              "unit": "piece",
+              "weight_g": 125.0,
+              "price_cents": 113,
               "is_vegan": true,
               "markers": [
                 "v"
               ],
-              "allergens": [],
+              "allergens": [
+                "Gl",
+                "GlH",
+                "So"
+              ],
               "additives": [],
               "standing": false,
               "diet": "vegan",
               "meat_types": [],
-              "id": "c800cd1420a29a9e",
-              "serving": "1 scoop",
+              "id": "d5d060b2ca67b242",
+              "serving": "1 piece",
               "price_source": "eat-api",
-              "kcal": 108.0,
-              "protein_g": 3.15
+              "kcal": 243.75,
+              "protein_g": 3.12
             }
           ],
           "total": {
-            "price_cents": 725,
-            "price_eur": 7.25,
-            "weight_g": 900,
-            "kcal": 1075.5,
-            "protein_g": 54.9,
-            "carbs_g": 107.25,
-            "fat_g": 46.5,
-            "non_soup_weight_g": 900,
-            "soup_weight_g": 0
+            "price_cents": 788,
+            "price_eur": 7.88,
+            "weight_g": 875.0,
+            "kcal": 1151.25,
+            "protein_g": 48.88,
+            "carbs_g": 79.75,
+            "fat_g": 69.38,
+            "non_soup_weight_g": 875.0,
+            "soup_weight_g": 0.0
           },
           "score": {
-            "kcal": 19.34563339479762,
-            "protein": 9.721519327581209,
-            "price": 1.8043854215355002,
-            "total": 30.8715
+            "kcal": 20.70819195328755,
+            "protein": 8.654631277514238,
+            "price": 1.96118029264824,
+            "total": 31.324
           },
           "has_estimated_prices": false
         }
@@ -2346,14 +2971,15 @@
           "has_estimated_prices": false
         },
         {
-          "title": "Andalusian beef ragout + Spicy mushroom stew",
+          "title": "Andalusian beef ragout + Spicy mushroom stew + Cream of mushroom soup",
           "reason": null,
           "picked_by": "goal_fit_mmr_v2",
           "counter": null,
           "counters": [],
           "stations": [
             "Fleisch",
-            "Studitopf"
+            "Studitopf",
+            "Tagessupe, Brot, Obst"
           ],
           "items": [
             {
@@ -2420,22 +3046,58 @@
               "price_source": "eat-api",
               "kcal": 108.0,
               "protein_g": 3.15
+            },
+            {
+              "name": "Champignoncremesuppe",
+              "name_en": "Cream of mushroom soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Mi",
+                "Sw"
+              ],
+              "additives": [
+                "5",
+                "99"
+              ],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "3de889330f5bf56a",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 97.5,
+              "protein_g": 2.25
             }
           ],
           "total": {
-            "price_cents": 420,
-            "price_eur": 4.2,
-            "weight_g": 450,
-            "kcal": 483.0,
-            "protein_g": 37.65,
-            "carbs_g": 27.75,
-            "fat_g": 24.15,
+            "price_cents": 555,
+            "price_eur": 5.55,
+            "weight_g": 600,
+            "kcal": 580.5,
+            "protein_g": 39.9,
+            "carbs_g": 34.5,
+            "fat_g": 31.05,
             "non_soup_weight_g": 450,
-            "soup_weight_g": 0
+            "soup_weight_g": 150
           },
           "score": {
             "total": 1.53357887,
-            "acceptability": 0.97432475,
+            "acceptability": 0.96539636,
             "eligible": true
           },
           "has_estimated_prices": false
@@ -2950,6 +3612,262 @@
           "has_estimated_prices": false
         },
         {
+          "title": "Fried smoked tofu + Spicy mushroom stew + Cream of mushroom soup",
+          "reason": null,
+          "picked_by": "goal_fit_mmr_v2",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Grill",
+            "Studitopf",
+            "Tagessupe, Brot, Obst"
+          ],
+          "items": [
+            {
+              "name": "Gebratener Räuchertofu mit Gemüse (scharf)",
+              "name_en": "Fried smoked tofu with spicy vegetables",
+              "station": "Grill",
+              "counters": [
+                "Grill"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 270,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "4c2d3896cbaef87e",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 375.0,
+              "protein_g": 25.5
+            },
+            {
+              "name": "Pikanter Pilztopf mit Kartoffeln und Kraut",
+              "name_en": "Spicy mushroom stew with potatoes and cabbage",
+              "station": "Studitopf",
+              "counters": [
+                "Studitopf"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 50,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "c800cd1420a29a9e",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 108.0,
+              "protein_g": 3.15
+            },
+            {
+              "name": "Champignoncremesuppe",
+              "name_en": "Cream of mushroom soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Mi",
+                "Sw"
+              ],
+              "additives": [
+                "5",
+                "99"
+              ],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "3de889330f5bf56a",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 97.5,
+              "protein_g": 2.25
+            }
+          ],
+          "total": {
+            "price_cents": 455,
+            "price_eur": 4.55,
+            "weight_g": 600,
+            "kcal": 580.5,
+            "protein_g": 30.9,
+            "carbs_g": 39.0,
+            "fat_g": 33.15,
+            "non_soup_weight_g": 450,
+            "soup_weight_g": 150
+          },
+          "score": {
+            "total": 1.39419236,
+            "acceptability": 0.96109596,
+            "eligible": true
+          },
+          "has_estimated_prices": false
+        },
+        {
+          "title": "Fried smoked tofu + Red vegetable curry + Cream of mushroom soup",
+          "reason": null,
+          "picked_by": "goal_fit_mmr_v2",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Grill",
+            "Wok",
+            "Tagessupe, Brot, Obst"
+          ],
+          "items": [
+            {
+              "name": "Gebratener Räuchertofu mit Gemüse (scharf)",
+              "name_en": "Fried smoked tofu with spicy vegetables",
+              "station": "Grill",
+              "counters": [
+                "Grill"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 270,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "4c2d3896cbaef87e",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 375.0,
+              "protein_g": 25.5
+            },
+            {
+              "name": "Rotes Gemüsecurry",
+              "name_en": "Red vegetable curry",
+              "station": "Wok",
+              "counters": [
+                "Wok"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [],
+              "additives": [
+                "Kn"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "f43fe529449c1eb7",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 172.5,
+              "protein_g": 3.75
+            },
+            {
+              "name": "Champignoncremesuppe",
+              "name_en": "Cream of mushroom soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Mi",
+                "Sw"
+              ],
+              "additives": [
+                "5",
+                "99"
+              ],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "3de889330f5bf56a",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 97.5,
+              "protein_g": 2.25
+            }
+          ],
+          "total": {
+            "price_cents": 540,
+            "price_eur": 5.4,
+            "weight_g": 600,
+            "kcal": 645.0,
+            "protein_g": 31.5,
+            "carbs_g": 36.75,
+            "fat_g": 40.65,
+            "non_soup_weight_g": 450,
+            "soup_weight_g": 150
+          },
+          "score": {
+            "total": 1.39419236,
+            "acceptability": 0.96123743,
+            "eligible": true
+          },
+          "has_estimated_prices": false
+        },
+        {
           "title": "Fried smoked tofu + Pasta",
           "reason": null,
           "picked_by": "goal_fit_mmr_v2",
@@ -3039,219 +3957,6 @@
           "score": {
             "total": 1.39419236,
             "acceptability": 0.96641645,
-            "eligible": true
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Fried smoked tofu + Spicy mushroom stew",
-          "reason": null,
-          "picked_by": "goal_fit_mmr_v2",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Grill",
-            "Studitopf"
-          ],
-          "items": [
-            {
-              "name": "Gebratener Räuchertofu mit Gemüse (scharf)",
-              "name_en": "Fried smoked tofu with spicy vegetables",
-              "station": "Grill",
-              "counters": [
-                "Grill"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 2,
-              "unit": "scoop",
-              "weight_g": 300,
-              "price_cents": 270,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "So"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "4c2d3896cbaef87e",
-              "serving": "2 scoops",
-              "price_source": "eat-api",
-              "kcal": 375.0,
-              "protein_g": 25.5
-            },
-            {
-              "name": "Pikanter Pilztopf mit Kartoffeln und Kraut",
-              "name_en": "Spicy mushroom stew with potatoes and cabbage",
-              "station": "Studitopf",
-              "counters": [
-                "Studitopf"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 2,
-              "unit": "scoop",
-              "weight_g": 300,
-              "price_cents": 99,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "c800cd1420a29a9e",
-              "serving": "2 scoops",
-              "price_source": "eat-api",
-              "kcal": 216.0,
-              "protein_g": 6.3
-            }
-          ],
-          "total": {
-            "price_cents": 369,
-            "price_eur": 3.69,
-            "weight_g": 600,
-            "kcal": 591.0,
-            "protein_g": 31.8,
-            "carbs_g": 46.5,
-            "fat_g": 30.0,
-            "non_soup_weight_g": 600,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "total": 1.39419236,
-            "acceptability": 0.96123743,
-            "eligible": true
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Fried smoked tofu + Spicy mushroom stew + Pasta",
-          "reason": null,
-          "picked_by": "goal_fit_mmr_v2",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Grill",
-            "Studitopf",
-            "Pasta"
-          ],
-          "items": [
-            {
-              "name": "Gebratener Räuchertofu mit Gemüse (scharf)",
-              "name_en": "Fried smoked tofu with spicy vegetables",
-              "station": "Grill",
-              "counters": [
-                "Grill"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 2,
-              "unit": "scoop",
-              "weight_g": 300,
-              "price_cents": 270,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "So"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "4c2d3896cbaef87e",
-              "serving": "2 scoops",
-              "price_source": "eat-api",
-              "kcal": 375.0,
-              "protein_g": 25.5
-            },
-            {
-              "name": "Pikanter Pilztopf mit Kartoffeln und Kraut",
-              "name_en": "Spicy mushroom stew with potatoes and cabbage",
-              "station": "Studitopf",
-              "counters": [
-                "Studitopf"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 50,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "c800cd1420a29a9e",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 108.0,
-              "protein_g": 3.15
-            },
-            {
-              "name": "Pasta mit Gemüsebolognese",
-              "name_en": "Pasta with vegetable bolognese",
-              "station": "Pasta",
-              "counters": [
-                "Pasta"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 135,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Sl"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "ced448cdc5e4640f",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 202.5,
-              "protein_g": 6.75
-            }
-          ],
-          "total": {
-            "price_cents": 455,
-            "price_eur": 4.55,
-            "weight_g": 600,
-            "kcal": 685.5,
-            "protein_g": 35.4,
-            "carbs_g": 65.25,
-            "fat_g": 30.75,
-            "non_soup_weight_g": 600,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "total": 1.20501541,
-            "acceptability": 0.91632785,
             "eligible": true
           },
           "has_estimated_prices": false
@@ -3449,6 +4154,262 @@
           "has_estimated_prices": false
         },
         {
+          "title": "Fried smoked tofu + Spicy mushroom stew + Cream of mushroom soup",
+          "reason": null,
+          "picked_by": "goal_fit_mmr_v2",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Grill",
+            "Studitopf",
+            "Tagessupe, Brot, Obst"
+          ],
+          "items": [
+            {
+              "name": "Gebratener Räuchertofu mit Gemüse (scharf)",
+              "name_en": "Fried smoked tofu with spicy vegetables",
+              "station": "Grill",
+              "counters": [
+                "Grill"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 270,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "4c2d3896cbaef87e",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 375.0,
+              "protein_g": 25.5
+            },
+            {
+              "name": "Pikanter Pilztopf mit Kartoffeln und Kraut",
+              "name_en": "Spicy mushroom stew with potatoes and cabbage",
+              "station": "Studitopf",
+              "counters": [
+                "Studitopf"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 50,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "c800cd1420a29a9e",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 108.0,
+              "protein_g": 3.15
+            },
+            {
+              "name": "Champignoncremesuppe",
+              "name_en": "Cream of mushroom soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Mi",
+                "Sw"
+              ],
+              "additives": [
+                "5",
+                "99"
+              ],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "3de889330f5bf56a",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 97.5,
+              "protein_g": 2.25
+            }
+          ],
+          "total": {
+            "price_cents": 455,
+            "price_eur": 4.55,
+            "weight_g": 600,
+            "kcal": 580.5,
+            "protein_g": 30.9,
+            "carbs_g": 39.0,
+            "fat_g": 33.15,
+            "non_soup_weight_g": 450,
+            "soup_weight_g": 150
+          },
+          "score": {
+            "total": 1.39419236,
+            "acceptability": 0.96109596,
+            "eligible": true
+          },
+          "has_estimated_prices": false
+        },
+        {
+          "title": "Fried smoked tofu + Red vegetable curry + Cream of mushroom soup",
+          "reason": null,
+          "picked_by": "goal_fit_mmr_v2",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Grill",
+            "Wok",
+            "Tagessupe, Brot, Obst"
+          ],
+          "items": [
+            {
+              "name": "Gebratener Räuchertofu mit Gemüse (scharf)",
+              "name_en": "Fried smoked tofu with spicy vegetables",
+              "station": "Grill",
+              "counters": [
+                "Grill"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 270,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "4c2d3896cbaef87e",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 375.0,
+              "protein_g": 25.5
+            },
+            {
+              "name": "Rotes Gemüsecurry",
+              "name_en": "Red vegetable curry",
+              "station": "Wok",
+              "counters": [
+                "Wok"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [],
+              "additives": [
+                "Kn"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "f43fe529449c1eb7",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 172.5,
+              "protein_g": 3.75
+            },
+            {
+              "name": "Champignoncremesuppe",
+              "name_en": "Cream of mushroom soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Mi",
+                "Sw"
+              ],
+              "additives": [
+                "5",
+                "99"
+              ],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "3de889330f5bf56a",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 97.5,
+              "protein_g": 2.25
+            }
+          ],
+          "total": {
+            "price_cents": 540,
+            "price_eur": 5.4,
+            "weight_g": 600,
+            "kcal": 645.0,
+            "protein_g": 31.5,
+            "carbs_g": 36.75,
+            "fat_g": 40.65,
+            "non_soup_weight_g": 450,
+            "soup_weight_g": 150
+          },
+          "score": {
+            "total": 1.39419236,
+            "acceptability": 0.96123743,
+            "eligible": true
+          },
+          "has_estimated_prices": false
+        },
+        {
           "title": "Fried smoked tofu + Pasta",
           "reason": null,
           "picked_by": "goal_fit_mmr_v2",
@@ -3538,219 +4499,6 @@
           "score": {
             "total": 1.39419236,
             "acceptability": 0.96641645,
-            "eligible": true
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Fried smoked tofu + Spicy mushroom stew",
-          "reason": null,
-          "picked_by": "goal_fit_mmr_v2",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Grill",
-            "Studitopf"
-          ],
-          "items": [
-            {
-              "name": "Gebratener Räuchertofu mit Gemüse (scharf)",
-              "name_en": "Fried smoked tofu with spicy vegetables",
-              "station": "Grill",
-              "counters": [
-                "Grill"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 2,
-              "unit": "scoop",
-              "weight_g": 300,
-              "price_cents": 270,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "So"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "4c2d3896cbaef87e",
-              "serving": "2 scoops",
-              "price_source": "eat-api",
-              "kcal": 375.0,
-              "protein_g": 25.5
-            },
-            {
-              "name": "Pikanter Pilztopf mit Kartoffeln und Kraut",
-              "name_en": "Spicy mushroom stew with potatoes and cabbage",
-              "station": "Studitopf",
-              "counters": [
-                "Studitopf"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 2,
-              "unit": "scoop",
-              "weight_g": 300,
-              "price_cents": 99,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "c800cd1420a29a9e",
-              "serving": "2 scoops",
-              "price_source": "eat-api",
-              "kcal": 216.0,
-              "protein_g": 6.3
-            }
-          ],
-          "total": {
-            "price_cents": 369,
-            "price_eur": 3.69,
-            "weight_g": 600,
-            "kcal": 591.0,
-            "protein_g": 31.8,
-            "carbs_g": 46.5,
-            "fat_g": 30.0,
-            "non_soup_weight_g": 600,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "total": 1.39419236,
-            "acceptability": 0.96123743,
-            "eligible": true
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Fried smoked tofu + Spicy mushroom stew + Pasta",
-          "reason": null,
-          "picked_by": "goal_fit_mmr_v2",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Grill",
-            "Studitopf",
-            "Pasta"
-          ],
-          "items": [
-            {
-              "name": "Gebratener Räuchertofu mit Gemüse (scharf)",
-              "name_en": "Fried smoked tofu with spicy vegetables",
-              "station": "Grill",
-              "counters": [
-                "Grill"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 2,
-              "unit": "scoop",
-              "weight_g": 300,
-              "price_cents": 270,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "So"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "4c2d3896cbaef87e",
-              "serving": "2 scoops",
-              "price_source": "eat-api",
-              "kcal": 375.0,
-              "protein_g": 25.5
-            },
-            {
-              "name": "Pikanter Pilztopf mit Kartoffeln und Kraut",
-              "name_en": "Spicy mushroom stew with potatoes and cabbage",
-              "station": "Studitopf",
-              "counters": [
-                "Studitopf"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 50,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "c800cd1420a29a9e",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 108.0,
-              "protein_g": 3.15
-            },
-            {
-              "name": "Pasta mit Gemüsebolognese",
-              "name_en": "Pasta with vegetable bolognese",
-              "station": "Pasta",
-              "counters": [
-                "Pasta"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 135,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Sl"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "ced448cdc5e4640f",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 202.5,
-              "protein_g": 6.75
-            }
-          ],
-          "total": {
-            "price_cents": 455,
-            "price_eur": 4.55,
-            "weight_g": 600,
-            "kcal": 685.5,
-            "protein_g": 35.4,
-            "carbs_g": 65.25,
-            "fat_g": 30.75,
-            "non_soup_weight_g": 600,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "total": 1.20501541,
-            "acceptability": 0.91632785,
             "eligible": true
           },
           "has_estimated_prices": false
@@ -3948,6 +4696,262 @@
           "has_estimated_prices": false
         },
         {
+          "title": "Fried smoked tofu + Spicy mushroom stew + Cream of mushroom soup",
+          "reason": null,
+          "picked_by": "goal_fit_mmr_v2",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Grill",
+            "Studitopf",
+            "Tagessupe, Brot, Obst"
+          ],
+          "items": [
+            {
+              "name": "Gebratener Räuchertofu mit Gemüse (scharf)",
+              "name_en": "Fried smoked tofu with spicy vegetables",
+              "station": "Grill",
+              "counters": [
+                "Grill"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 270,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "4c2d3896cbaef87e",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 375.0,
+              "protein_g": 25.5
+            },
+            {
+              "name": "Pikanter Pilztopf mit Kartoffeln und Kraut",
+              "name_en": "Spicy mushroom stew with potatoes and cabbage",
+              "station": "Studitopf",
+              "counters": [
+                "Studitopf"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 50,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "c800cd1420a29a9e",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 108.0,
+              "protein_g": 3.15
+            },
+            {
+              "name": "Champignoncremesuppe",
+              "name_en": "Cream of mushroom soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Mi",
+                "Sw"
+              ],
+              "additives": [
+                "5",
+                "99"
+              ],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "3de889330f5bf56a",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 97.5,
+              "protein_g": 2.25
+            }
+          ],
+          "total": {
+            "price_cents": 455,
+            "price_eur": 4.55,
+            "weight_g": 600,
+            "kcal": 580.5,
+            "protein_g": 30.9,
+            "carbs_g": 39.0,
+            "fat_g": 33.15,
+            "non_soup_weight_g": 450,
+            "soup_weight_g": 150
+          },
+          "score": {
+            "total": 1.39419236,
+            "acceptability": 0.96109596,
+            "eligible": true
+          },
+          "has_estimated_prices": false
+        },
+        {
+          "title": "Fried smoked tofu + Red vegetable curry + Cream of mushroom soup",
+          "reason": null,
+          "picked_by": "goal_fit_mmr_v2",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Grill",
+            "Wok",
+            "Tagessupe, Brot, Obst"
+          ],
+          "items": [
+            {
+              "name": "Gebratener Räuchertofu mit Gemüse (scharf)",
+              "name_en": "Fried smoked tofu with spicy vegetables",
+              "station": "Grill",
+              "counters": [
+                "Grill"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 270,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "4c2d3896cbaef87e",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 375.0,
+              "protein_g": 25.5
+            },
+            {
+              "name": "Rotes Gemüsecurry",
+              "name_en": "Red vegetable curry",
+              "station": "Wok",
+              "counters": [
+                "Wok"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [],
+              "additives": [
+                "Kn"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "f43fe529449c1eb7",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 172.5,
+              "protein_g": 3.75
+            },
+            {
+              "name": "Champignoncremesuppe",
+              "name_en": "Cream of mushroom soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Mi",
+                "Sw"
+              ],
+              "additives": [
+                "5",
+                "99"
+              ],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "3de889330f5bf56a",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 97.5,
+              "protein_g": 2.25
+            }
+          ],
+          "total": {
+            "price_cents": 540,
+            "price_eur": 5.4,
+            "weight_g": 600,
+            "kcal": 645.0,
+            "protein_g": 31.5,
+            "carbs_g": 36.75,
+            "fat_g": 40.65,
+            "non_soup_weight_g": 450,
+            "soup_weight_g": 150
+          },
+          "score": {
+            "total": 1.39419236,
+            "acceptability": 0.96123743,
+            "eligible": true
+          },
+          "has_estimated_prices": false
+        },
+        {
           "title": "Fried smoked tofu + Pasta",
           "reason": null,
           "picked_by": "goal_fit_mmr_v2",
@@ -4037,219 +5041,6 @@
           "score": {
             "total": 1.39419236,
             "acceptability": 0.96641645,
-            "eligible": true
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Fried smoked tofu + Spicy mushroom stew",
-          "reason": null,
-          "picked_by": "goal_fit_mmr_v2",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Grill",
-            "Studitopf"
-          ],
-          "items": [
-            {
-              "name": "Gebratener Räuchertofu mit Gemüse (scharf)",
-              "name_en": "Fried smoked tofu with spicy vegetables",
-              "station": "Grill",
-              "counters": [
-                "Grill"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 2,
-              "unit": "scoop",
-              "weight_g": 300,
-              "price_cents": 270,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "So"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "4c2d3896cbaef87e",
-              "serving": "2 scoops",
-              "price_source": "eat-api",
-              "kcal": 375.0,
-              "protein_g": 25.5
-            },
-            {
-              "name": "Pikanter Pilztopf mit Kartoffeln und Kraut",
-              "name_en": "Spicy mushroom stew with potatoes and cabbage",
-              "station": "Studitopf",
-              "counters": [
-                "Studitopf"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 2,
-              "unit": "scoop",
-              "weight_g": 300,
-              "price_cents": 99,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "c800cd1420a29a9e",
-              "serving": "2 scoops",
-              "price_source": "eat-api",
-              "kcal": 216.0,
-              "protein_g": 6.3
-            }
-          ],
-          "total": {
-            "price_cents": 369,
-            "price_eur": 3.69,
-            "weight_g": 600,
-            "kcal": 591.0,
-            "protein_g": 31.8,
-            "carbs_g": 46.5,
-            "fat_g": 30.0,
-            "non_soup_weight_g": 600,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "total": 1.39419236,
-            "acceptability": 0.96123743,
-            "eligible": true
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Fried smoked tofu + Spicy mushroom stew + Pasta",
-          "reason": null,
-          "picked_by": "goal_fit_mmr_v2",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Grill",
-            "Studitopf",
-            "Pasta"
-          ],
-          "items": [
-            {
-              "name": "Gebratener Räuchertofu mit Gemüse (scharf)",
-              "name_en": "Fried smoked tofu with spicy vegetables",
-              "station": "Grill",
-              "counters": [
-                "Grill"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 2,
-              "unit": "scoop",
-              "weight_g": 300,
-              "price_cents": 270,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "So"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "4c2d3896cbaef87e",
-              "serving": "2 scoops",
-              "price_source": "eat-api",
-              "kcal": 375.0,
-              "protein_g": 25.5
-            },
-            {
-              "name": "Pikanter Pilztopf mit Kartoffeln und Kraut",
-              "name_en": "Spicy mushroom stew with potatoes and cabbage",
-              "station": "Studitopf",
-              "counters": [
-                "Studitopf"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 50,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "c800cd1420a29a9e",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 108.0,
-              "protein_g": 3.15
-            },
-            {
-              "name": "Pasta mit Gemüsebolognese",
-              "name_en": "Pasta with vegetable bolognese",
-              "station": "Pasta",
-              "counters": [
-                "Pasta"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 135,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Sl"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "ced448cdc5e4640f",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 202.5,
-              "protein_g": 6.75
-            }
-          ],
-          "total": {
-            "price_cents": 455,
-            "price_eur": 4.55,
-            "weight_g": 600,
-            "kcal": 685.5,
-            "protein_g": 35.4,
-            "carbs_g": 65.25,
-            "fat_g": 30.75,
-            "non_soup_weight_g": 600,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "total": 1.20501541,
-            "acceptability": 0.91632785,
             "eligible": true
           },
           "has_estimated_prices": false
@@ -4513,6 +5304,131 @@
           "has_estimated_prices": false
         },
         {
+          "title": "Fried smoked tofu + Red vegetable curry + Vegan chocolate mousse",
+          "reason": null,
+          "picked_by": "goal_fit_mmr_v2",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Grill",
+            "Wok",
+            "Dessert (Glas)"
+          ],
+          "items": [
+            {
+              "name": "Gebratener Räuchertofu mit Gemüse (scharf)",
+              "name_en": "Fried smoked tofu with spicy vegetables",
+              "station": "Grill",
+              "counters": [
+                "Grill"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 270,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "4c2d3896cbaef87e",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 375.0,
+              "protein_g": 25.5
+            },
+            {
+              "name": "Rotes Gemüsecurry",
+              "name_en": "Red vegetable curry",
+              "station": "Wok",
+              "counters": [
+                "Wok"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [],
+              "additives": [
+                "Kn"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "f43fe529449c1eb7",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 172.5,
+              "protein_g": 3.75
+            },
+            {
+              "name": "Veganes Mousse au chocolat mit Mango",
+              "name_en": "Vegan chocolate mousse with mango",
+              "station": "Dessert (Glas)",
+              "counters": [
+                "Dessert (Glas)"
+              ],
+              "role": "dessert",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 125.0,
+              "price_cents": 113,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlH",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "d5d060b2ca67b242",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 243.75,
+              "protein_g": 3.12
+            }
+          ],
+          "total": {
+            "price_cents": 518,
+            "price_eur": 5.18,
+            "weight_g": 575.0,
+            "kcal": 791.25,
+            "protein_g": 32.38,
+            "carbs_g": 58.75,
+            "fat_g": 46.88,
+            "non_soup_weight_g": 575.0,
+            "soup_weight_g": 0.0
+          },
+          "score": {
+            "total": 0.69650876,
+            "acceptability": 0.93263377,
+            "eligible": true
+          },
+          "has_estimated_prices": false
+        },
+        {
           "title": "Fried smoked tofu + Pasta",
           "reason": null,
           "picked_by": "goal_fit_mmr_v2",
@@ -4596,98 +5512,6 @@
             "protein_g": 32.25,
             "carbs_g": 51.0,
             "fat_g": 27.0,
-            "non_soup_weight_g": 450,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "total": 0.69650876,
-            "acceptability": 0.96977439,
-            "eligible": true
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Fried smoked tofu + Red vegetable curry",
-          "reason": null,
-          "picked_by": "goal_fit_mmr_v2",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Grill",
-            "Wok"
-          ],
-          "items": [
-            {
-              "name": "Gebratener Räuchertofu mit Gemüse (scharf)",
-              "name_en": "Fried smoked tofu with spicy vegetables",
-              "station": "Grill",
-              "counters": [
-                "Grill"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 2,
-              "unit": "scoop",
-              "weight_g": 300,
-              "price_cents": 270,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "So"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "4c2d3896cbaef87e",
-              "serving": "2 scoops",
-              "price_source": "eat-api",
-              "kcal": 375.0,
-              "protein_g": 25.5
-            },
-            {
-              "name": "Rotes Gemüsecurry",
-              "name_en": "Red vegetable curry",
-              "station": "Wok",
-              "counters": [
-                "Wok"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 135,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [],
-              "additives": [
-                "Kn"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "f43fe529449c1eb7",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 172.5,
-              "protein_g": 3.75
-            }
-          ],
-          "total": {
-            "price_cents": 405,
-            "price_eur": 4.05,
-            "weight_g": 450,
-            "kcal": 547.5,
-            "protein_g": 29.25,
-            "carbs_g": 30.0,
-            "fat_g": 33.75,
             "non_soup_weight_g": 450,
             "soup_weight_g": 0
           },
@@ -4891,6 +5715,131 @@
           "has_estimated_prices": false
         },
         {
+          "title": "Fried smoked tofu + Red vegetable curry + Vegan chocolate mousse",
+          "reason": null,
+          "picked_by": "goal_fit_mmr_v2",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Grill",
+            "Wok",
+            "Dessert (Glas)"
+          ],
+          "items": [
+            {
+              "name": "Gebratener Räuchertofu mit Gemüse (scharf)",
+              "name_en": "Fried smoked tofu with spicy vegetables",
+              "station": "Grill",
+              "counters": [
+                "Grill"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 270,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "4c2d3896cbaef87e",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 375.0,
+              "protein_g": 25.5
+            },
+            {
+              "name": "Rotes Gemüsecurry",
+              "name_en": "Red vegetable curry",
+              "station": "Wok",
+              "counters": [
+                "Wok"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [],
+              "additives": [
+                "Kn"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "f43fe529449c1eb7",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 172.5,
+              "protein_g": 3.75
+            },
+            {
+              "name": "Veganes Mousse au chocolat mit Mango",
+              "name_en": "Vegan chocolate mousse with mango",
+              "station": "Dessert (Glas)",
+              "counters": [
+                "Dessert (Glas)"
+              ],
+              "role": "dessert",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 125.0,
+              "price_cents": 113,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlH",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "d5d060b2ca67b242",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 243.75,
+              "protein_g": 3.12
+            }
+          ],
+          "total": {
+            "price_cents": 518,
+            "price_eur": 5.18,
+            "weight_g": 575.0,
+            "kcal": 791.25,
+            "protein_g": 32.38,
+            "carbs_g": 58.75,
+            "fat_g": 46.88,
+            "non_soup_weight_g": 575.0,
+            "soup_weight_g": 0.0
+          },
+          "score": {
+            "total": 0.69650876,
+            "acceptability": 0.93263377,
+            "eligible": true
+          },
+          "has_estimated_prices": false
+        },
+        {
           "title": "Fried smoked tofu + Pasta",
           "reason": null,
           "picked_by": "goal_fit_mmr_v2",
@@ -4985,14 +5934,15 @@
           "has_estimated_prices": false
         },
         {
-          "title": "Fried smoked tofu + Red vegetable curry",
+          "title": "Fried smoked tofu + Vegan chocolate mousse + Cream of mushroom soup",
           "reason": null,
           "picked_by": "goal_fit_mmr_v2",
           "counter": null,
           "counters": [],
           "stations": [
             "Grill",
-            "Wok"
+            "Dessert (Glas)",
+            "Tagessupe, Brot, Obst"
           ],
           "items": [
             {
@@ -5028,111 +5978,88 @@
               "protein_g": 25.5
             },
             {
-              "name": "Rotes Gemüsecurry",
-              "name_en": "Red vegetable curry",
-              "station": "Wok",
+              "name": "Veganes Mousse au chocolat mit Mango",
+              "name_en": "Vegan chocolate mousse with mango",
+              "station": "Dessert (Glas)",
               "counters": [
-                "Wok"
+                "Dessert (Glas)"
               ],
-              "role": "main",
+              "role": "dessert",
               "texture": "saucy",
               "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 135,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [],
-              "additives": [
-                "Kn"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "f43fe529449c1eb7",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 172.5,
-              "protein_g": 3.75
-            }
-          ],
-          "total": {
-            "price_cents": 405,
-            "price_eur": 4.05,
-            "weight_g": 450,
-            "kcal": 547.5,
-            "protein_g": 29.25,
-            "carbs_g": 30.0,
-            "fat_g": 33.75,
-            "non_soup_weight_g": 450,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "total": 0.69650876,
-            "acceptability": 0.96977439,
-            "eligible": true
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Fried smoked tofu",
-          "reason": null,
-          "picked_by": "goal_fit_mmr_v2",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Grill"
-          ],
-          "items": [
-            {
-              "name": "Gebratener Räuchertofu mit Gemüse (scharf)",
-              "name_en": "Fried smoked tofu with spicy vegetables",
-              "station": "Grill",
-              "counters": [
-                "Grill"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 3,
-              "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
+              "unit": "piece",
+              "weight_g": 125.0,
+              "price_cents": 113,
               "is_vegan": true,
               "markers": [
                 "v"
               ],
               "allergens": [
                 "Gl",
-                "GlW",
+                "GlH",
                 "So"
               ],
               "additives": [],
               "standing": false,
               "diet": "vegan",
               "meat_types": [],
-              "id": "4c2d3896cbaef87e",
-              "serving": "3 scoops",
+              "id": "d5d060b2ca67b242",
+              "serving": "1 piece",
               "price_source": "eat-api",
-              "kcal": 562.5,
-              "protein_g": 38.25
+              "kcal": 243.75,
+              "protein_g": 3.12
+            },
+            {
+              "name": "Champignoncremesuppe",
+              "name_en": "Cream of mushroom soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Mi",
+                "Sw"
+              ],
+              "additives": [
+                "5",
+                "99"
+              ],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "3de889330f5bf56a",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 97.5,
+              "protein_g": 2.25
             }
           ],
           "total": {
-            "price_cents": 405,
-            "price_eur": 4.05,
-            "weight_g": 450,
-            "kcal": 562.5,
-            "protein_g": 38.25,
-            "carbs_g": 27.0,
-            "fat_g": 33.75,
-            "non_soup_weight_g": 450,
-            "soup_weight_g": 0
+            "price_cents": 518,
+            "price_eur": 5.18,
+            "weight_g": 575.0,
+            "kcal": 716.25,
+            "protein_g": 30.88,
+            "carbs_g": 53.5,
+            "fat_g": 42.52,
+            "non_soup_weight_g": 425.0,
+            "soup_weight_g": 150.0
           },
           "score": {
             "total": 0.69650876,
-            "acceptability": 0.95682788,
+            "acceptability": 0.95473302,
             "eligible": true
           },
           "has_estimated_prices": false
@@ -5330,6 +6257,131 @@
           "has_estimated_prices": false
         },
         {
+          "title": "Fried smoked tofu + Red vegetable curry + Vegan chocolate mousse",
+          "reason": null,
+          "picked_by": "goal_fit_mmr_v2",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Grill",
+            "Wok",
+            "Dessert (Glas)"
+          ],
+          "items": [
+            {
+              "name": "Gebratener Räuchertofu mit Gemüse (scharf)",
+              "name_en": "Fried smoked tofu with spicy vegetables",
+              "station": "Grill",
+              "counters": [
+                "Grill"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 270,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "4c2d3896cbaef87e",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 375.0,
+              "protein_g": 25.5
+            },
+            {
+              "name": "Rotes Gemüsecurry",
+              "name_en": "Red vegetable curry",
+              "station": "Wok",
+              "counters": [
+                "Wok"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [],
+              "additives": [
+                "Kn"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "f43fe529449c1eb7",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 172.5,
+              "protein_g": 3.75
+            },
+            {
+              "name": "Veganes Mousse au chocolat mit Mango",
+              "name_en": "Vegan chocolate mousse with mango",
+              "station": "Dessert (Glas)",
+              "counters": [
+                "Dessert (Glas)"
+              ],
+              "role": "dessert",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 125.0,
+              "price_cents": 113,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlH",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "d5d060b2ca67b242",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 243.75,
+              "protein_g": 3.12
+            }
+          ],
+          "total": {
+            "price_cents": 518,
+            "price_eur": 5.18,
+            "weight_g": 575.0,
+            "kcal": 791.25,
+            "protein_g": 32.38,
+            "carbs_g": 58.75,
+            "fat_g": 46.88,
+            "non_soup_weight_g": 575.0,
+            "soup_weight_g": 0.0
+          },
+          "score": {
+            "total": 0.69650876,
+            "acceptability": 0.93263377,
+            "eligible": true
+          },
+          "has_estimated_prices": false
+        },
+        {
           "title": "Fried smoked tofu + Pasta",
           "reason": null,
           "picked_by": "goal_fit_mmr_v2",
@@ -5424,14 +6476,15 @@
           "has_estimated_prices": false
         },
         {
-          "title": "Fried smoked tofu + Red vegetable curry",
+          "title": "Fried smoked tofu + Vegan chocolate mousse + Cream of mushroom soup",
           "reason": null,
           "picked_by": "goal_fit_mmr_v2",
           "counter": null,
           "counters": [],
           "stations": [
             "Grill",
-            "Wok"
+            "Dessert (Glas)",
+            "Tagessupe, Brot, Obst"
           ],
           "items": [
             {
@@ -5467,111 +6520,88 @@
               "protein_g": 25.5
             },
             {
-              "name": "Rotes Gemüsecurry",
-              "name_en": "Red vegetable curry",
-              "station": "Wok",
+              "name": "Veganes Mousse au chocolat mit Mango",
+              "name_en": "Vegan chocolate mousse with mango",
+              "station": "Dessert (Glas)",
               "counters": [
-                "Wok"
+                "Dessert (Glas)"
               ],
-              "role": "main",
+              "role": "dessert",
               "texture": "saucy",
               "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 135,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [],
-              "additives": [
-                "Kn"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "f43fe529449c1eb7",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 172.5,
-              "protein_g": 3.75
-            }
-          ],
-          "total": {
-            "price_cents": 405,
-            "price_eur": 4.05,
-            "weight_g": 450,
-            "kcal": 547.5,
-            "protein_g": 29.25,
-            "carbs_g": 30.0,
-            "fat_g": 33.75,
-            "non_soup_weight_g": 450,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "total": 0.69650876,
-            "acceptability": 0.96977439,
-            "eligible": true
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Fried smoked tofu",
-          "reason": null,
-          "picked_by": "goal_fit_mmr_v2",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Grill"
-          ],
-          "items": [
-            {
-              "name": "Gebratener Räuchertofu mit Gemüse (scharf)",
-              "name_en": "Fried smoked tofu with spicy vegetables",
-              "station": "Grill",
-              "counters": [
-                "Grill"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 3,
-              "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
+              "unit": "piece",
+              "weight_g": 125.0,
+              "price_cents": 113,
               "is_vegan": true,
               "markers": [
                 "v"
               ],
               "allergens": [
                 "Gl",
-                "GlW",
+                "GlH",
                 "So"
               ],
               "additives": [],
               "standing": false,
               "diet": "vegan",
               "meat_types": [],
-              "id": "4c2d3896cbaef87e",
-              "serving": "3 scoops",
+              "id": "d5d060b2ca67b242",
+              "serving": "1 piece",
               "price_source": "eat-api",
-              "kcal": 562.5,
-              "protein_g": 38.25
+              "kcal": 243.75,
+              "protein_g": 3.12
+            },
+            {
+              "name": "Champignoncremesuppe",
+              "name_en": "Cream of mushroom soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Mi",
+                "Sw"
+              ],
+              "additives": [
+                "5",
+                "99"
+              ],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "3de889330f5bf56a",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 97.5,
+              "protein_g": 2.25
             }
           ],
           "total": {
-            "price_cents": 405,
-            "price_eur": 4.05,
-            "weight_g": 450,
-            "kcal": 562.5,
-            "protein_g": 38.25,
-            "carbs_g": 27.0,
-            "fat_g": 33.75,
-            "non_soup_weight_g": 450,
-            "soup_weight_g": 0
+            "price_cents": 518,
+            "price_eur": 5.18,
+            "weight_g": 575.0,
+            "kcal": 716.25,
+            "protein_g": 30.88,
+            "carbs_g": 53.5,
+            "fat_g": 42.52,
+            "non_soup_weight_g": 425.0,
+            "soup_weight_g": 150.0
           },
           "score": {
             "total": 0.69650876,
-            "acceptability": 0.95682788,
+            "acceptability": 0.95473302,
             "eligible": true
           },
           "has_estimated_prices": false
@@ -5769,6 +6799,131 @@
           "has_estimated_prices": false
         },
         {
+          "title": "Fried smoked tofu + Red vegetable curry + Vegan chocolate mousse",
+          "reason": null,
+          "picked_by": "goal_fit_mmr_v2",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Grill",
+            "Wok",
+            "Dessert (Glas)"
+          ],
+          "items": [
+            {
+              "name": "Gebratener Räuchertofu mit Gemüse (scharf)",
+              "name_en": "Fried smoked tofu with spicy vegetables",
+              "station": "Grill",
+              "counters": [
+                "Grill"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 270,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "4c2d3896cbaef87e",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 375.0,
+              "protein_g": 25.5
+            },
+            {
+              "name": "Rotes Gemüsecurry",
+              "name_en": "Red vegetable curry",
+              "station": "Wok",
+              "counters": [
+                "Wok"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [],
+              "additives": [
+                "Kn"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "f43fe529449c1eb7",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 172.5,
+              "protein_g": 3.75
+            },
+            {
+              "name": "Veganes Mousse au chocolat mit Mango",
+              "name_en": "Vegan chocolate mousse with mango",
+              "station": "Dessert (Glas)",
+              "counters": [
+                "Dessert (Glas)"
+              ],
+              "role": "dessert",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 125.0,
+              "price_cents": 113,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlH",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "d5d060b2ca67b242",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 243.75,
+              "protein_g": 3.12
+            }
+          ],
+          "total": {
+            "price_cents": 518,
+            "price_eur": 5.18,
+            "weight_g": 575.0,
+            "kcal": 791.25,
+            "protein_g": 32.38,
+            "carbs_g": 58.75,
+            "fat_g": 46.88,
+            "non_soup_weight_g": 575.0,
+            "soup_weight_g": 0.0
+          },
+          "score": {
+            "total": 0.69650876,
+            "acceptability": 0.93263377,
+            "eligible": true
+          },
+          "has_estimated_prices": false
+        },
+        {
           "title": "Fried smoked tofu + Pasta",
           "reason": null,
           "picked_by": "goal_fit_mmr_v2",
@@ -5863,14 +7018,15 @@
           "has_estimated_prices": false
         },
         {
-          "title": "Fried smoked tofu + Red vegetable curry",
+          "title": "Fried smoked tofu + Vegan chocolate mousse + Cream of mushroom soup",
           "reason": null,
           "picked_by": "goal_fit_mmr_v2",
           "counter": null,
           "counters": [],
           "stations": [
             "Grill",
-            "Wok"
+            "Dessert (Glas)",
+            "Tagessupe, Brot, Obst"
           ],
           "items": [
             {
@@ -5906,111 +7062,88 @@
               "protein_g": 25.5
             },
             {
-              "name": "Rotes Gemüsecurry",
-              "name_en": "Red vegetable curry",
-              "station": "Wok",
+              "name": "Veganes Mousse au chocolat mit Mango",
+              "name_en": "Vegan chocolate mousse with mango",
+              "station": "Dessert (Glas)",
               "counters": [
-                "Wok"
+                "Dessert (Glas)"
               ],
-              "role": "main",
+              "role": "dessert",
               "texture": "saucy",
               "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 135,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [],
-              "additives": [
-                "Kn"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "f43fe529449c1eb7",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 172.5,
-              "protein_g": 3.75
-            }
-          ],
-          "total": {
-            "price_cents": 405,
-            "price_eur": 4.05,
-            "weight_g": 450,
-            "kcal": 547.5,
-            "protein_g": 29.25,
-            "carbs_g": 30.0,
-            "fat_g": 33.75,
-            "non_soup_weight_g": 450,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "total": 0.69650876,
-            "acceptability": 0.96977439,
-            "eligible": true
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Fried smoked tofu",
-          "reason": null,
-          "picked_by": "goal_fit_mmr_v2",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Grill"
-          ],
-          "items": [
-            {
-              "name": "Gebratener Räuchertofu mit Gemüse (scharf)",
-              "name_en": "Fried smoked tofu with spicy vegetables",
-              "station": "Grill",
-              "counters": [
-                "Grill"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 3,
-              "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
+              "unit": "piece",
+              "weight_g": 125.0,
+              "price_cents": 113,
               "is_vegan": true,
               "markers": [
                 "v"
               ],
               "allergens": [
                 "Gl",
-                "GlW",
+                "GlH",
                 "So"
               ],
               "additives": [],
               "standing": false,
               "diet": "vegan",
               "meat_types": [],
-              "id": "4c2d3896cbaef87e",
-              "serving": "3 scoops",
+              "id": "d5d060b2ca67b242",
+              "serving": "1 piece",
               "price_source": "eat-api",
-              "kcal": 562.5,
-              "protein_g": 38.25
+              "kcal": 243.75,
+              "protein_g": 3.12
+            },
+            {
+              "name": "Champignoncremesuppe",
+              "name_en": "Cream of mushroom soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Mi",
+                "Sw"
+              ],
+              "additives": [
+                "5",
+                "99"
+              ],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "3de889330f5bf56a",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 97.5,
+              "protein_g": 2.25
             }
           ],
           "total": {
-            "price_cents": 405,
-            "price_eur": 4.05,
-            "weight_g": 450,
-            "kcal": 562.5,
-            "protein_g": 38.25,
-            "carbs_g": 27.0,
-            "fat_g": 33.75,
-            "non_soup_weight_g": 450,
-            "soup_weight_g": 0
+            "price_cents": 518,
+            "price_eur": 5.18,
+            "weight_g": 575.0,
+            "kcal": 716.25,
+            "protein_g": 30.88,
+            "carbs_g": 53.5,
+            "fat_g": 42.52,
+            "non_soup_weight_g": 425.0,
+            "soup_weight_g": 150.0
           },
           "score": {
             "total": 0.69650876,
-            "acceptability": 0.95682788,
+            "acceptability": 0.95473302,
             "eligible": true
           },
           "has_estimated_prices": false
@@ -6028,7 +7161,7 @@
       "state": "ready",
       "plates": [
         {
-          "title": "Spinach dumplings + Fried smoked tofu + Spicy mushroom stew",
+          "title": "Spinach dumplings + Fried smoked tofu + Vegan chocolate mousse",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
@@ -6036,7 +7169,7 @@
           "stations": [
             "Vegetarisch/fleischlos",
             "Grill",
-            "Studitopf"
+            "Dessert (Glas)"
           ],
           "items": [
             {
@@ -6110,62 +7243,67 @@
               "protein_g": 25.5
             },
             {
-              "name": "Pikanter Pilztopf mit Kartoffeln und Kraut",
-              "name_en": "Spicy mushroom stew with potatoes and cabbage",
-              "station": "Studitopf",
+              "name": "Veganes Mousse au chocolat mit Mango",
+              "name_en": "Vegan chocolate mousse with mango",
+              "station": "Dessert (Glas)",
               "counters": [
-                "Studitopf"
+                "Dessert (Glas)"
               ],
-              "role": "main",
+              "role": "dessert",
               "texture": "saucy",
               "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 50,
+              "unit": "piece",
+              "weight_g": 125.0,
+              "price_cents": 113,
               "is_vegan": true,
               "markers": [
                 "v"
               ],
-              "allergens": [],
+              "allergens": [
+                "Gl",
+                "GlH",
+                "So"
+              ],
               "additives": [],
               "standing": false,
               "diet": "vegan",
               "meat_types": [],
-              "id": "c800cd1420a29a9e",
-              "serving": "1 scoop",
+              "id": "d5d060b2ca67b242",
+              "serving": "1 piece",
               "price_source": "eat-api",
-              "kcal": 108.0,
-              "protein_g": 3.15
+              "kcal": 243.75,
+              "protein_g": 3.12
             }
           ],
           "total": {
-            "price_cents": 825,
-            "price_eur": 8.25,
-            "weight_g": 900,
-            "kcal": 1315.5,
-            "protein_g": 59.25,
-            "carbs_g": 115.5,
-            "fat_g": 68.55,
-            "non_soup_weight_g": 900,
-            "soup_weight_g": 0
+            "price_cents": 888,
+            "price_eur": 8.88,
+            "weight_g": 875.0,
+            "kcal": 1451.25,
+            "protein_g": 59.23,
+            "carbs_g": 130.0,
+            "fat_g": 77.92,
+            "non_soup_weight_g": 875.0,
+            "soup_weight_g": 0.0
           },
           "score": {
-            "kcal": 23.66265060981522,
-            "protein": 10.491803645886826,
-            "price": 2.0532661693335,
-            "total": 36.2077
+            "kcal": 26.10446347205955,
+            "protein": 10.487376724517253,
+            "price": 2.21006104044624,
+            "total": 38.8019
           },
           "has_estimated_prices": false
         },
         {
-          "title": "Andalusian beef ragout + Pasta",
+          "title": "Andalusian beef ragout + Pasta + Vegan chocolate mousse",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
           "counters": [],
           "stations": [
             "Fleisch",
-            "Pasta"
+            "Pasta",
+            "Dessert (Glas)"
           ],
           "items": [
             {
@@ -6236,24 +7374,189 @@
               "price_source": "eat-api",
               "kcal": 405.0,
               "protein_g": 13.5
+            },
+            {
+              "name": "Veganes Mousse au chocolat mit Mango",
+              "name_en": "Vegan chocolate mousse with mango",
+              "station": "Dessert (Glas)",
+              "counters": [
+                "Dessert (Glas)"
+              ],
+              "role": "dessert",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 125.0,
+              "price_cents": 113,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlH",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "d5d060b2ca67b242",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 243.75,
+              "protein_g": 3.12
             }
           ],
           "total": {
-            "price_cents": 775,
-            "price_eur": 7.75,
-            "weight_g": 750,
-            "kcal": 967.5,
-            "protein_g": 65.25,
-            "carbs_g": 86.25,
-            "fat_g": 39.6,
-            "non_soup_weight_g": 750,
-            "soup_weight_g": 0
+            "price_cents": 888,
+            "price_eur": 8.88,
+            "weight_g": 875.0,
+            "kcal": 1211.25,
+            "protein_g": 68.38,
+            "carbs_g": 115.0,
+            "fat_g": 52.73,
+            "non_soup_weight_g": 875.0,
+            "soup_weight_g": 0.0
           },
           "score": {
-            "kcal": 17.4029756480397,
-            "protein": 11.554264774584226,
-            "price": 1.9288257954345,
-            "total": 30.8861
+            "kcal": 21.787446257041946,
+            "protein": 12.107629945780788,
+            "price": 2.21006104044624,
+            "total": 36.1051
+          },
+          "has_estimated_prices": false
+        },
+        {
+          "title": "Andalusian beef ragout + Fried smoked tofu + Vegan chocolate mousse",
+          "reason": null,
+          "picked_by": "mmr",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Fleisch",
+            "Grill",
+            "Dessert (Glas)"
+          ],
+          "items": [
+            {
+              "name": "Andalusisches Rinderragout",
+              "name_en": "Andalusian beef ragout",
+              "station": "Fleisch",
+              "counters": [
+                "Fleisch"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 3,
+              "unit": "scoop",
+              "weight_g": 450,
+              "price_cents": 505,
+              "is_vegan": false,
+              "markers": [
+                "R"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Sw"
+              ],
+              "additives": [
+                "5",
+                "99"
+              ],
+              "standing": false,
+              "diet": "meat",
+              "meat_types": [
+                "beef"
+              ],
+              "id": "1df16615b773e5ee",
+              "serving": "3 scoops",
+              "price_source": "eat-api",
+              "kcal": 562.5,
+              "protein_g": 51.75
+            },
+            {
+              "name": "Gebratener Räuchertofu mit Gemüse (scharf)",
+              "name_en": "Fried smoked tofu with spicy vegetables",
+              "station": "Grill",
+              "counters": [
+                "Grill"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 270,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "4c2d3896cbaef87e",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 375.0,
+              "protein_g": 25.5
+            },
+            {
+              "name": "Veganes Mousse au chocolat mit Mango",
+              "name_en": "Vegan chocolate mousse with mango",
+              "station": "Dessert (Glas)",
+              "counters": [
+                "Dessert (Glas)"
+              ],
+              "role": "dessert",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 125.0,
+              "price_cents": 113,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlH",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "d5d060b2ca67b242",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 243.75,
+              "protein_g": 3.12
+            }
+          ],
+          "total": {
+            "price_cents": 888,
+            "price_eur": 8.88,
+            "weight_g": 875.0,
+            "kcal": 1181.25,
+            "protein_g": 80.38,
+            "carbs_g": 67.0,
+            "fat_g": 66.22,
+            "non_soup_weight_g": 875.0,
+            "soup_weight_g": 0.0
+          },
+          "score": {
+            "kcal": 21.247819105164748,
+            "protein": 14.232552203175587,
+            "price": 2.21006104044624,
+            "total": 37.6904
           },
           "has_estimated_prices": false
         },
@@ -6364,7 +7667,151 @@
           "has_estimated_prices": false
         },
         {
-          "title": "Fried smoked tofu + Pasta + Red vegetable curry",
+          "title": "Spinach dumplings + Pasta + Vegan chocolate mousse",
+          "reason": null,
+          "picked_by": "mmr",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Vegetarisch/fleischlos",
+            "Pasta",
+            "Dessert (Glas)"
+          ],
+          "items": [
+            {
+              "name": "Spinatknödel mit Bergkäsesauce",
+              "name_en": "Spinach dumplings with alpine cheese sauce",
+              "station": "Vegetarisch/fleischlos",
+              "counters": [
+                "Vegetarisch/fleischlos"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 3,
+              "unit": "scoop",
+              "weight_g": 450,
+              "price_cents": 505,
+              "is_vegan": false,
+              "markers": [],
+              "allergens": [
+                "Ei",
+                "Gl",
+                "GlW",
+                "Mi",
+                "Sw"
+              ],
+              "additives": [
+                "5",
+                "15",
+                "99"
+              ],
+              "standing": false,
+              "diet": "meat",
+              "meat_types": [
+                "unknown"
+              ],
+              "id": "ba4d3018847a213c",
+              "serving": "3 scoops",
+              "price_source": "eat-api",
+              "kcal": 832.5,
+              "protein_g": 30.6
+            },
+            {
+              "name": "Pasta mit Gemüsebolognese",
+              "name_en": "Pasta with vegetable bolognese",
+              "station": "Pasta",
+              "counters": [
+                "Pasta"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 270,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Sl"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "ced448cdc5e4640f",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 405.0,
+              "protein_g": 13.5
+            },
+            {
+              "name": "Veganes Mousse au chocolat mit Mango",
+              "name_en": "Vegan chocolate mousse with mango",
+              "station": "Dessert (Glas)",
+              "counters": [
+                "Dessert (Glas)"
+              ],
+              "role": "dessert",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 125.0,
+              "price_cents": 113,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlH",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "d5d060b2ca67b242",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 243.75,
+              "protein_g": 3.12
+            }
+          ],
+          "total": {
+            "price_cents": 888,
+            "price_eur": 8.88,
+            "weight_g": 875.0,
+            "kcal": 1481.25,
+            "protein_g": 47.23,
+            "carbs_g": 178.0,
+            "fat_g": 64.42,
+            "non_soup_weight_g": 875.0,
+            "soup_weight_g": 0.0
+          },
+          "score": {
+            "kcal": 26.644090623936748,
+            "protein": 8.362454467122452,
+            "price": 2.21006104044624,
+            "total": 37.2166
+          },
+          "has_estimated_prices": false
+        }
+      ],
+      "message": "",
+      "goal": "bulk",
+      "vegan": false,
+      "relaxed": false,
+      "note": null
+    },
+    "bulk_vegan": {
+      "state": "ready",
+      "plates": [
+        {
+          "title": "Fried smoked tofu + Pasta + Vegan chocolate mousse",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
@@ -6372,7 +7819,7 @@
           "stations": [
             "Grill",
             "Pasta",
-            "Wok"
+            "Dessert (Glas)"
           ],
           "items": [
             {
@@ -6440,103 +7887,99 @@
               "protein_g": 13.5
             },
             {
-              "name": "Rotes Gemüsecurry",
-              "name_en": "Red vegetable curry",
-              "station": "Wok",
+              "name": "Veganes Mousse au chocolat mit Mango",
+              "name_en": "Vegan chocolate mousse with mango",
+              "station": "Dessert (Glas)",
               "counters": [
-                "Wok"
+                "Dessert (Glas)"
               ],
-              "role": "main",
+              "role": "dessert",
               "texture": "saucy",
               "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 135,
+              "unit": "piece",
+              "weight_g": 125.0,
+              "price_cents": 113,
               "is_vegan": true,
               "markers": [
                 "v"
               ],
-              "allergens": [],
-              "additives": [
-                "Kn"
+              "allergens": [
+                "Gl",
+                "GlH",
+                "So"
               ],
+              "additives": [],
               "standing": false,
               "diet": "vegan",
               "meat_types": [],
-              "id": "f43fe529449c1eb7",
-              "serving": "1 scoop",
+              "id": "d5d060b2ca67b242",
+              "serving": "1 piece",
               "price_source": "eat-api",
-              "kcal": 172.5,
-              "protein_g": 3.75
+              "kcal": 243.75,
+              "protein_g": 3.12
             }
           ],
           "total": {
-            "price_cents": 810,
-            "price_eur": 8.1,
-            "weight_g": 900,
-            "kcal": 1140.0,
-            "protein_g": 55.5,
-            "carbs_g": 105.0,
-            "fat_g": 54.0,
-            "non_soup_weight_g": 900,
-            "soup_weight_g": 0
+            "price_cents": 788,
+            "price_eur": 7.88,
+            "weight_g": 875.0,
+            "kcal": 1211.25,
+            "protein_g": 54.88,
+            "carbs_g": 121.75,
+            "fat_g": 55.88,
+            "non_soup_weight_g": 875.0,
+            "soup_weight_g": 0.0
           },
           "score": {
-            "kcal": 20.5058317713336,
-            "protein": 9.82776544045095,
-            "price": 2.0159340571638,
-            "total": 32.3495
+            "kcal": 21.787446257041946,
+            "protein": 9.717092406211638,
+            "price": 1.96118029264824,
+            "total": 33.4657
           },
           "has_estimated_prices": false
         },
         {
-          "title": "Andalusian beef ragout + Red vegetable curry + Spicy mushroom stew",
+          "title": "Fried smoked tofu + Red vegetable curry",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
           "counters": [],
           "stations": [
-            "Fleisch",
-            "Wok",
-            "Studitopf"
+            "Grill",
+            "Wok"
           ],
           "items": [
             {
-              "name": "Andalusisches Rinderragout",
-              "name_en": "Andalusian beef ragout",
-              "station": "Fleisch",
+              "name": "Gebratener Räuchertofu mit Gemüse (scharf)",
+              "name_en": "Fried smoked tofu with spicy vegetables",
+              "station": "Grill",
               "counters": [
-                "Fleisch"
+                "Grill"
               ],
               "role": "main",
               "texture": "saucy",
               "count": 3,
               "unit": "scoop",
               "weight_g": 450,
-              "price_cents": 505,
-              "is_vegan": false,
+              "price_cents": 405,
+              "is_vegan": true,
               "markers": [
-                "R"
+                "v"
               ],
               "allergens": [
                 "Gl",
                 "GlW",
-                "Sw"
+                "So"
               ],
-              "additives": [
-                "5",
-                "99"
-              ],
+              "additives": [],
               "standing": false,
-              "diet": "meat",
-              "meat_types": [
-                "beef"
-              ],
-              "id": "1df16615b773e5ee",
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "4c2d3896cbaef87e",
               "serving": "3 scoops",
               "price_source": "eat-api",
               "kcal": 562.5,
-              "protein_g": 51.75
+              "protein_g": 38.25
             },
             {
               "name": "Rotes Gemüsecurry",
@@ -6547,10 +7990,10 @@
               ],
               "role": "main",
               "texture": "saucy",
-              "count": 2,
+              "count": 3,
               "unit": "scoop",
-              "weight_g": 300,
-              "price_cents": 270,
+              "weight_g": 450,
+              "price_cents": 405,
               "is_vegan": true,
               "markers": [
                 "v"
@@ -6563,69 +8006,31 @@
               "diet": "vegan",
               "meat_types": [],
               "id": "f43fe529449c1eb7",
-              "serving": "2 scoops",
+              "serving": "3 scoops",
               "price_source": "eat-api",
-              "kcal": 345.0,
-              "protein_g": 7.5
-            },
-            {
-              "name": "Pikanter Pilztopf mit Kartoffeln und Kraut",
-              "name_en": "Spicy mushroom stew with potatoes and cabbage",
-              "station": "Studitopf",
-              "counters": [
-                "Studitopf"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 50,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "c800cd1420a29a9e",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 108.0,
-              "protein_g": 3.15
+              "kcal": 517.5,
+              "protein_g": 11.25
             }
           ],
           "total": {
-            "price_cents": 825,
-            "price_eur": 8.25,
+            "price_cents": 810,
+            "price_eur": 8.1,
             "weight_g": 900,
-            "kcal": 1015.5,
-            "protein_g": 62.4,
-            "carbs_g": 58.5,
-            "fat_g": 56.85,
+            "kcal": 1080.0,
+            "protein_g": 49.5,
+            "carbs_g": 63.0,
+            "fat_g": 67.5,
             "non_soup_weight_g": 900,
             "soup_weight_g": 0
           },
           "score": {
-            "kcal": 18.26637909104322,
-            "protein": 11.049595738452961,
-            "price": 2.0532661693335,
-            "total": 31.3692
+            "kcal": 19.4265774675792,
+            "protein": 8.76530431175355,
+            "price": 2.0159340571638,
+            "total": 30.2078
           },
           "has_estimated_prices": false
-        }
-      ],
-      "message": "",
-      "goal": "bulk",
-      "vegan": false,
-      "relaxed": false,
-      "note": null
-    },
-    "bulk_vegan": {
-      "state": "ready",
-      "plates": [
+        },
         {
           "title": "Fried smoked tofu + Pasta",
           "reason": null,
@@ -6722,23 +8127,23 @@
           "has_estimated_prices": false
         },
         {
-          "title": "Fried smoked tofu + Red vegetable curry + Spicy mushroom stew",
+          "title": "Pasta + Red vegetable curry + Spicy mushroom stew",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
           "counters": [],
           "stations": [
-            "Grill",
+            "Pasta",
             "Wok",
             "Studitopf"
           ],
           "items": [
             {
-              "name": "Gebratener Räuchertofu mit Gemüse (scharf)",
-              "name_en": "Fried smoked tofu with spicy vegetables",
-              "station": "Grill",
+              "name": "Pasta mit Gemüsebolognese",
+              "name_en": "Pasta with vegetable bolognese",
+              "station": "Pasta",
               "counters": [
-                "Grill"
+                "Pasta"
               ],
               "role": "main",
               "texture": "saucy",
@@ -6753,17 +8158,17 @@
               "allergens": [
                 "Gl",
                 "GlW",
-                "So"
+                "Sl"
               ],
               "additives": [],
               "standing": false,
               "diet": "vegan",
               "meat_types": [],
-              "id": "4c2d3896cbaef87e",
+              "id": "ced448cdc5e4640f",
               "serving": "3 scoops",
               "price_source": "eat-api",
-              "kcal": 562.5,
-              "protein_g": 38.25
+              "kcal": 607.5,
+              "protein_g": 20.25
             },
             {
               "name": "Rotes Gemüsecurry",
@@ -6828,111 +8233,18 @@
             "price_cents": 725,
             "price_eur": 7.25,
             "weight_g": 900,
-            "kcal": 1015.5,
-            "protein_g": 48.9,
-            "carbs_g": 65.25,
-            "fat_g": 60.0,
+            "kcal": 1060.5,
+            "protein_g": 30.9,
+            "carbs_g": 137.25,
+            "fat_g": 39.75,
             "non_soup_weight_g": 900,
             "soup_weight_g": 0
           },
           "score": {
-            "kcal": 18.26637909104322,
-            "protein": 8.659058198883809,
+            "kcal": 19.07581981885902,
+            "protein": 5.47167481279161,
             "price": 1.8043854215355002,
-            "total": 28.7298
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Pasta + Red vegetable curry",
-          "reason": null,
-          "picked_by": "mmr",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Pasta",
-            "Wok"
-          ],
-          "items": [
-            {
-              "name": "Pasta mit Gemüsebolognese",
-              "name_en": "Pasta with vegetable bolognese",
-              "station": "Pasta",
-              "counters": [
-                "Pasta"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 3,
-              "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Sl"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "ced448cdc5e4640f",
-              "serving": "3 scoops",
-              "price_source": "eat-api",
-              "kcal": 607.5,
-              "protein_g": 20.25
-            },
-            {
-              "name": "Rotes Gemüsecurry",
-              "name_en": "Red vegetable curry",
-              "station": "Wok",
-              "counters": [
-                "Wok"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 3,
-              "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [],
-              "additives": [
-                "Kn"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "f43fe529449c1eb7",
-              "serving": "3 scoops",
-              "price_source": "eat-api",
-              "kcal": 517.5,
-              "protein_g": 11.25
-            }
-          ],
-          "total": {
-            "price_cents": 810,
-            "price_eur": 8.1,
-            "weight_g": 900,
-            "kcal": 1125.0,
-            "protein_g": 31.5,
-            "carbs_g": 135.0,
-            "fat_g": 47.25,
-            "non_soup_weight_g": 900,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "kcal": 20.236018195395,
-            "protein": 5.577920925661351,
-            "price": 2.0159340571638,
-            "total": 27.8299
+            "total": 26.3519
           },
           "has_estimated_prices": false
         },
@@ -7059,130 +8371,6 @@
             "protein": 9.82776544045095,
             "price": 2.0159340571638,
             "total": 32.3495
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Fried smoked tofu + Pasta + Spicy mushroom stew",
-          "reason": null,
-          "picked_by": "mmr",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Grill",
-            "Pasta",
-            "Studitopf"
-          ],
-          "items": [
-            {
-              "name": "Gebratener Räuchertofu mit Gemüse (scharf)",
-              "name_en": "Fried smoked tofu with spicy vegetables",
-              "station": "Grill",
-              "counters": [
-                "Grill"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 3,
-              "unit": "scoop",
-              "weight_g": 450,
-              "price_cents": 405,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "So"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "4c2d3896cbaef87e",
-              "serving": "3 scoops",
-              "price_source": "eat-api",
-              "kcal": 562.5,
-              "protein_g": 38.25
-            },
-            {
-              "name": "Pasta mit Gemüsebolognese",
-              "name_en": "Pasta with vegetable bolognese",
-              "station": "Pasta",
-              "counters": [
-                "Pasta"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 2,
-              "unit": "scoop",
-              "weight_g": 300,
-              "price_cents": 270,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Sl"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "ced448cdc5e4640f",
-              "serving": "2 scoops",
-              "price_source": "eat-api",
-              "kcal": 405.0,
-              "protein_g": 13.5
-            },
-            {
-              "name": "Pikanter Pilztopf mit Kartoffeln und Kraut",
-              "name_en": "Spicy mushroom stew with potatoes and cabbage",
-              "station": "Studitopf",
-              "counters": [
-                "Studitopf"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 50,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "c800cd1420a29a9e",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 108.0,
-              "protein_g": 3.15
-            }
-          ],
-          "total": {
-            "price_cents": 725,
-            "price_eur": 7.25,
-            "weight_g": 900,
-            "kcal": 1075.5,
-            "protein_g": 54.9,
-            "carbs_g": 107.25,
-            "fat_g": 46.5,
-            "non_soup_weight_g": 900,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "kcal": 19.34563339479762,
-            "protein": 9.721519327581209,
-            "price": 1.8043854215355002,
-            "total": 30.8715
           },
           "has_estimated_prices": false
         }
@@ -7296,14 +8484,15 @@
           "has_estimated_prices": false
         },
         {
-          "title": "Andalusian beef ragout + Spicy mushroom stew",
+          "title": "Andalusian beef ragout + Spicy mushroom stew + Cream of mushroom soup",
           "reason": null,
           "picked_by": "goal_fit_mmr_v2",
           "counter": null,
           "counters": [],
           "stations": [
             "Fleisch",
-            "Studitopf"
+            "Studitopf",
+            "Tagessupe, Brot, Obst"
           ],
           "items": [
             {
@@ -7370,22 +8559,58 @@
               "price_source": "eat-api",
               "kcal": 108.0,
               "protein_g": 3.15
+            },
+            {
+              "name": "Champignoncremesuppe",
+              "name_en": "Cream of mushroom soup",
+              "station": "Tagessupe, Brot, Obst",
+              "counters": [
+                "Tagessupe, Brot, Obst"
+              ],
+              "role": "soup",
+              "texture": "liquid",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Mi",
+                "Sw"
+              ],
+              "additives": [
+                "5",
+                "99"
+              ],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "3de889330f5bf56a",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 97.5,
+              "protein_g": 2.25
             }
           ],
           "total": {
-            "price_cents": 420,
-            "price_eur": 4.2,
-            "weight_g": 450,
-            "kcal": 483.0,
-            "protein_g": 37.65,
-            "carbs_g": 27.75,
-            "fat_g": 24.15,
+            "price_cents": 555,
+            "price_eur": 5.55,
+            "weight_g": 600,
+            "kcal": 580.5,
+            "protein_g": 39.9,
+            "carbs_g": 34.5,
+            "fat_g": 31.05,
             "non_soup_weight_g": 450,
-            "soup_weight_g": 0
+            "soup_weight_g": 150
           },
           "score": {
             "total": 1.53357887,
-            "acceptability": 0.97432475,
+            "acceptability": 0.96539636,
             "eligible": true
           },
           "has_estimated_prices": false
@@ -8516,14 +9741,15 @@
           "has_estimated_prices": false
         },
         {
-          "title": "Fried smoked tofu + Pasta",
+          "title": "Fried smoked tofu + Red vegetable curry + Vegan chocolate mousse",
           "reason": null,
           "picked_by": "goal_fit_mmr_v2",
           "counter": null,
           "counters": [],
           "stations": [
             "Grill",
-            "Pasta"
+            "Wok",
+            "Dessert (Glas)"
           ],
           "items": [
             {
@@ -8559,11 +9785,11 @@
               "protein_g": 25.5
             },
             {
-              "name": "Pasta mit Gemüsebolognese",
-              "name_en": "Pasta with vegetable bolognese",
-              "station": "Pasta",
+              "name": "Rotes Gemüsecurry",
+              "name_en": "Red vegetable curry",
+              "station": "Wok",
               "counters": [
-                "Pasta"
+                "Wok"
               ],
               "role": "main",
               "texture": "saucy",
@@ -8575,36 +9801,66 @@
               "markers": [
                 "v"
               ],
+              "allergens": [],
+              "additives": [
+                "Kn"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "f43fe529449c1eb7",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 172.5,
+              "protein_g": 3.75
+            },
+            {
+              "name": "Veganes Mousse au chocolat mit Mango",
+              "name_en": "Vegan chocolate mousse with mango",
+              "station": "Dessert (Glas)",
+              "counters": [
+                "Dessert (Glas)"
+              ],
+              "role": "dessert",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 125.0,
+              "price_cents": 113,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
               "allergens": [
                 "Gl",
-                "GlW",
-                "Sl"
+                "GlH",
+                "So"
               ],
               "additives": [],
               "standing": false,
               "diet": "vegan",
               "meat_types": [],
-              "id": "ced448cdc5e4640f",
-              "serving": "1 scoop",
+              "id": "d5d060b2ca67b242",
+              "serving": "1 piece",
               "price_source": "eat-api",
-              "kcal": 202.5,
-              "protein_g": 6.75
+              "kcal": 243.75,
+              "protein_g": 3.12
             }
           ],
           "total": {
-            "price_cents": 405,
-            "price_eur": 4.05,
-            "weight_g": 450,
-            "kcal": 577.5,
-            "protein_g": 32.25,
-            "carbs_g": 51.0,
-            "fat_g": 27.0,
-            "non_soup_weight_g": 450,
-            "soup_weight_g": 0
+            "price_cents": 518,
+            "price_eur": 5.18,
+            "weight_g": 575.0,
+            "kcal": 791.25,
+            "protein_g": 32.38,
+            "carbs_g": 58.75,
+            "fat_g": 46.88,
+            "non_soup_weight_g": 575.0,
+            "soup_weight_g": 0.0
           },
           "score": {
             "total": 0.69650876,
-            "acceptability": 0.96977439,
+            "acceptability": 0.93263377,
             "eligible": true
           },
           "has_estimated_prices": false
@@ -8802,6 +10058,131 @@
           "has_estimated_prices": false
         },
         {
+          "title": "Fried smoked tofu + Red vegetable curry + Vegan chocolate mousse",
+          "reason": null,
+          "picked_by": "goal_fit_mmr_v2",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Grill",
+            "Wok",
+            "Dessert (Glas)"
+          ],
+          "items": [
+            {
+              "name": "Gebratener Räuchertofu mit Gemüse (scharf)",
+              "name_en": "Fried smoked tofu with spicy vegetables",
+              "station": "Grill",
+              "counters": [
+                "Grill"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 2,
+              "unit": "scoop",
+              "weight_g": 300,
+              "price_cents": 270,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "4c2d3896cbaef87e",
+              "serving": "2 scoops",
+              "price_source": "eat-api",
+              "kcal": 375.0,
+              "protein_g": 25.5
+            },
+            {
+              "name": "Rotes Gemüsecurry",
+              "name_en": "Red vegetable curry",
+              "station": "Wok",
+              "counters": [
+                "Wok"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 135,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [],
+              "additives": [
+                "Kn"
+              ],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "f43fe529449c1eb7",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 172.5,
+              "protein_g": 3.75
+            },
+            {
+              "name": "Veganes Mousse au chocolat mit Mango",
+              "name_en": "Vegan chocolate mousse with mango",
+              "station": "Dessert (Glas)",
+              "counters": [
+                "Dessert (Glas)"
+              ],
+              "role": "dessert",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 125.0,
+              "price_cents": 113,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Gl",
+                "GlH",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "d5d060b2ca67b242",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 243.75,
+              "protein_g": 3.12
+            }
+          ],
+          "total": {
+            "price_cents": 518,
+            "price_eur": 5.18,
+            "weight_g": 575.0,
+            "kcal": 791.25,
+            "protein_g": 32.38,
+            "carbs_g": 58.75,
+            "fat_g": 46.88,
+            "non_soup_weight_g": 575.0,
+            "soup_weight_g": 0.0
+          },
+          "score": {
+            "total": 0.69650876,
+            "acceptability": 0.93263377,
+            "eligible": true
+          },
+          "has_estimated_prices": false
+        },
+        {
           "title": "Fried smoked tofu + Pasta",
           "reason": null,
           "picked_by": "goal_fit_mmr_v2",
@@ -8896,98 +10277,6 @@
           "has_estimated_prices": false
         },
         {
-          "title": "Fried smoked tofu + Red vegetable curry",
-          "reason": null,
-          "picked_by": "goal_fit_mmr_v2",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Grill",
-            "Wok"
-          ],
-          "items": [
-            {
-              "name": "Gebratener Räuchertofu mit Gemüse (scharf)",
-              "name_en": "Fried smoked tofu with spicy vegetables",
-              "station": "Grill",
-              "counters": [
-                "Grill"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 2,
-              "unit": "scoop",
-              "weight_g": 300,
-              "price_cents": 270,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "So"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "4c2d3896cbaef87e",
-              "serving": "2 scoops",
-              "price_source": "eat-api",
-              "kcal": 375.0,
-              "protein_g": 25.5
-            },
-            {
-              "name": "Rotes Gemüsecurry",
-              "name_en": "Red vegetable curry",
-              "station": "Wok",
-              "counters": [
-                "Wok"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 135,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [],
-              "additives": [
-                "Kn"
-              ],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "f43fe529449c1eb7",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 172.5,
-              "protein_g": 3.75
-            }
-          ],
-          "total": {
-            "price_cents": 405,
-            "price_eur": 4.05,
-            "weight_g": 450,
-            "kcal": 547.5,
-            "protein_g": 29.25,
-            "carbs_g": 30.0,
-            "fat_g": 33.75,
-            "non_soup_weight_g": 450,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "total": 0.69650876,
-            "acceptability": 0.96977439,
-            "eligible": true
-          },
-          "has_estimated_prices": false
-        },
-        {
           "title": "Fried smoked tofu",
           "reason": null,
           "picked_by": "goal_fit_mmr_v2",
@@ -9057,8 +10346,52 @@
     }
   },
   "extras": {
-    "all": [],
-    "vegan": []
+    "all": [
+      {
+        "name": "Champignoncremesuppe",
+        "name_en": "Cream of mushroom soup",
+        "station": "Tagessupe, Brot, Obst",
+        "weight_g": 300,
+        "price_cents": 270,
+        "is_vegan": false,
+        "diet": "vegetarian",
+        "meat_types": [],
+        "serving": "2 scoops",
+        "kcal": 195.0,
+        "protein_g": 4.5,
+        "price_source": "eat-api"
+      },
+      {
+        "name": "Veganes Mousse au chocolat mit Mango",
+        "name_en": "Vegan chocolate mousse with mango",
+        "station": "Dessert (Glas)",
+        "weight_g": 125.0,
+        "price_cents": 113,
+        "is_vegan": true,
+        "diet": "vegan",
+        "meat_types": [],
+        "serving": "1 piece",
+        "kcal": 243.75,
+        "protein_g": 3.12,
+        "price_source": "eat-api"
+      }
+    ],
+    "vegan": [
+      {
+        "name": "Veganes Mousse au chocolat mit Mango",
+        "name_en": "Vegan chocolate mousse with mango",
+        "station": "Dessert (Glas)",
+        "weight_g": 125.0,
+        "price_cents": 113,
+        "is_vegan": true,
+        "diet": "vegan",
+        "meat_types": [],
+        "serving": "1 piece",
+        "kcal": 243.75,
+        "protein_g": 3.12,
+        "price_source": "eat-api"
+      }
+    ]
   },
   "generated_on": "2026-12-14",
   "recommendation_policy": {

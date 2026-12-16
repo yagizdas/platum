@@ -8,7 +8,7 @@
   "published": true,
   "source_url": "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_421_-de.html",
   "price_source_url": "https://tum-dev.github.io/eat-api/mensa-arcisstr/2026/51.json",
-  "fetched_at": "2026-12-16T02:34:13.925480+00:00",
+  "fetched_at": "2026-12-16T17:29:41.636979+00:00",
   "warnings": [],
   "omitted_dishes": [],
   "dishes": [
@@ -74,34 +74,31 @@
       "counter_policy": "none"
     },
     {
-      "name": "Bunter Gemüseauflauf mit Kräuterdip",
-      "station": "Vegetarisch/fleischlos",
-      "station_raw": "Vegetarisch/fleischlos",
+      "name": "Fleischpflanzerl (1 Stück) mit Kümmelsauce",
+      "station": "Fleisch",
+      "station_raw": "Fleisch",
       "markers": [
-        "f"
+        "R",
+        "S"
       ],
       "allergens": [
         "Ei",
-        "Mi"
+        "Gl",
+        "GlW",
+        "Sf"
       ],
       "additives": [
         "Kn"
       ],
       "is_vegan": false,
-      "is_vegetarian": true,
+      "is_vegetarian": false,
       "dietary_source": "official",
       "source": "official",
-      "api_labels": [
-        "CHICKEN_EGGS",
-        "GARLIC",
-        "LACTOSE",
-        "MILK",
-        "VEGETARIAN"
-      ],
+      "api_labels": [],
       "price": {
-        "base_eur": 0.0,
+        "base_eur": 1.0,
         "per_100g_eur": 0.9,
-        "source": "eat-api"
+        "source": "config"
       },
       "campus": "arcisstr",
       "counter_policy": "none"
@@ -206,29 +203,32 @@
       "counter_policy": "none"
     },
     {
-      "name": "Vanillesahnequark",
+      "name": "Hausgemachtes Tiramisu mit Amaretto",
       "station": "Dessert (Glas)",
       "station_raw": "Dessert (Glas)",
       "markers": [
         "f"
       ],
       "allergens": [
-        "Mi"
+        "Ei",
+        "Gl",
+        "GlW",
+        "Mi",
+        "Sw"
       ],
-      "additives": [],
+      "additives": [
+        "5",
+        "99"
+      ],
       "is_vegan": false,
       "is_vegetarian": true,
       "dietary_source": "official",
       "source": "official",
-      "api_labels": [
-        "LACTOSE",
-        "MILK",
-        "VEGETARIAN"
-      ],
+      "api_labels": [],
       "price": {
-        "base_eur": 0.0,
+        "base_eur": 0,
         "per_100g_eur": 0.9,
-        "source": "eat-api"
+        "source": "config"
       },
       "campus": "arcisstr",
       "counter_policy": "none"
