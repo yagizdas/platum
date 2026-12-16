@@ -4,13 +4,13 @@
   "state": "open",
   "source": "official",
   "source_url": "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_422_-de.html",
-  "fetched_at": "2026-12-15T02:27:43.686591+00:00",
+  "fetched_at": "2026-12-16T02:34:48.065934+00:00",
   "warnings": [
     "1 unnamed soup(s) excluded from recommendations until the official recipe is published."
   ],
   "campus": "garching",
   "schema_version": 2,
-  "menu_count": 6,
+  "menu_count": 7,
   "default_scoop_g": 150,
   "filtered_variants": {
     "bulk_no_pork": {
@@ -6087,17 +6087,51 @@
           "has_estimated_prices": false
         },
         {
-          "title": "Vegetable lasagna + Coq au vin - chicken leg + Winter vegetable stew",
+          "title": "Vegetarian pizza + Vegetable lasagna + Winter vegetable stew",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
           "counters": [],
           "stations": [
+            "Pizza",
             "Pasta",
-            "Grill",
             "Studitopf"
           ],
           "items": [
+            {
+              "name": "Pizza Verdura mit gebratenem Gemüse und Mozzarella",
+              "name_en": "Vegetarian pizza with roasted vegetables and mozzarella",
+              "station": "Pizza",
+              "counters": [
+                "Pizza"
+              ],
+              "role": "main",
+              "texture": "dry",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 400,
+              "price_cents": 500,
+              "is_vegan": false,
+              "markers": [],
+              "allergens": [
+                "Gl",
+                "GlG",
+                "GlW",
+                "Mi",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "meat",
+              "meat_types": [
+                "unknown"
+              ],
+              "id": "080cc5cb1fe433ac",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 860.0,
+              "protein_g": 34.0
+            },
             {
               "name": "Gemüselasagne",
               "name_en": "Vegetable lasagna",
@@ -6130,6 +6164,101 @@
               "price_source": "eat-api",
               "kcal": 472.5,
               "protein_g": 19.25
+            },
+            {
+              "name": "Wintergemüseeintopf",
+              "name_en": "Winter vegetable stew",
+              "station": "Studitopf",
+              "counters": [
+                "Studitopf"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "scoop",
+              "weight_g": 150,
+              "price_cents": 50,
+              "is_vegan": true,
+              "markers": [
+                "v"
+              ],
+              "allergens": [
+                "Sl"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegan",
+              "meat_types": [],
+              "id": "29e242194e24df0d",
+              "serving": "1 scoop",
+              "price_source": "eat-api",
+              "kcal": 97.5,
+              "protein_g": 3.0
+            }
+          ],
+          "total": {
+            "price_cents": 865,
+            "price_eur": 8.65,
+            "weight_g": 900.0,
+            "kcal": 1430.0,
+            "protein_g": 56.25,
+            "carbs_g": 173.75,
+            "fat_g": 56.05,
+            "non_soup_weight_g": 900.0,
+            "soup_weight_g": 0.0
+          },
+          "score": {
+            "kcal": 25.7222275728132,
+            "protein": 9.960573081538126,
+            "price": 2.1528184684527,
+            "total": 37.8356
+          },
+          "has_estimated_prices": false
+        },
+        {
+          "title": "Vegetarian pizza + Coq au vin - chicken leg",
+          "reason": null,
+          "picked_by": "mmr",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Pizza",
+            "Grill"
+          ],
+          "items": [
+            {
+              "name": "Pizza Verdura mit gebratenem Gemüse und Mozzarella",
+              "name_en": "Vegetarian pizza with roasted vegetables and mozzarella",
+              "station": "Pizza",
+              "counters": [
+                "Pizza"
+              ],
+              "role": "main",
+              "texture": "dry",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 400,
+              "price_cents": 500,
+              "is_vegan": false,
+              "markers": [],
+              "allergens": [
+                "Gl",
+                "GlG",
+                "GlW",
+                "Mi",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "meat",
+              "meat_types": [
+                "unknown"
+              ],
+              "id": "080cc5cb1fe433ac",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 860.0,
+              "protein_g": 34.0
             },
             {
               "name": "Coq au vin - Hähnchenschenkel (1 Stück) in Rotwein",
@@ -6165,101 +6294,72 @@
               "price_source": "eat-api",
               "kcal": 495.0,
               "protein_g": 48.0
-            },
-            {
-              "name": "Wintergemüseeintopf",
-              "name_en": "Winter vegetable stew",
-              "station": "Studitopf",
-              "counters": [
-                "Studitopf"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 50,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Sl"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "29e242194e24df0d",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 97.5,
-              "protein_g": 3.0
             }
           ],
           "total": {
-            "price_cents": 735,
-            "price_eur": 7.35,
-            "weight_g": 800.0,
-            "kcal": 1065.0,
-            "protein_g": 70.25,
-            "carbs_g": 72.25,
-            "fat_g": 54.55,
-            "non_soup_weight_g": 800.0,
-            "soup_weight_g": 0.0
+            "price_cents": 870,
+            "price_eur": 8.7,
+            "weight_g": 700,
+            "kcal": 1355.0,
+            "protein_g": 82.0,
+            "carbs_g": 122.5,
+            "fat_g": 58.5,
+            "non_soup_weight_g": 700,
+            "soup_weight_g": 0
           },
           "score": {
-            "kcal": 19.156763891640598,
-            "protein": 12.439649048498726,
-            "price": 1.8292734963153,
-            "total": 33.4257
+            "kcal": 24.3731596931202,
+            "protein": 14.5203020921978,
+            "price": 2.1652625058426,
+            "total": 41.0587
           },
           "has_estimated_prices": false
         },
         {
-          "title": "Vegetable lasagna + Breaded pork schnitzel Viennese style + Asian fried rice",
+          "title": "Vegetarian pizza + Breaded pork schnitzel Viennese style + Asian fried rice",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
           "counters": [],
           "stations": [
-            "Pasta",
+            "Pizza",
             "Fleisch",
             "Wok"
           ],
           "items": [
             {
-              "name": "Gemüselasagne",
-              "name_en": "Vegetable lasagna",
-              "station": "Pasta",
+              "name": "Pizza Verdura mit gebratenem Gemüse und Mozzarella",
+              "name_en": "Vegetarian pizza with roasted vegetables and mozzarella",
+              "station": "Pizza",
               "counters": [
-                "Pasta"
+                "Pizza"
               ],
               "role": "main",
-              "texture": "saucy",
+              "texture": "dry",
               "count": 1,
               "unit": "piece",
-              "weight_g": 350.0,
-              "price_cents": 315,
+              "weight_g": 400,
+              "price_cents": 500,
               "is_vegan": false,
-              "markers": [
-                "f"
-              ],
+              "markers": [],
               "allergens": [
                 "Gl",
+                "GlG",
                 "GlW",
                 "Mi",
-                "Sl"
+                "So"
               ],
               "additives": [],
               "standing": false,
-              "diet": "vegetarian",
-              "meat_types": [],
-              "id": "08bd54d16ec4c514",
+              "diet": "meat",
+              "meat_types": [
+                "unknown"
+              ],
+              "id": "080cc5cb1fe433ac",
               "serving": "1 piece",
               "price_source": "eat-api",
-              "kcal": 472.5,
-              "protein_g": 19.25
+              "kcal": 860.0,
+              "protein_g": 34.0
             },
             {
               "name": "Schweineschnitzel Wiener Art (1 Stück)",
@@ -6303,10 +6403,10 @@
               ],
               "role": "main",
               "texture": "dry",
-              "count": 2,
+              "count": 1,
               "unit": "scoop",
-              "weight_g": 300,
-              "price_cents": 270,
+              "weight_g": 150,
+              "price_cents": 135,
               "is_vegan": false,
               "markers": [
                 "f"
@@ -6319,44 +6419,76 @@
               "diet": "vegetarian",
               "meat_types": [],
               "id": "6babe317f5f0f6c0",
-              "serving": "2 scoops",
+              "serving": "1 scoop",
               "price_source": "eat-api",
-              "kcal": 435.0,
-              "protein_g": 12.6
+              "kcal": 217.5,
+              "protein_g": 6.3
             }
           ],
           "total": {
-            "price_cents": 829,
-            "price_eur": 8.29,
-            "weight_g": 810.0,
-            "kcal": 1283.5,
-            "protein_g": 63.05,
-            "carbs_g": 131.1,
-            "fat_g": 56.55,
-            "non_soup_weight_g": 810.0,
-            "soup_weight_g": 0.0
+            "price_cents": 879,
+            "price_eur": 8.79,
+            "weight_g": 710,
+            "kcal": 1453.5,
+            "protein_g": 71.5,
+            "carbs_g": 161.85,
+            "fat_g": 56.9,
+            "non_soup_weight_g": 710,
+            "soup_weight_g": 0
           },
           "score": {
-            "kcal": 23.08704831447954,
-            "protein": 11.164695694061844,
-            "price": 2.06322139924542,
-            "total": 36.315
+            "kcal": 26.144935508450338,
+            "protein": 12.66099511697735,
+            "price": 2.18766177314442,
+            "total": 40.9936
           },
           "has_estimated_prices": false
         },
         {
-          "title": "Coq au vin - chicken leg + Breaded pork schnitzel Viennese style + Winter vegetable stew + Black Forest Style Chocolate Cream",
+          "title": "Vegetable lasagna + Coq au vin - chicken leg + Black Forest Style Chocolate Cream",
           "reason": null,
           "picked_by": "mmr",
           "counter": null,
           "counters": [],
           "stations": [
+            "Pasta",
             "Grill",
-            "Fleisch",
-            "Studitopf",
             "Dessert (Glas)"
           ],
           "items": [
+            {
+              "name": "Gemüselasagne",
+              "name_en": "Vegetable lasagna",
+              "station": "Pasta",
+              "counters": [
+                "Pasta"
+              ],
+              "role": "main",
+              "texture": "saucy",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 350.0,
+              "price_cents": 315,
+              "is_vegan": false,
+              "markers": [
+                "f"
+              ],
+              "allergens": [
+                "Gl",
+                "GlW",
+                "Mi",
+                "Sl"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "vegetarian",
+              "meat_types": [],
+              "id": "08bd54d16ec4c514",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 472.5,
+              "protein_g": 19.25
+            },
             {
               "name": "Coq au vin - Hähnchenschenkel (1 Stück) in Rotwein",
               "name_en": "Coq au vin - chicken leg (1 piece) in red wine",
@@ -6391,69 +6523,6 @@
               "price_source": "eat-api",
               "kcal": 495.0,
               "protein_g": 48.0
-            },
-            {
-              "name": "Schweineschnitzel Wiener Art (1 Stück)",
-              "name_en": "Breaded pork schnitzel Viennese style (1 piece)",
-              "station": "Fleisch",
-              "counters": [
-                "Fleisch"
-              ],
-              "role": "main",
-              "texture": "dry",
-              "count": 1,
-              "unit": "piece",
-              "weight_g": 160,
-              "price_cents": 244,
-              "is_vegan": false,
-              "markers": [
-                "S"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "meat",
-              "meat_types": [
-                "pork"
-              ],
-              "id": "89ecdb27dd2ad6cc",
-              "serving": "1 piece",
-              "price_source": "eat-api",
-              "kcal": 376.0,
-              "protein_g": 31.2
-            },
-            {
-              "name": "Wintergemüseeintopf",
-              "name_en": "Winter vegetable stew",
-              "station": "Studitopf",
-              "counters": [
-                "Studitopf"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 2,
-              "unit": "scoop",
-              "weight_g": 300,
-              "price_cents": 99,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Sl"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "29e242194e24df0d",
-              "serving": "2 scoops",
-              "price_source": "eat-api",
-              "kcal": 195.0,
-              "protein_g": 6.0
             },
             {
               "name": "Schokocreme Schwarzwälder Art",
@@ -6489,182 +6558,21 @@
             }
           ],
           "total": {
-            "price_cents": 839,
-            "price_eur": 8.39,
-            "weight_g": 900,
-            "kcal": 1339.0,
-            "protein_g": 90.1,
-            "carbs_g": 87.2,
-            "fat_g": 68.4,
-            "non_soup_weight_g": 900,
-            "soup_weight_g": 0
+            "price_cents": 811,
+            "price_eur": 8.11,
+            "weight_g": 790.0,
+            "kcal": 1240.5,
+            "protein_g": 72.15,
+            "carbs_g": 93.1,
+            "fat_g": 64.55,
+            "non_soup_weight_g": 790.0,
+            "soup_weight_g": 0.0
           },
           "score": {
-            "kcal": 24.085358545452358,
-            "protein": 15.95462461593929,
-            "price": 2.08810947402522,
-            "total": 42.1281
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Coq au vin - chicken leg + Breaded pork schnitzel Viennese style + Winter vegetable stew + Asian fried rice",
-          "reason": null,
-          "picked_by": "mmr",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Grill",
-            "Fleisch",
-            "Studitopf",
-            "Wok"
-          ],
-          "items": [
-            {
-              "name": "Coq au vin - Hähnchenschenkel (1 Stück) in Rotwein",
-              "name_en": "Coq au vin - chicken leg (1 piece) in red wine",
-              "station": "Grill",
-              "counters": [
-                "Grill"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "piece",
-              "weight_g": 300,
-              "price_cents": 370,
-              "is_vegan": false,
-              "markers": [],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Sw"
-              ],
-              "additives": [
-                "5",
-                "99"
-              ],
-              "standing": false,
-              "diet": "meat",
-              "meat_types": [
-                "poultry"
-              ],
-              "id": "b4794e58f290b1be",
-              "serving": "1 piece",
-              "price_source": "eat-api",
-              "kcal": 495.0,
-              "protein_g": 48.0
-            },
-            {
-              "name": "Schweineschnitzel Wiener Art (1 Stück)",
-              "name_en": "Breaded pork schnitzel Viennese style (1 piece)",
-              "station": "Fleisch",
-              "counters": [
-                "Fleisch"
-              ],
-              "role": "main",
-              "texture": "dry",
-              "count": 1,
-              "unit": "piece",
-              "weight_g": 160,
-              "price_cents": 244,
-              "is_vegan": false,
-              "markers": [
-                "S"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "meat",
-              "meat_types": [
-                "pork"
-              ],
-              "id": "89ecdb27dd2ad6cc",
-              "serving": "1 piece",
-              "price_source": "eat-api",
-              "kcal": 376.0,
-              "protein_g": 31.2
-            },
-            {
-              "name": "Wintergemüseeintopf",
-              "name_en": "Winter vegetable stew",
-              "station": "Studitopf",
-              "counters": [
-                "Studitopf"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 50,
-              "is_vegan": true,
-              "markers": [
-                "v"
-              ],
-              "allergens": [
-                "Sl"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegan",
-              "meat_types": [],
-              "id": "29e242194e24df0d",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 97.5,
-              "protein_g": 3.0
-            },
-            {
-              "name": "Asiatische Reispfanne mit Gemüse und Ei",
-              "name_en": "Asian fried rice with vegetables and egg",
-              "station": "Wok",
-              "counters": [
-                "Wok"
-              ],
-              "role": "main",
-              "texture": "dry",
-              "count": 1,
-              "unit": "scoop",
-              "weight_g": 150,
-              "price_cents": 135,
-              "is_vegan": false,
-              "markers": [
-                "f"
-              ],
-              "allergens": [
-                "Ei"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegetarian",
-              "meat_types": [],
-              "id": "6babe317f5f0f6c0",
-              "serving": "1 scoop",
-              "price_source": "eat-api",
-              "kcal": 217.5,
-              "protein_g": 6.3
-            }
-          ],
-          "total": {
-            "price_cents": 799,
-            "price_eur": 7.99,
-            "weight_g": 760,
-            "kcal": 1186.0,
-            "protein_g": 88.5,
-            "carbs_g": 73.1,
-            "fat_g": 58.7,
-            "non_soup_weight_g": 760,
-            "soup_weight_g": 0
-          },
-          "score": {
-            "kcal": 21.33326007087864,
-            "protein": 15.671301648286649,
-            "price": 1.9885571749060202,
-            "total": 38.9931
+            "kcal": 22.31358273012222,
+            "protein": 12.776095072586235,
+            "price": 2.01842286464178,
+            "total": 37.1081
           },
           "has_estimated_prices": false
         }
@@ -7273,6 +7181,69 @@
           "has_estimated_prices": false
         },
         {
+          "title": "Vegetarian pizza",
+          "reason": null,
+          "picked_by": "goal_fit_mmr_v2",
+          "counter": null,
+          "counters": [],
+          "stations": [
+            "Pizza"
+          ],
+          "items": [
+            {
+              "name": "Pizza Verdura mit gebratenem Gemüse und Mozzarella",
+              "name_en": "Vegetarian pizza with roasted vegetables and mozzarella",
+              "station": "Pizza",
+              "counters": [
+                "Pizza"
+              ],
+              "role": "main",
+              "texture": "dry",
+              "count": 1,
+              "unit": "piece",
+              "weight_g": 400,
+              "price_cents": 500,
+              "is_vegan": false,
+              "markers": [],
+              "allergens": [
+                "Gl",
+                "GlG",
+                "GlW",
+                "Mi",
+                "So"
+              ],
+              "additives": [],
+              "standing": false,
+              "diet": "meat",
+              "meat_types": [
+                "unknown"
+              ],
+              "id": "080cc5cb1fe433ac",
+              "serving": "1 piece",
+              "price_source": "eat-api",
+              "kcal": 860.0,
+              "protein_g": 34.0
+            }
+          ],
+          "total": {
+            "price_cents": 500,
+            "price_eur": 5.0,
+            "weight_g": 400,
+            "kcal": 860.0,
+            "protein_g": 34.0,
+            "carbs_g": 112.0,
+            "fat_g": 30.0,
+            "non_soup_weight_g": 400,
+            "soup_weight_g": 0
+          },
+          "score": {
+            "total": 0.64498682,
+            "acceptability": 0.95466966,
+            "eligible": true
+          },
+          "has_estimated_prices": false
+        },
+        {
           "title": "Winter vegetable stew + Black Forest Style Chocolate Cream",
           "reason": null,
           "picked_by": "goal_fit_mmr_v2",
@@ -7419,68 +7390,6 @@
           "score": {
             "total": 0.60088165,
             "acceptability": 0.95913854,
-            "eligible": true
-          },
-          "has_estimated_prices": false
-        },
-        {
-          "title": "Vegetable lasagna",
-          "reason": null,
-          "picked_by": "goal_fit_mmr_v2",
-          "counter": null,
-          "counters": [],
-          "stations": [
-            "Pasta"
-          ],
-          "items": [
-            {
-              "name": "Gemüselasagne",
-              "name_en": "Vegetable lasagna",
-              "station": "Pasta",
-              "counters": [
-                "Pasta"
-              ],
-              "role": "main",
-              "texture": "saucy",
-              "count": 1,
-              "unit": "piece",
-              "weight_g": 350.0,
-              "price_cents": 315,
-              "is_vegan": false,
-              "markers": [
-                "f"
-              ],
-              "allergens": [
-                "Gl",
-                "GlW",
-                "Mi",
-                "Sl"
-              ],
-              "additives": [],
-              "standing": false,
-              "diet": "vegetarian",
-              "meat_types": [],
-              "id": "08bd54d16ec4c514",
-              "serving": "1 piece",
-              "price_source": "eat-api",
-              "kcal": 472.5,
-              "protein_g": 19.25
-            }
-          ],
-          "total": {
-            "price_cents": 315,
-            "price_eur": 3.15,
-            "weight_g": 350.0,
-            "kcal": 472.5,
-            "protein_g": 19.25,
-            "carbs_g": 49.0,
-            "fat_g": 22.75,
-            "non_soup_weight_g": 350.0,
-            "soup_weight_g": 0.0
-          },
-          "score": {
-            "total": 0.60088165,
-            "acceptability": 0.96977439,
             "eligible": true
           },
           "has_estimated_prices": false
