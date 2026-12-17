@@ -8,7 +8,7 @@
   "published": true,
   "source_url": "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_421_-de.html",
   "price_source_url": "https://tum-dev.github.io/eat-api/mensa-arcisstr/2026/51.json",
-  "fetched_at": "2026-12-16T17:29:41.597406+00:00",
+  "fetched_at": "2026-12-17T13:38:29.289643+00:00",
   "warnings": [],
   "omitted_dishes": [],
   "dishes": [
@@ -55,8 +55,10 @@
         "v"
       ],
       "allergens": [
+        "Ei",
         "Gl",
         "GlW",
+        "Mi",
         "Sl"
       ],
       "additives": [
@@ -84,6 +86,33 @@
       "counter_policy": "none"
     },
     {
+      "name": "Spinatspätzlepfanne mit Bergkäse und abgeschmelzten Zwiebeln",
+      "station": "Unspecified",
+      "station_raw": "",
+      "markers": [],
+      "allergens": [
+        "Ei",
+        "Gl",
+        "GlW",
+        "Mi"
+      ],
+      "additives": [
+        "15"
+      ],
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [],
+      "price": {
+        "base_eur": 0,
+        "per_100g_eur": 0.9,
+        "source": "config"
+      },
+      "campus": "arcisstr",
+      "counter_policy": "none"
+    },
+    {
       "name": "Lasagne Bolognese",
       "station": "Pasta",
       "station_raw": "Pasta",
@@ -100,11 +129,19 @@
       "is_vegetarian": false,
       "dietary_source": "official",
       "source": "official",
-      "api_labels": [],
+      "api_labels": [
+        "BEEF",
+        "CEREAL",
+        "GLUTEN",
+        "LACTOSE",
+        "MEAT",
+        "MILK",
+        "WHEAT"
+      ],
       "price": {
         "base_eur": 1.0,
         "per_100g_eur": 0.9,
-        "source": "config"
+        "source": "eat-api"
       },
       "campus": "arcisstr",
       "counter_policy": "none"
@@ -128,11 +165,21 @@
       "is_vegetarian": false,
       "dietary_source": "official",
       "source": "official",
-      "api_labels": [],
+      "api_labels": [
+        "BARLEY",
+        "CEREAL",
+        "GARLIC",
+        "GLUTEN",
+        "LACTOSE",
+        "MEAT",
+        "MILK",
+        "SOY",
+        "WHEAT"
+      ],
       "price": {
         "base_eur": 5.0,
         "per_100g_eur": 0,
-        "source": "config"
+        "source": "eat-api"
       },
       "campus": "arcisstr",
       "counter_policy": "none"
@@ -247,11 +294,19 @@
       "is_vegetarian": true,
       "dietary_source": "official",
       "source": "official",
-      "api_labels": [],
+      "api_labels": [
+        "CELERY",
+        "CEREAL",
+        "GLUTEN",
+        "LACTOSE",
+        "MILK",
+        "VEGETARIAN",
+        "WHEAT"
+      ],
       "price": {
-        "base_eur": 0,
-        "per_100g_eur": 0.9,
-        "source": "config"
+        "base_eur": 0.0,
+        "per_100g_eur": 0.33,
+        "source": "eat-api"
       },
       "campus": "arcisstr",
       "counter_policy": "none"
@@ -274,11 +329,17 @@
       "is_vegetarian": true,
       "dietary_source": "official",
       "source": "official",
-      "api_labels": [],
+      "api_labels": [
+        "CHICKEN_EGGS",
+        "GARLIC",
+        "LACTOSE",
+        "MILK",
+        "VEGETARIAN"
+      ],
       "price": {
-        "base_eur": 0,
+        "base_eur": 0.0,
         "per_100g_eur": 0.9,
-        "source": "config"
+        "source": "eat-api"
       },
       "campus": "arcisstr",
       "counter_policy": "none"
@@ -344,8 +405,46 @@
         "f"
       ],
       "allergens": [
+        "Ei",
+        "Gl",
+        "GlW",
         "Mi",
-        "So"
+        "So",
+        "Sw"
+      ],
+      "additives": [
+        "5"
+      ],
+      "is_vegan": false,
+      "is_vegetarian": true,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [
+        "LACTOSE",
+        "MILK",
+        "SOY",
+        "VEGETARIAN"
+      ],
+      "price": {
+        "base_eur": 0.0,
+        "per_100g_eur": 0.9,
+        "source": "eat-api"
+      },
+      "campus": "arcisstr",
+      "counter_policy": "none"
+    },
+    {
+      "name": "Schokocreme mit gerösteten Nüssen",
+      "station": "Dessert (Glas)",
+      "station_raw": "",
+      "markers": [
+        "f"
+      ],
+      "allergens": [
+        "En",
+        "Mi",
+        "Sc",
+        "ScC"
       ],
       "additives": [],
       "is_vegan": false,

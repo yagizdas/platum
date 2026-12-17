@@ -8,7 +8,7 @@
   "published": true,
   "source_url": "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_421_-de.html",
   "price_source_url": "https://tum-dev.github.io/eat-api/mensa-arcisstr/2026/51.json",
-  "fetched_at": "2026-12-16T17:29:41.636979+00:00",
+  "fetched_at": "2026-12-17T13:38:29.346753+00:00",
   "warnings": [],
   "omitted_dishes": [],
   "dishes": [
@@ -46,6 +46,36 @@
       "counter_policy": "none"
     },
     {
+      "name": "Pizza Caprese mit Kirschtomaten, Grana Padano und Mozarella",
+      "station": "Pizza",
+      "station_raw": "Pizza",
+      "markers": [],
+      "allergens": [
+        "Ei",
+        "Gl",
+        "GlG",
+        "GlW",
+        "Mi",
+        "So"
+      ],
+      "additives": [
+        "2",
+        "15"
+      ],
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [],
+      "price": {
+        "base_eur": 5.0,
+        "per_100g_eur": 0,
+        "source": "config"
+      },
+      "campus": "arcisstr",
+      "counter_policy": "none"
+    },
+    {
       "name": "Kartoffeleintopf mit Majoran",
       "station": "Studitopf",
       "station_raw": "Studitopf",
@@ -74,6 +104,34 @@
       "counter_policy": "none"
     },
     {
+      "name": "Grießnockerlsuppe",
+      "station": "Unspecified",
+      "station_raw": "",
+      "markers": [
+        "f"
+      ],
+      "allergens": [
+        "Ei",
+        "Gl",
+        "GlW",
+        "Mi",
+        "Sl"
+      ],
+      "additives": [],
+      "is_vegan": false,
+      "is_vegetarian": true,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [],
+      "price": {
+        "base_eur": 0,
+        "per_100g_eur": 0.9,
+        "source": "config"
+      },
+      "campus": "arcisstr",
+      "counter_policy": "none"
+    },
+    {
       "name": "Fleischpflanzerl (1 Stück) mit Kümmelsauce",
       "station": "Fleisch",
       "station_raw": "Fleisch",
@@ -94,11 +152,21 @@
       "is_vegetarian": false,
       "dietary_source": "official",
       "source": "official",
-      "api_labels": [],
+      "api_labels": [
+        "BEEF",
+        "CEREAL",
+        "CHICKEN_EGGS",
+        "GARLIC",
+        "GLUTEN",
+        "MEAT",
+        "MUSTARD",
+        "PORK",
+        "WHEAT"
+      ],
       "price": {
         "base_eur": 1.0,
         "per_100g_eur": 0.9,
-        "source": "config"
+        "source": "eat-api"
       },
       "campus": "arcisstr",
       "counter_policy": "none"
@@ -181,31 +249,9 @@
       "counter_policy": "none"
     },
     {
-      "name": "Tagessuppe",
+      "name": "Grießnockerlsuppe",
       "station": "Tagessupe, Brot, Obst",
       "station_raw": "Tagessupe, Brot, Obst",
-      "markers": [],
-      "allergens": [],
-      "additives": [],
-      "is_vegan": false,
-      "is_vegetarian": false,
-      "dietary_source": "official",
-      "source": "official",
-      "api_labels": [
-        "MEAT"
-      ],
-      "price": {
-        "base_eur": 1.0,
-        "per_100g_eur": 0.9,
-        "source": "eat-api"
-      },
-      "campus": "arcisstr",
-      "counter_policy": "none"
-    },
-    {
-      "name": "Hausgemachtes Tiramisu mit Amaretto",
-      "station": "Dessert (Glas)",
-      "station_raw": "Dessert (Glas)",
       "markers": [
         "f"
       ],
@@ -214,12 +260,33 @@
         "Gl",
         "GlW",
         "Mi",
-        "Sw"
+        "Sl"
       ],
-      "additives": [
-        "5",
-        "99"
+      "additives": [],
+      "is_vegan": false,
+      "is_vegetarian": true,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [],
+      "price": {
+        "base_eur": 0,
+        "per_100g_eur": 0.9,
+        "source": "config"
+      },
+      "campus": "arcisstr",
+      "counter_policy": "none"
+    },
+    {
+      "name": "Schokocreme",
+      "station": "Dessert (Glas)",
+      "station_raw": "Dessert (Glas)",
+      "markers": [
+        "f"
       ],
+      "allergens": [
+        "Mi"
+      ],
+      "additives": [],
       "is_vegan": false,
       "is_vegetarian": true,
       "dietary_source": "official",
