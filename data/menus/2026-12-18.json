@@ -8,7 +8,7 @@
   "published": true,
   "source_url": "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_421_-de.html",
   "price_source_url": "https://tum-dev.github.io/eat-api/mensa-arcisstr/2026/51.json",
-  "fetched_at": "2026-12-17T13:38:29.346753+00:00",
+  "fetched_at": "2026-12-18T13:12:24.091446+00:00",
   "warnings": [],
   "omitted_dishes": [],
   "dishes": [
@@ -51,26 +51,33 @@
       "station_raw": "Pizza",
       "markers": [],
       "allergens": [
-        "Ei",
         "Gl",
         "GlG",
         "GlW",
         "Mi",
         "So"
       ],
-      "additives": [
-        "2",
-        "15"
-      ],
+      "additives": [],
       "is_vegan": false,
       "is_vegetarian": false,
       "dietary_source": "official",
       "source": "official",
-      "api_labels": [],
+      "api_labels": [
+        "BARLEY",
+        "CEREAL",
+        "CHICKEN_EGGS",
+        "GLUTEN",
+        "LACTOSE",
+        "MEAT",
+        "MILK",
+        "PRESERVATIVES",
+        "SOY",
+        "WHEAT"
+      ],
       "price": {
         "base_eur": 5.0,
         "per_100g_eur": 0,
-        "source": "config"
+        "source": "eat-api"
       },
       "campus": "arcisstr",
       "counter_policy": "none"
@@ -122,11 +129,20 @@
       "is_vegetarian": true,
       "dietary_source": "official",
       "source": "official",
-      "api_labels": [],
+      "api_labels": [
+        "CELERY",
+        "CEREAL",
+        "CHICKEN_EGGS",
+        "GLUTEN",
+        "LACTOSE",
+        "MILK",
+        "VEGETARIAN",
+        "WHEAT"
+      ],
       "price": {
-        "base_eur": 0,
-        "per_100g_eur": 0.9,
-        "source": "config"
+        "base_eur": 0.0,
+        "per_100g_eur": 0.33,
+        "source": "eat-api"
       },
       "campus": "arcisstr",
       "counter_policy": "none"
@@ -167,6 +183,51 @@
         "base_eur": 1.0,
         "per_100g_eur": 0.9,
         "source": "eat-api"
+      },
+      "campus": "arcisstr",
+      "counter_policy": "none"
+    },
+    {
+      "name": "Gebratene Hähnchenkeule (1 Stück)",
+      "station": "Unspecified",
+      "station_raw": "",
+      "markers": [],
+      "allergens": [],
+      "additives": [],
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [],
+      "price": {
+        "base_eur": 1.0,
+        "per_100g_eur": 0.9,
+        "source": "config"
+      },
+      "campus": "arcisstr",
+      "counter_policy": "none"
+    },
+    {
+      "name": "Schweineschnitzel Wiener Art (1 Stück)",
+      "station": "Fleisch",
+      "station_raw": "Fleisch",
+      "markers": [
+        "S"
+      ],
+      "allergens": [
+        "Gl",
+        "GlW"
+      ],
+      "additives": [],
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [],
+      "price": {
+        "base_eur": 1.0,
+        "per_100g_eur": 0.9,
+        "source": "config"
       },
       "campus": "arcisstr",
       "counter_policy": "none"
@@ -267,11 +328,20 @@
       "is_vegetarian": true,
       "dietary_source": "official",
       "source": "official",
-      "api_labels": [],
+      "api_labels": [
+        "CELERY",
+        "CEREAL",
+        "CHICKEN_EGGS",
+        "GLUTEN",
+        "LACTOSE",
+        "MILK",
+        "VEGETARIAN",
+        "WHEAT"
+      ],
       "price": {
-        "base_eur": 0,
-        "per_100g_eur": 0.9,
-        "source": "config"
+        "base_eur": 0.0,
+        "per_100g_eur": 0.33,
+        "source": "eat-api"
       },
       "campus": "arcisstr",
       "counter_policy": "none"
@@ -291,11 +361,15 @@
       "is_vegetarian": true,
       "dietary_source": "official",
       "source": "official",
-      "api_labels": [],
+      "api_labels": [
+        "LACTOSE",
+        "MILK",
+        "VEGETARIAN"
+      ],
       "price": {
-        "base_eur": 0,
+        "base_eur": 0.0,
         "per_100g_eur": 0.9,
-        "source": "config"
+        "source": "eat-api"
       },
       "campus": "arcisstr",
       "counter_policy": "none"
