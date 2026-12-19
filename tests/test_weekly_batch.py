@@ -72,17 +72,19 @@ def test_late_current_week_refresh_keeps_next_weeks_public_index(tmp_path, confi
         assert read_json(tmp_path / 'data' / filename) == payload
 
 
-def test_missing_source_date_preserves_public_batch_and_sunday_can_retry(tmp_path, config, fixture_menu):
+def test_unpublished_holiday_publishes_rest_of_week_and_retries(tmp_path, config, fixture_menu):
     monday, menus, proposer = batch_fixture(tmp_path, fixture_menu)
-    old = {'week_start': '2026-11-23', 'days': []}
-    write_json(tmp_path / 'data/week.json', old)
-    menus['2026-12-04']['published'] = False
-    assert not run_batch(monday, config, root=tmp_path, scraper=Mock(return_value=menus), tagger=Mock(), proposer=proposer)
-    assert read_json(tmp_path / 'data/week.json') == old
-    assert not batch_ready(tmp_path, monday)
-    menus['2026-12-04']['published'] = True
+    write_json(tmp_path / 'data/week.json', {'week_start': '2026-11-23', 'days': []})
+    menus['2026-12-04'].update(state='closed', dishes=[], published=False)
     assert run_batch(monday, config, root=tmp_path, scraper=Mock(return_value=menus), tagger=Mock(), proposer=proposer)
-    assert read_json(tmp_path / 'data/week.json')['valid_through'] == '2026-12-04'
+    week = read_json(tmp_path / 'data/week.json')
+    assert week['week_start'] == '2026-11-30'
+    assert {row['date']: row['state'] for row in week['days']}['2026-12-04'] == 'closed'
+    assert not batch_ready(tmp_path, monday)  # later runs retry the missing date
+    menus['2026-12-04'] = {**copy.deepcopy(menus['2026-12-03']), 'date': '2026-12-04', 'published': True}
+    assert run_batch(monday, config, root=tmp_path, scraper=Mock(return_value=menus), tagger=Mock(), proposer=proposer)
+    assert batch_ready(tmp_path, monday)
+    assert {row['date']: row['state'] for row in read_json(tmp_path / 'data/week.json')['days']}['2026-12-04'] == 'open'
 
 
 def test_unpublished_empty_week_cannot_replace_current_menus(tmp_path, config, fixture_menu):

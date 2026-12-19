@@ -906,6 +906,8 @@
       const row={date:data.date,state:data.state};
       selectedDate=explicit || (defaultMenuDay({days:[row]}) || {date:berlinDate()}).date;
       stale=data.date!==selectedDate || (!explicit && !defaultMenuDay({days:[row]}));
+      // An expired week must show the weekend/holiday wait state, not a date-mismatch error.
+      if(stale && !explicit) throw new Error('No current menu');
       const broken=await reportClient.broken(selectedDate);
       if(revision!==campusRevision) return;
       dateLabel(selectedDate);brokenKeys=new Set(broken);render();$('notice').textContent=(data.warnings || []).join(' ');

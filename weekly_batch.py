@@ -50,6 +50,9 @@ def run_batch(monday, config, *, root=ROOT, scraper=scrape_week, tagger=tag_menu
     cache_path = root / 'data/dish_cache.json'
     proposals_dir = data / 'proposals'
     errors = []
+    # Dates the source hasn't listed yet (holidays, partial publication) publish as
+    # closed but keep the batch incomplete so later runs retry them.
+    pending = []
     try:
         menus = scraper(monday, config, weeks=1)
     except (OSError, RuntimeError, ValueError) as exc:
@@ -73,7 +76,7 @@ def run_batch(monday, config, *, root=ROOT, scraper=scrape_week, tagger=tag_menu
         if menu.get('state') == 'unavailable':
             errors.append(f'{day}: menu prices or source unavailable')
         if menu.get('published') is False:
-            errors.append(f'{day}: source has not published this date yet')
+            pending.append(f'{day}: source has not published this date yet')
         save_menu(data / 'menus' / f'{day}.json', menu, today(config))
         try:
             failures = []
@@ -135,9 +138,11 @@ def run_batch(monday, config, *, root=ROOT, scraper=scrape_week, tagger=tag_menu
                 write_json(data / 'today.json', days.get(current, days[dates[0]]))
                 write_json(data / 'week.json', index)
     write_json(data / 'batches' / f'{monday}.json',
-               {'complete': not errors, 'dates': dates, 'errors': errors})
+               {'complete': not errors and not pending, 'dates': dates, 'errors': errors + pending})
     for error in errors:
         print(error, file=sys.stderr)
+    for note in pending:
+        print(f'{note}; published as closed, will retry.')
     return not errors
 
 

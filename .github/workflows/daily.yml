@@ -3,9 +3,10 @@ name: Refresh menus and publish
 on:
   schedule:
     - cron: '30 6 * * 1-5' # Refresh current Garching recipes each weekday before lunch
-    # GitHub cron is UTC; run both offsets and let the batch step keep only 14:30 in Berlin.
-    - cron: '30 12,13 * * 5'
-    - cron: '30 7 * * 6,0' # Saturday batch; Sunday skips completed batches or retries failures
+    # GitHub cron is UTC and often fires hours late; every slot from 14:30 Berlin on runs
+    # the batch, and completed batches skip all fetches, so extra slots are cheap retries.
+    - cron: '30 12,13,16,19 * * 5'
+    - cron: '30 7,13,19 * * 6,0' # Weekend retries until the batch is complete
   workflow_dispatch:
 
 concurrency:
@@ -43,9 +44,9 @@ jobs:
             else
               python weekly_batch.py --campus all --current-week --refresh
             fi
-          elif [[ "${{ github.event.schedule }}" == '30 12,13 * * 5' ]] &&
-               [[ "$(TZ=Europe/Berlin date +%H:%M)" != '14:30' ]]; then
-            echo 'Skipping the inactive daylight-saving offset.'
+          elif [[ "${{ github.event.schedule }}" == '30 12,13,16,19 * * 5' ]] &&
+               [[ "$(TZ=Europe/Berlin date +%H%M)" -lt 1430 ]]; then
+            echo 'Skipping a Friday slot before 14:30 in Berlin.'
           else
             python weekly_batch.py
           fi
