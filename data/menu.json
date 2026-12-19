@@ -1,48 +1,37 @@
 {
   "schema_version": 1,
-  "date": "2026-12-14",
+  "date": "2026-12-21",
   "mensa": "Mensa Arcisstraße",
   "campus": "arcisstr",
   "state": "open",
   "source": "official",
   "published": true,
   "source_url": "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_421_-de.html",
-  "price_source_url": "https://tum-dev.github.io/eat-api/mensa-arcisstr/2026/51.json",
-  "fetched_at": "2026-12-15T02:27:25.503679+00:00",
+  "price_source_url": "https://tum-dev.github.io/eat-api/mensa-arcisstr/2026/52.json",
+  "fetched_at": "2026-12-19T17:44:23.279663+00:00",
   "warnings": [],
   "omitted_dishes": [],
   "dishes": [
     {
-      "name": "Teigtaschen gefüllt mit Trüffel und Käse in Weißweinsauce",
+      "name": "Pasta Verdura",
       "station": "Pasta",
       "station_raw": "Pasta",
       "markers": [
-        "f"
+        "v"
       ],
       "allergens": [
-        "Ei",
         "Gl",
-        "GlW",
-        "Mi",
-        "Sw"
+        "GlW"
       ],
-      "additives": [
-        "5",
-        "99"
-      ],
-      "is_vegan": false,
+      "additives": [],
+      "is_vegan": true,
       "is_vegetarian": true,
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
-        "ALCOHOL",
         "CEREAL",
-        "CHICKEN_EGGS",
         "GLUTEN",
-        "LACTOSE",
-        "MILK",
-        "SULFITES",
-        "SULPHURS",
+        "VEGAN",
         "VEGETARIAN",
         "WHEAT"
       ],
@@ -55,100 +44,20 @@
       "counter_policy": "none"
     },
     {
-      "name": "Pizza Regina mit (Vorder-)Schinken und Champignons",
-      "station": "Pizza",
-      "station_raw": "Pizza",
-      "markers": [
-        "S"
-      ],
-      "allergens": [
-        "Gl",
-        "GlG",
-        "GlW",
-        "Mi",
-        "So"
-      ],
-      "additives": [
-        "2",
-        "3",
-        "8"
-      ],
-      "is_vegan": false,
-      "is_vegetarian": false,
-      "dietary_source": "official",
-      "source": "official",
-      "api_labels": [
-        "ANTIOXIDANTS",
-        "BARLEY",
-        "CEREAL",
-        "GLUTEN",
-        "LACTOSE",
-        "MEAT",
-        "MILK",
-        "PHOSPHATES",
-        "PORK",
-        "PRESERVATIVES",
-        "SOY",
-        "WHEAT"
-      ],
-      "price": {
-        "base_eur": 5.0,
-        "per_100g_eur": 0,
-        "source": "eat-api"
-      },
-      "campus": "arcisstr",
-      "counter_policy": "none"
-    },
-    {
-      "name": "Gebratener Wildschweinrücken (1 Scheibe) in Preiselbeer- Pfefferrahmsauce",
-      "station": "Grill",
-      "station_raw": "Grill",
-      "markers": [],
-      "allergens": [
-        "Gl",
-        "GlW",
-        "Mi",
-        "Sw"
-      ],
-      "additives": [
-        "5",
-        "99"
-      ],
-      "is_vegan": false,
-      "is_vegetarian": false,
-      "dietary_source": "official",
-      "source": "official",
-      "api_labels": [
-        "ALCOHOL",
-        "CEREAL",
-        "GLUTEN",
-        "LACTOSE",
-        "MEAT",
-        "MILK",
-        "SULFITES",
-        "SULPHURS",
-        "WHEAT"
-      ],
-      "price": {
-        "base_eur": 1.0,
-        "per_100g_eur": 0.9,
-        "source": "eat-api"
-      },
-      "campus": "arcisstr",
-      "counter_policy": "none"
-    },
-    {
-      "name": "Tofugeschnetzeltes asiatische Art",
+      "name": "Curry-Mie-Nudeln mit Asiagemüse",
       "station": "Wok",
       "station_raw": "Wok",
       "markers": [
         "v"
       ],
       "allergens": [
+        "Gl",
+        "GlW",
+        "Se",
+        "Sf",
         "So"
       ],
       "additives": [
-        "Kn",
         "2"
       ],
       "is_vegan": true,
@@ -156,11 +65,16 @@
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
-        "GARLIC",
+        "CEREAL",
+        "GLUTEN",
+        "MUSTARD",
         "PRESERVATIVES",
+        "SESAME",
+        "SHELL_FRUITS",
         "SOY",
         "VEGAN",
-        "VEGETARIAN"
+        "VEGETARIAN",
+        "WHEAT"
       ],
       "price": {
         "base_eur": 0.0,
@@ -171,21 +85,60 @@
       "counter_policy": "none"
     },
     {
-      "name": "Kartoffelgulasch mit Paprika",
+      "name": "Cremige Kürbissuppe mit gerösteten Kernen",
       "station": "Studitopf",
       "station_raw": "Studitopf",
       "markers": [
+        "f"
+      ],
+      "allergens": [
+        "Gl",
+        "GlW",
+        "Mi"
+      ],
+      "additives": [],
+      "is_vegan": false,
+      "is_vegetarian": true,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [
+        "CEREAL",
+        "GLUTEN",
+        "LACTOSE",
+        "MILK",
+        "VEGETARIAN",
+        "WHEAT"
+      ],
+      "price": {
+        "base_eur": 0.0,
+        "per_100g_eur": 0.33,
+        "source": "eat-api"
+      },
+      "campus": "arcisstr",
+      "counter_policy": "none"
+    },
+    {
+      "name": "Bulgur-Gemüse-Pfanne",
+      "station": "Unspecified",
+      "station_raw": "",
+      "markers": [
         "v"
       ],
-      "allergens": [],
+      "allergens": [
+        "Gl",
+        "GlW"
+      ],
       "additives": [],
       "is_vegan": true,
       "is_vegetarian": true,
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
+        "CEREAL",
+        "GLUTEN",
         "VEGAN",
-        "VEGETARIAN"
+        "VEGETARIAN",
+        "WHEAT"
       ],
       "price": {
         "base_eur": 0.0,
@@ -196,120 +149,48 @@
       "counter_policy": "none"
     },
     {
-      "name": "Steinpilzcremesuppe",
+      "name": "Polenta mit Paprika",
       "station": "Unspecified",
       "station_raw": "",
       "markers": [
-        "f"
+        "v"
       ],
       "allergens": [
-        "Gl",
-        "GlW",
-        "Mi",
-        "Sw"
-      ],
-      "additives": [
-        "5",
-        "99"
-      ],
-      "is_vegan": false,
-      "is_vegetarian": true,
-      "dietary_source": "official",
-      "source": "official",
-      "api_labels": [
-        "ALCOHOL",
-        "CEREAL",
-        "GLUTEN",
-        "LACTOSE",
-        "MILK",
-        "SULFITES",
-        "SULPHURS",
-        "VEGETARIAN",
-        "WHEAT"
-      ],
-      "price": {
-        "base_eur": 0.0,
-        "per_100g_eur": 0.33,
-        "source": "eat-api"
-      },
-      "campus": "arcisstr",
-      "counter_policy": "none"
-    },
-    {
-      "name": "Blumenkohl-Käse-Medaillon mit Salsa",
-      "station": "Vegetarisch/fleischlos",
-      "station_raw": "Vegetarisch/fleischlos",
-      "markers": [
-        "f"
-      ],
-      "allergens": [
-        "Gl",
-        "GlW",
-        "Mi",
-        "Sl"
-      ],
-      "additives": [
-        "11"
-      ],
-      "is_vegan": false,
-      "is_vegetarian": true,
-      "dietary_source": "official",
-      "source": "official",
-      "api_labels": [
-        "CELERY",
-        "CEREAL",
-        "GLUTEN",
-        "LACTOSE",
-        "MILK",
-        "SWEETENERS",
-        "VEGETARIAN",
-        "WHEAT"
-      ],
-      "price": {
-        "base_eur": 0.0,
-        "per_100g_eur": 0.9,
-        "source": "eat-api"
-      },
-      "campus": "arcisstr",
-      "counter_policy": "none"
-    },
-    {
-      "name": "Hähnchenschnitzel mit Kürbiskernpanade (1 Stück) und Bratensauce",
-      "station": "Fleisch",
-      "station_raw": "Fleisch",
-      "markers": [],
-      "allergens": [
-        "Ei",
+        "En",
         "Gl",
         "GlW"
       ],
       "additives": [],
-      "is_vegan": false,
-      "is_vegetarian": false,
+      "is_vegan": true,
+      "is_vegetarian": true,
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
         "CEREAL",
-        "CHICKEN_EGGS",
         "GLUTEN",
-        "MEAT",
+        "PEANUTS",
+        "VEGAN",
+        "VEGETARIAN",
         "WHEAT"
       ],
       "price": {
-        "base_eur": 1.0,
-        "per_100g_eur": 0.9,
+        "base_eur": 0.0,
+        "per_100g_eur": 0.33,
         "source": "eat-api"
       },
       "campus": "arcisstr",
       "counter_policy": "none"
     },
     {
-      "name": "Zanderfilet (1 Stück) nach Müllerin Art mit Zitronensauce",
-      "station": "Fisch",
-      "station_raw": "Fisch",
-      "markers": [],
+      "name": "Hackfleischbällchen (9 Stück) mit Rahmsauce",
+      "station": "Fleisch",
+      "station_raw": "Fleisch",
+      "markers": [
+        "R",
+        "S"
+      ],
       "allergens": [
-        "Fi",
+        "Ei",
         "Gl",
         "GlW",
         "Mi"
@@ -320,15 +201,18 @@
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
+        "BEEF",
         "CEREAL",
-        "FISH",
+        "CHICKEN_EGGS",
         "GLUTEN",
         "LACTOSE",
+        "MEAT",
         "MILK",
+        "PORK",
         "WHEAT"
       ],
       "price": {
-        "base_eur": 1.5,
+        "base_eur": 1.0,
         "per_100g_eur": 0.9,
         "source": "eat-api"
       },
@@ -336,37 +220,81 @@
       "counter_policy": "none"
     },
     {
-      "name": "Remouladensuce",
-      "station": "Unspecified",
-      "station_raw": "",
+      "name": "Hähnchenknusperfilet (1 Stück) mit Tomatensalsa",
+      "station": "Fleisch",
+      "station_raw": "Fleisch",
       "markers": [],
       "allergens": [
-        "Ei",
         "Gl",
-        "GlW",
-        "Mi",
-        "Sf"
+        "GlW"
       ],
-      "additives": [
-        "9"
-      ],
+      "additives": [],
       "is_vegan": false,
       "is_vegetarian": false,
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
         "CEREAL",
-        "CHICKEN_EGGS",
         "GLUTEN",
-        "LACTOSE",
         "MEAT",
-        "MILK",
-        "MUSTARD",
-        "SWEETENERS",
         "WHEAT"
       ],
       "price": {
         "base_eur": 1.0,
+        "per_100g_eur": 0.9,
+        "source": "eat-api"
+      },
+      "campus": "arcisstr",
+      "counter_policy": "none"
+    },
+    {
+      "name": "Tagessuppe",
+      "station": "Tagessupe, Brot, Obst",
+      "station_raw": "Tagessupe, Brot, Obst",
+      "markers": [],
+      "allergens": [],
+      "additives": [],
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [
+        "MEAT"
+      ],
+      "price": {
+        "base_eur": 1.0,
+        "per_100g_eur": 0.9,
+        "source": "eat-api"
+      },
+      "campus": "arcisstr",
+      "counter_policy": "none"
+    },
+    {
+      "name": "Kirsch-Mascarpone-Creme",
+      "station": "Dessert (Glas)",
+      "station_raw": "Dessert (Glas)",
+      "markers": [
+        "f"
+      ],
+      "allergens": [
+        "Mi",
+        "Sc",
+        "ScM"
+      ],
+      "additives": [],
+      "is_vegan": false,
+      "is_vegetarian": true,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [
+        "ALMONDS",
+        "LACTOSE",
+        "MILK",
+        "SHELL_FRUITS",
+        "VEGETARIAN"
+      ],
+      "price": {
+        "base_eur": 0.0,
         "per_100g_eur": 0.9,
         "source": "eat-api"
       },

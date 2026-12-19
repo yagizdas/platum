@@ -1,48 +1,42 @@
 {
   "schema_version": 1,
-  "date": "2026-12-14",
+  "date": "2026-12-21",
   "mensa": "Mensa Garching",
   "campus": "garching",
   "state": "open",
   "source": "official",
   "published": true,
   "source_url": "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_422_-de.html",
-  "price_source_url": "https://tum-dev.github.io/eat-api/mensa-garching/2026/51.json",
-  "fetched_at": "2026-12-15T02:27:43.551185+00:00",
+  "price_source_url": "https://tum-dev.github.io/eat-api/mensa-garching/2026/52.json",
+  "fetched_at": "2026-12-19T17:44:26.224634+00:00",
   "warnings": [],
   "omitted_dishes": [],
   "dishes": [
     {
-      "name": "Teigtaschen gefüllt mit Trüffel und Käse in Weißweinsauce",
+      "name": "Pasta Verdura",
       "station": "Pasta",
       "station_raw": "Pasta",
       "markers": [
-        "f"
+        "v"
       ],
       "allergens": [
-        "Ei",
         "Gl",
         "GlW",
-        "Mi",
-        "Sw"
+        "Sl"
       ],
       "additives": [
-        "5",
-        "99"
+        "Kn"
       ],
-      "is_vegan": false,
+      "is_vegan": true,
       "is_vegetarian": true,
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
-        "ALCOHOL",
+        "CELERY",
         "CEREAL",
-        "CHICKEN_EGGS",
+        "GARLIC",
         "GLUTEN",
-        "LACTOSE",
-        "MILK",
-        "SULFITES",
-        "SULPHURS",
+        "VEGAN",
         "VEGETARIAN",
         "WHEAT"
       ],
@@ -55,56 +49,22 @@
       "counter_policy": "published_stations"
     },
     {
-      "name": "Wildschweinbratwurst (1 Stück)",
-      "station": "Grill",
-      "station_raw": "Grill",
-      "markers": [
-        "S"
-      ],
-      "allergens": [],
-      "additives": [
-        "8"
-      ],
-      "is_vegan": false,
-      "is_vegetarian": false,
-      "dietary_source": "official",
-      "source": "official",
-      "api_labels": [
-        "MEAT",
-        "PHOSPHATES",
-        "PORK"
-      ],
-      "price": {
-        "base_eur": 0.5,
-        "per_100g_eur": 0.9,
-        "source": "eat-api"
-      },
-      "campus": "garching",
-      "counter_policy": "published_stations"
-    },
-    {
-      "name": "Tofugeschnetzeltes asiatische Art",
+      "name": "Asiatische Reispfanne mit Gemüse und Ei",
       "station": "Wok",
       "station_raw": "Wok",
       "markers": [
-        "v"
+        "f"
       ],
       "allergens": [
-        "So"
+        "Ei"
       ],
-      "additives": [
-        "Kn",
-        "2"
-      ],
-      "is_vegan": true,
+      "additives": [],
+      "is_vegan": false,
       "is_vegetarian": true,
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
-        "GARLIC",
-        "PRESERVATIVES",
-        "SOY",
-        "VEGAN",
+        "CHICKEN_EGGS",
         "VEGETARIAN"
       ],
       "price": {
@@ -116,19 +76,22 @@
       "counter_policy": "published_stations"
     },
     {
-      "name": "Kartoffelgulasch mit Paprika",
+      "name": "Champignonreistopf",
       "station": "Studitopf",
       "station_raw": "Studitopf",
       "markers": [
         "v"
       ],
-      "allergens": [],
+      "allergens": [
+        "Sl"
+      ],
       "additives": [],
       "is_vegan": true,
       "is_vegetarian": true,
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
+        "CELERY",
         "VEGAN",
         "VEGETARIAN"
       ],
@@ -141,37 +104,41 @@
       "counter_policy": "published_stations"
     },
     {
-      "name": "Blumenkohl-Käse-Medaillon mit Salsa",
-      "station": "Vegetarisch/fleischlos",
-      "station_raw": "Vegetarisch/fleischlos",
-      "markers": [
-        "f"
-      ],
+      "name": "Köttbulla (9 Stück) mit BBQ-Sauce",
+      "station": "Fleisch",
+      "station_raw": "Fleisch",
+      "markers": [],
       "allergens": [
+        "Ei",
         "Gl",
         "GlW",
         "Mi",
         "Sl"
       ],
       "additives": [
+        "1",
+        "8",
         "11"
       ],
       "is_vegan": false,
-      "is_vegetarian": true,
+      "is_vegetarian": false,
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
         "CELERY",
         "CEREAL",
+        "CHICKEN_EGGS",
+        "DYESTUFF",
         "GLUTEN",
         "LACTOSE",
+        "MEAT",
         "MILK",
+        "PHOSPHATES",
         "SWEETENERS",
-        "VEGETARIAN",
         "WHEAT"
       ],
       "price": {
-        "base_eur": 0.0,
+        "base_eur": 1.0,
         "per_100g_eur": 0.9,
         "source": "eat-api"
       },
@@ -179,12 +146,11 @@
       "counter_policy": "published_stations"
     },
     {
-      "name": "Hähnchenschnitzel mit Kürbiskernpanade (1 Stück) und Bratensauce",
+      "name": "Hähnchenknusperfilet (1 Stück) mit Tomatensalsa",
       "station": "Fleisch",
       "station_raw": "Fleisch",
       "markers": [],
       "allergens": [
-        "Ei",
         "Gl",
         "GlW"
       ],
@@ -195,7 +161,6 @@
       "source": "official",
       "api_labels": [
         "CEREAL",
-        "CHICKEN_EGGS",
         "GLUTEN",
         "MEAT",
         "WHEAT"
@@ -209,27 +174,21 @@
       "counter_policy": "published_stations"
     },
     {
-      "name": "Erbsensuppe",
+      "name": "Kartoffelsuppe mit Lauch",
       "station": "Tagessupe, Brot, Obst",
       "station_raw": "Tagessupe, Brot, Obst",
       "markers": [
         "v"
       ],
-      "allergens": [
-        "Gl",
-        "GlW"
-      ],
+      "allergens": [],
       "additives": [],
       "is_vegan": true,
       "is_vegetarian": true,
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
-        "CEREAL",
-        "GLUTEN",
         "VEGAN",
-        "VEGETARIAN",
-        "WHEAT"
+        "VEGETARIAN"
       ],
       "price": {
         "base_eur": 0.0,
@@ -240,7 +199,7 @@
       "counter_policy": "published_stations"
     },
     {
-      "name": "Bratapfelcreme mit Mascarpone",
+      "name": "Kirsch-Mascarpone-Creme",
       "station": "Dessert (Glas)",
       "station_raw": "Dessert (Glas)",
       "markers": [
@@ -251,19 +210,15 @@
         "Sc",
         "ScM"
       ],
-      "additives": [
-        "3"
-      ],
+      "additives": [],
       "is_vegan": false,
       "is_vegetarian": true,
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
         "ALMONDS",
-        "ANTIOXIDANTS",
         "LACTOSE",
         "MILK",
-        "SHELLFISH",
         "SHELL_FRUITS",
         "VEGETARIAN"
       ],
