@@ -8,9 +8,55 @@
   "published": true,
   "source_url": "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_422_-de.html",
   "price_source_url": "https://tum-dev.github.io/eat-api/mensa-garching/2026/52.json",
-  "fetched_at": "2026-12-20T22:45:13.746366+00:00",
-  "warnings": [],
-  "omitted_dishes": [],
+  "fetched_at": "2026-12-21T15:59:24.288876+00:00",
+  "warnings": [
+    "2 published dish(es) omitted: no unambiguous student price match."
+  ],
+  "omitted_dishes": [
+    {
+      "name": "Asiatische Reispfanne mit Gemüse",
+      "station": "Wok",
+      "station_raw": "Wok",
+      "markers": [
+        "v"
+      ],
+      "allergens": [],
+      "additives": [],
+      "is_vegan": true,
+      "is_vegetarian": true,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [],
+      "price": {
+        "base_eur": 0,
+        "per_100g_eur": 0.9,
+        "source": "config"
+      },
+      "omission_reason": "unmatched_student_price"
+    },
+    {
+      "name": "Schweineschnitzel (1 Stück) mit Tomatensalsa",
+      "station": "Fleisch",
+      "station_raw": "Fleisch",
+      "markers": [],
+      "allergens": [
+        "Gl",
+        "GlW"
+      ],
+      "additives": [],
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [],
+      "price": {
+        "base_eur": 1.0,
+        "per_100g_eur": 0.9,
+        "source": "config"
+      },
+      "omission_reason": "unmatched_student_price"
+    }
+  ],
   "dishes": [
     {
       "name": "Pasta Verdura",
@@ -39,33 +85,6 @@
         "VEGAN",
         "VEGETARIAN",
         "WHEAT"
-      ],
-      "price": {
-        "base_eur": 0.0,
-        "per_100g_eur": 0.9,
-        "source": "eat-api"
-      },
-      "campus": "garching",
-      "counter_policy": "published_stations"
-    },
-    {
-      "name": "Asiatische Reispfanne mit Gemüse und Ei",
-      "station": "Wok",
-      "station_raw": "Wok",
-      "markers": [
-        "f"
-      ],
-      "allergens": [
-        "Ei"
-      ],
-      "additives": [],
-      "is_vegan": false,
-      "is_vegetarian": true,
-      "dietary_source": "official",
-      "source": "official",
-      "api_labels": [
-        "CHICKEN_EGGS",
-        "VEGETARIAN"
       ],
       "price": {
         "base_eur": 0.0,
@@ -135,34 +154,6 @@
         "MILK",
         "PHOSPHATES",
         "SWEETENERS",
-        "WHEAT"
-      ],
-      "price": {
-        "base_eur": 1.0,
-        "per_100g_eur": 0.9,
-        "source": "eat-api"
-      },
-      "campus": "garching",
-      "counter_policy": "published_stations"
-    },
-    {
-      "name": "Hähnchenknusperfilet (1 Stück) mit Tomatensalsa",
-      "station": "Fleisch",
-      "station_raw": "Fleisch",
-      "markers": [],
-      "allergens": [
-        "Gl",
-        "GlW"
-      ],
-      "additives": [],
-      "is_vegan": false,
-      "is_vegetarian": false,
-      "dietary_source": "official",
-      "source": "official",
-      "api_labels": [
-        "CEREAL",
-        "GLUTEN",
-        "MEAT",
         "WHEAT"
       ],
       "price": {
