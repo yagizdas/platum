@@ -8,58 +8,55 @@
   "published": true,
   "source_url": "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_422_-de.html",
   "price_source_url": "https://tum-dev.github.io/eat-api/mensa-garching/2026/52.json",
-  "fetched_at": "2026-12-21T15:59:24.398407+00:00",
+  "fetched_at": "2026-12-22T14:29:47.926881+00:00",
   "warnings": [
-    "1 unnamed soup(s) excluded from recommendations until the official recipe is published.",
-    "1 published dish(es) omitted: no unambiguous student price match."
+    "2 published dish(es) omitted: no unambiguous student price match."
   ],
   "omitted_dishes": [
     {
-      "name": "Tagessuppe",
+      "name": "Vegane Kräutercremesuppe",
       "station": "Tagessupe, Brot, Obst",
       "station_raw": "Tagessupe, Brot, Obst",
-      "markers": [],
-      "allergens": [],
-      "additives": [],
-      "is_vegan": false,
-      "is_vegetarian": false,
-      "dietary_source": "official",
-      "source": "official",
-      "api_labels": [
-        "MEAT"
-      ],
-      "price": {
-        "base_eur": 1.0,
-        "per_100g_eur": 0.9,
-        "source": "eat-api"
-      },
-      "omission_reason": "unspecified_recipe"
-    },
-    {
-      "name": "Cevapcici (5 Stück) mit Ajvar",
-      "station": "Unspecified",
-      "station_raw": "",
       "markers": [
-        "R"
+        "v"
       ],
       "allergens": [
-        "Ei",
         "Gl",
-        "GlW",
-        "Sf",
-        "Sl",
-        "So"
+        "GlW"
       ],
       "additives": [
-        "Kn"
+        "1"
       ],
-      "is_vegan": false,
-      "is_vegetarian": false,
+      "is_vegan": true,
+      "is_vegetarian": true,
       "dietary_source": "official",
       "source": "official",
       "api_labels": [],
       "price": {
-        "base_eur": 1.0,
+        "base_eur": 0,
+        "per_100g_eur": 0.9,
+        "source": "config"
+      },
+      "omission_reason": "unmatched_student_price"
+    },
+    {
+      "name": "Quark mit gemischten Beeren",
+      "station": "Dessert (Glas)",
+      "station_raw": "Dessert (Glas)",
+      "markers": [
+        "f"
+      ],
+      "allergens": [
+        "Mi"
+      ],
+      "additives": [],
+      "is_vegan": false,
+      "is_vegetarian": true,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [],
+      "price": {
+        "base_eur": 0,
         "per_100g_eur": 0.9,
         "source": "config"
       },
@@ -164,27 +161,41 @@
       "counter_policy": "published_stations"
     },
     {
-      "name": "Joghurt mit gemischten Beeren",
-      "station": "Dessert (Glas)",
-      "station_raw": "Dessert (Glas)",
+      "name": "Cevapcici (5 Stück) mit Ajvar",
+      "station": "Unspecified",
+      "station_raw": "",
       "markers": [
-        "f"
+        "R"
       ],
       "allergens": [
-        "Mi"
+        "Ei",
+        "Gl",
+        "GlW",
+        "Sf",
+        "Sl",
+        "So"
       ],
-      "additives": [],
+      "additives": [
+        "Kn"
+      ],
       "is_vegan": false,
-      "is_vegetarian": true,
+      "is_vegetarian": false,
       "dietary_source": "official",
       "source": "official",
       "api_labels": [
-        "LACTOSE",
-        "MILK",
-        "VEGETARIAN"
+        "BEEF",
+        "CELERY",
+        "CEREAL",
+        "CHICKEN_EGGS",
+        "GARLIC",
+        "GLUTEN",
+        "MEAT",
+        "MUSTARD",
+        "SOY",
+        "WHEAT"
       ],
       "price": {
-        "base_eur": 0.0,
+        "base_eur": 1.0,
         "per_100g_eur": 0.9,
         "source": "eat-api"
       },

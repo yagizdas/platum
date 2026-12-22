@@ -8,63 +8,9 @@
   "published": true,
   "source_url": "https://www.studierendenwerk-muenchen-oberbayern.de/gastronomie/speiseplan/speiseplan_422_-de.html",
   "price_source_url": "https://tum-dev.github.io/eat-api/mensa-garching/2026/52.json",
-  "fetched_at": "2026-12-21T15:59:24.347350+00:00",
-  "warnings": [
-    "2 published dish(es) omitted: no unambiguous student price match."
-  ],
-  "omitted_dishes": [
-    {
-      "name": "Hackfleischbällchen (9 Stück) mit Rahmsauce",
-      "station": "Fleisch",
-      "station_raw": "Fleisch",
-      "markers": [
-        "R",
-        "S"
-      ],
-      "allergens": [
-        "Ei",
-        "Gl",
-        "GlW",
-        "Mi"
-      ],
-      "additives": [],
-      "is_vegan": false,
-      "is_vegetarian": false,
-      "dietary_source": "official",
-      "source": "official",
-      "api_labels": [],
-      "price": {
-        "base_eur": 1.0,
-        "per_100g_eur": 0.9,
-        "source": "config"
-      },
-      "omission_reason": "unmatched_student_price"
-    },
-    {
-      "name": "Karotten-Ingwer-Suppe",
-      "station": "Tagessupe, Brot, Obst",
-      "station_raw": "Tagessupe, Brot, Obst",
-      "markers": [
-        "v"
-      ],
-      "allergens": [
-        "Gl",
-        "GlW"
-      ],
-      "additives": [],
-      "is_vegan": true,
-      "is_vegetarian": true,
-      "dietary_source": "official",
-      "source": "official",
-      "api_labels": [],
-      "price": {
-        "base_eur": 0,
-        "per_100g_eur": 0.9,
-        "source": "config"
-      },
-      "omission_reason": "unmatched_student_price"
-    }
-  ],
+  "fetched_at": "2026-12-22T14:29:47.901830+00:00",
+  "warnings": [],
+  "omitted_dishes": [],
   "dishes": [
     {
       "name": "Pasta mit Ricotta, Tomaten, Paprika",
@@ -108,7 +54,8 @@
       ],
       "allergens": [
         "Gl",
-        "GlW"
+        "GlW",
+        "So"
       ],
       "additives": [
         "1"
@@ -140,7 +87,9 @@
       "markers": [
         "v"
       ],
-      "allergens": [],
+      "allergens": [
+        "Sl"
+      ],
       "additives": [],
       "is_vegan": true,
       "is_vegetarian": true,
@@ -168,11 +117,13 @@
       ],
       "allergens": [
         "Gl",
+        "GlG",
         "GlW",
         "Sf",
         "Sw"
       ],
       "additives": [
+        "Kn",
         "2",
         "5",
         "99"
@@ -196,6 +147,80 @@
       ],
       "price": {
         "base_eur": 1.0,
+        "per_100g_eur": 0.9,
+        "source": "eat-api"
+      },
+      "campus": "garching",
+      "counter_policy": "published_stations"
+    },
+    {
+      "name": "Hackfleischbällchen (9 Stück) mit Rahmsauce",
+      "station": "Fleisch",
+      "station_raw": "Fleisch",
+      "markers": [
+        "R",
+        "S"
+      ],
+      "allergens": [
+        "Ei",
+        "Gl",
+        "GlW",
+        "Mi",
+        "Sf",
+        "Sl"
+      ],
+      "additives": [
+        "1",
+        "11"
+      ],
+      "is_vegan": false,
+      "is_vegetarian": false,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [
+        "BEEF",
+        "CEREAL",
+        "CHICKEN_EGGS",
+        "GLUTEN",
+        "LACTOSE",
+        "MEAT",
+        "MILK",
+        "PORK",
+        "WHEAT"
+      ],
+      "price": {
+        "base_eur": 1.0,
+        "per_100g_eur": 0.9,
+        "source": "eat-api"
+      },
+      "campus": "garching",
+      "counter_policy": "published_stations"
+    },
+    {
+      "name": "Karotten-Ingwer-Suppe",
+      "station": "Tagessupe, Brot, Obst",
+      "station_raw": "Tagessupe, Brot, Obst",
+      "markers": [
+        "v"
+      ],
+      "allergens": [
+        "Gl",
+        "GlW"
+      ],
+      "additives": [],
+      "is_vegan": true,
+      "is_vegetarian": true,
+      "dietary_source": "official",
+      "source": "official",
+      "api_labels": [
+        "CEREAL",
+        "GLUTEN",
+        "VEGAN",
+        "VEGETARIAN",
+        "WHEAT"
+      ],
+      "price": {
+        "base_eur": 0.0,
         "per_100g_eur": 0.9,
         "source": "eat-api"
       },
