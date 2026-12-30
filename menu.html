@@ -937,6 +937,14 @@
           else await loadToday(revision);
         } catch(_) {if(revision===campusRevision){
           data=undefined;
+          const closure=MenuDays.winterClosure(campus);
+          if(closure) {
+            empty('Mensa Garching closed.','Winter break. Reopens '+MenuDays.menuDateLabel(closure.reopens)+'.','tray');
+            const link=document.createElement('a');
+            link.href=closure.source;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Official winter break notice ↗';
+            $('notice').replaceChildren(link);
+            return;
+          }
           const wait=MenuDays.weekendWait();
           if(wait==='preparing') empty("Next week's plates are being prepared.",'Back in a few hours. Check the official menu in the meantime.','tray');
           else if(wait==='not-ready') empty("Next week's plates aren't ready yet.",'Please check the official menu.','tray');

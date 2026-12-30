@@ -1,6 +1,6 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {defaultMenuDay,menuDateLabel,closedUntil,weekendWait,validWeek}=require('../menu-days.js');
+const {defaultMenuDay,menuDateLabel,closedUntil,winterClosure,weekendWait,validWeek}=require('../menu-days.js');
 function index() {
   const dates=['2026-11-02','2026-11-03','2026-11-04','2026-11-05','2026-11-06','2026-11-09','2026-11-10','2026-11-11','2026-11-12','2026-11-13'];
   return {schema_version:2,generated_on:'2026-11-03',week_start:dates[0],valid_through:dates.at(-1),lunch_cutoff:'14:30',days:dates.map(date=>({date,state:'open',file:'data/days/'+date+'.json'}))};
@@ -56,4 +56,16 @@ test('a weekend batch rolls the selector to the following Monday-Friday across m
   assert.equal(defaultMenuDay(batch,new Date('2026-11-28T10:00:00Z')).date,'2026-11-30');
   assert.equal(defaultMenuDay(batch,new Date('2026-12-02T10:00:00Z')).date,'2026-12-02');
   assert.deepEqual(batch.days.map(row=>menuDateLabel(row.date)),['Monday, 30 Nov','Tuesday, 1 Dec','Wednesday, 2 Dec','Thursday, 3 Dec','Friday, 4 Dec']);
+});
+
+test('Garching winter closure is explicit, campus scoped and expires on Berlin reopening day',()=>{
+  assert.equal(winterClosure('garching',new Date('2026-12-23T22:59:59Z')),null);
+  for(const instant of ['2026-12-23T23:00:00Z','2026-12-30T12:00:00Z','2027-01-06T22:59:59Z']) {
+    const closure=winterClosure('garching',new Date(instant));
+    assert.equal(closure.reopens,'2027-01-07');
+    assert.match(closure.source,/wir-gehen-in-die-winterpause/);
+  }
+  assert.equal(winterClosure('garching',new Date('2027-01-06T23:00:00Z')),null);
+  assert.equal(winterClosure('garching',new Date('2027-12-30T12:00:00Z')),null);
+  assert.equal(winterClosure('arcisstr',new Date('2026-12-30T12:00:00Z')),null);
 });
