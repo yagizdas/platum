@@ -28,6 +28,17 @@
     return [...index.days].sort((a,b)=>a.date.localeCompare(b.date))
       .find(row=>row.date>day && row.state==='open')?.date || null;
   }
+  // Studierendenwerk's published 2026/27 winter break, not inferred from missing menus.
+  // Only used for the Garching fallback; a published future menu still takes precedence.
+  const winterBreak={
+    from:'2026-12-24',reopens:'2027-01-07',
+    source:'https://www.studierendenwerk-muenchen-oberbayern.de/news/allgemeines/wir-gehen-in-die-winterpause/'
+  };
+  function winterClosure(campus,now=new Date()) {
+    const today=berlinDate(now);
+    return campus==='garching' && today>=winterBreak.from && today<winterBreak.reopens
+      ? winterBreak : null;
+  }
   function weekendWait(now=new Date()) {
     const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now);
     const value=type=>parts.find(part=>part.type===type)?.value;
@@ -47,5 +58,5 @@
     // Publication age says nothing about validity of individual future menu dates.
     return index.valid_through>=berlinDate(now) || validDate(requestedDate);
   }
-  return {berlinDate,menuDateLabel,defaultMenuDay,closedUntil,weekendWait,validWeek};
+  return {berlinDate,menuDateLabel,defaultMenuDay,closedUntil,winterClosure,weekendWait,validWeek};
 });
